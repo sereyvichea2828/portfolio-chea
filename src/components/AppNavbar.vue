@@ -255,7 +255,7 @@ onUnmounted(() => {
               <span>{{ item.label }}</span>
               <span
                 v-if="props.activeSection === item.href.replace('#', '')"
-                class="w-1.5 h-3 bg-slate-900 rounded-xs shrink-0"
+                class="w-1.5 h-3 bg-primary rounded-xs shrink-0"
                 aria-hidden="true"
               />
             </a>
@@ -263,7 +263,7 @@ onUnmounted(() => {
             <div class="pt-3 mt-2 border-t border-slate-200/80">
               <a
                 href="#contact"
-                class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-xs min-h-11 cursor-pointer transition-colors"
+                class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-primary hover:bg-primary-hover active:bg-primary-dark text-white font-semibold text-sm shadow-xs min-h-11 cursor-pointer transition-colors"
                 @click.prevent="handleNavClick({ label: 'ទំនាក់ទំនង', href: '#contact' })"
               >
                 <span>ពិភាក្សាការងារ</span>

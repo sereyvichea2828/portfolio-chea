@@ -119,17 +119,17 @@ void main() {
   float hU = calculateOceanSwell(displacedUv + vec2(0.0, eps), u_time);
   vec3 normal = normalize(vec3(-(hR - hL), -(hU - hD), 0.32));
 
-  // Domain Palette Synchronized with Pure White Canvas (#FFFFFF)
-  vec3 pearlBase = vec3(1.0, 1.0, 1.0);              // #FFFFFF - Pure White Canvas
-  vec3 pearlWhite = vec3(1.0, 1.0, 1.0);             // #FFFFFF - Crisp Light Specular
-  vec3 softSlate = vec3(0.973, 0.980, 0.988);        // #F8FAFC - Soft Recess
-  vec3 mistNeutral = vec3(0.929, 0.969, 0.996);      // #EDF7FE - Subtle Water Sheen
-  vec3 slateAccent = vec3(0.565, 0.784, 1.0);        // #90C8FF - Secondary Accent Wave Highlight
+  // Domain Palette Synchronized with Oceanic Navy & Alabaster System (#F6FAFD, #B3CFE5, #4A7FA7)
+  vec3 pearlBase = vec3(0.965, 0.980, 0.992);         // #F6FAFD - Alabaster Ice White Canvas
+  vec3 pearlWhite = vec3(1.0, 1.0, 1.0);              // #FFFFFF - Crisp Light Specular
+  vec3 softSlate = vec3(0.922, 0.953, 0.980);         // #EBF3FA - Soft Ice Recess
+  vec3 mistNeutral = vec3(0.702, 0.812, 0.898);       // #B3CFE5 - Powder Ice Blue Water Sheen
+  vec3 slateAccent = vec3(0.290, 0.498, 0.655);       // #4A7FA7 - Steel Ocean Blue Wave Highlight
 
   // Depth gradient across porcelain liquid surface
   float depth = smoothstep(-1.2, 1.2, elevation);
   vec3 surfaceBase = mix(pearlBase, softSlate, depth * 0.75);
-  surfaceBase = mix(surfaceBase, mistNeutral, smoothstep(-0.2, 0.9, elevation) * 0.35);
+  surfaceBase = mix(surfaceBase, mistNeutral, smoothstep(-0.2, 0.9, elevation) * 0.22);
 
   // Directional studio lighting across surface ridges
   vec3 lightDir = normalize(vec3(0.40, 0.75, 0.50));
@@ -381,12 +381,12 @@ onUnmounted(() => {
     />
 
     <!-- Accessible Static/Subtle Fallback for Reduced Motion or Missing WebGL -->
-    <div v-else class="w-full h-full bg-[#F8FAFC] relative">
+    <div v-else class="w-full h-full bg-canvas relative">
       <div
-        class="absolute -top-32 -right-32 w-160 h-160 rounded-full bg-slate-200/20 blur-3xl"
+        class="absolute -top-32 -right-32 w-160 h-160 rounded-full bg-secondary/25 blur-3xl"
       />
       <div
-        class="absolute top-1/4 -left-32 w-xl h-144 rounded-full bg-slate-200/15 blur-3xl"
+        class="absolute top-1/4 -left-32 w-xl h-144 rounded-full bg-primary-light/15 blur-3xl"
       />
     </div>
   </div>

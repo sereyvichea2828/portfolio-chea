@@ -2,7 +2,6 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { gsap } from 'gsap';
 import { HERO_CONTENT, CONTACT_INFO } from '@/data/portfolioData';
-import { useReducedMotion } from '@/composables/useReducedMotion';
 import { useMotionSystem } from '@/composables/useMotionSystem';
 import { ArrowDown, FileText, Github, Linkedin, Mail, ChevronDown } from 'lucide-vue-next';
 
@@ -11,147 +10,175 @@ const emit = defineEmits<{
   (e: 'open-resume'): void;
 }>();
 
-const { isReducedMotion } = useReducedMotion();
-const { registerMagnetic } = useMotionSystem();
+const { registerMagnetic, tokens } = useMotionSystem();
 const sectionRef = ref<HTMLElement | null>(null);
 const primaryBtnRef = ref<HTMLButtonElement | null>(null);
 const portraitCardRef = ref<HTMLDivElement | null>(null);
 
-let gsapCtx: gsap.Context | null = null;
+let mm: gsap.MatchMedia | null = null;
 
 onMounted(() => {
   if (typeof window !== 'undefined' && sectionRef.value) {
-    // Tactile magnetic micro-interaction on Primary CTA
+    // Tactile magnetic micro-interaction on Primary CTA (auto-cleaned on unmount)
     registerMagnetic(primaryBtnRef, { strength: 0.22 });
 
-    gsapCtx = gsap.context(() => {
-      if (isReducedMotion.value) {
-        gsap.set(
-          [
-            '.hero-eyebrow',
-            '.hero-headline-line',
-            '.hero-identity',
-            '.hero-description',
-            '.hero-action-item',
-            '.hero-portrait',
-            '.hero-scroll',
-          ],
-          { opacity: 1, y: 0 },
+    const sectionEl = sectionRef.value;
+    mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktopPointer: '(hover: hover) and (pointer: fine)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { isDesktopPointer, reduceMotion } = context.conditions ?? {};
+
+        if (reduceMotion) {
+          gsap.set(
+            [
+              '.hero-eyebrow',
+              '.hero-headline-line',
+              '.hero-identity',
+              '.hero-description',
+              '.hero-action-item',
+              '.hero-portrait',
+              '.hero-scroll',
+            ],
+            { autoAlpha: 1, y: 0, clearProps: 'transform,filter,willChange' },
+          );
+          return;
+        }
+
+        const tl = gsap.timeline({ defaults: { ease: tokens.ease.editorial } });
+
+        // 1. Eyebrow label appears with subtle fade and upward movement
+        tl.fromTo(
+          '.hero-eyebrow',
+          { y: 14, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.55, delay: 0.06, clearProps: 'transform,willChange' },
         );
-        return;
-      }
 
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        // 2. Editorial typography reveal: headline lines slide up with soft blur-to-focus
+        tl.fromTo(
+          '.hero-headline-line',
+          { y: 20, autoAlpha: 0, filter: 'blur(6px)' },
+          {
+            y: 0,
+            autoAlpha: 1,
+            filter: 'blur(0px)',
+            duration: 0.72,
+            stagger: 0.08,
+            clearProps: 'transform,filter,willChange',
+          },
+          '-=0.38',
+        );
 
-      // 1. Eyebrow label appears with subtle fade and upward movement
-      tl.fromTo(
-        '.hero-eyebrow',
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, delay: 0.06, clearProps: 'transform,willChange' },
-      );
+        // 3. Personal name and professional title appear naturally
+        tl.fromTo(
+          '.hero-identity',
+          { y: 12, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.55, clearProps: 'transform,willChange' },
+          '-=0.38',
+        );
 
-      // 2. Editorial typography reveal: headline lines slide up with soft blur-to-focus
-      tl.fromTo(
-        '.hero-headline-line',
-        { y: 20, opacity: 0, filter: 'blur(6px)' },
-        {
-          y: 0,
-          opacity: 1,
-          filter: 'blur(0px)',
-          duration: 0.72,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,filter,willChange',
-        },
-        '-=0.38',
-      );
+        // 4. Supporting description follows
+        tl.fromTo(
+          '.hero-description',
+          { y: 12, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.6, clearProps: 'transform,willChange' },
+          '-=0.35',
+        );
 
-      // 3. Personal name and professional title appear naturally
-      tl.fromTo(
-        '.hero-identity',
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,willChange' },
-        '-=0.38',
-      );
+        // 5. Action buttons appear together with an intentional short stagger
+        tl.fromTo(
+          '.hero-action-item',
+          { y: 12, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.52,
+            stagger: 0.06,
+            clearProps: 'transform,willChange',
+          },
+          '-=0.32',
+        );
 
-      // 4. Supporting description follows
-      tl.fromTo(
-        '.hero-description',
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, clearProps: 'transform,willChange' },
-        '-=0.35',
-      );
+        // 6. Portrait enters with subtle scale & upward presence
+        tl.fromTo(
+          '.hero-portrait',
+          { autoAlpha: 0, y: 18, scale: 0.97 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            clearProps: 'transform,willChange',
+          },
+          0.18,
+        );
 
-      // 5. Action buttons appear together with an intentional short stagger
-      tl.fromTo(
-        '.hero-action-item',
-        { y: 12, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.52,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'transform,willChange',
-        },
-        '-=0.32',
-      );
+        // 7. Scroll indicator appears last
+        tl.fromTo(
+          '.hero-scroll',
+          { autoAlpha: 0, y: -8 },
+          { y: 0, autoAlpha: 1, duration: 0.55, clearProps: 'transform,willChange' },
+          '-=0.2',
+        );
 
-      // 6. Portrait enters with subtle scale & upward presence
-      tl.fromTo(
-        '.hero-portrait',
-        { opacity: 0, y: 18, scale: 0.97 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out', clearProps: 'transform,willChange' },
-        0.18,
-      );
+        // Ambient continuous vertical breath on scroll chevron
+        gsap.to('.hero-scroll-chevron', {
+          y: 4,
+          duration: 1.5,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
 
-      // 7. Scroll indicator appears last
-      tl.fromTo(
-        '.hero-scroll',
-        { opacity: 0, y: -8 },
-        { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out', clearProps: 'transform,willChange' },
-        '-=0.2',
-      );
+        // Desktop mouse parallax on developer portrait using gsap.quickTo & gsap.utils.mapRange
+        if (portraitCardRef.value && isDesktopPointer) {
+          const pX = gsap.quickTo(portraitCardRef.value, 'x', {
+            duration: 0.55,
+            ease: 'power3.out',
+          });
+          const pY = gsap.quickTo(portraitCardRef.value, 'y', {
+            duration: 0.55,
+            ease: 'power3.out',
+          });
+          const mapOffset = gsap.utils.pipe(
+            gsap.utils.clamp(0, 1),
+            gsap.utils.mapRange(0, 1, -5, 5),
+          );
 
-      // Ambient continuous vertical breath on scroll chevron (replaces abrupt CSS bounce)
-      gsap.to('.hero-scroll-chevron', {
-        y: 4,
-        duration: 1.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
+          const handlePointerMove = (e: MouseEvent): void => {
+            const rect = sectionEl.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            pX(mapOffset((e.clientX - rect.left) / rect.width));
+            pY(mapOffset((e.clientY - rect.top) / rect.height));
+          };
 
-      // Subtle desktop mouse parallax on developer portrait
-      if (portraitCardRef.value && !window.matchMedia('(hover: none)').matches) {
-        const pX = gsap.quickTo(portraitCardRef.value, 'x', { duration: 0.55, ease: 'power3.out' });
-        const pY = gsap.quickTo(portraitCardRef.value, 'y', { duration: 0.55, ease: 'power3.out' });
+          const handlePointerLeave = (): void => {
+            pX(0);
+            pY(0);
+          };
 
-        const handlePointerMove = (e: MouseEvent): void => {
-          const rect = sectionRef.value?.getBoundingClientRect();
-          if (!rect) return;
-          const normX = (e.clientX - rect.left) / rect.width - 0.5;
-          const normY = (e.clientY - rect.top) / rect.height - 0.5;
-          pX(normX * 10);
-          pY(normY * 10);
-        };
+          sectionEl.addEventListener('mousemove', handlePointerMove, { passive: true });
+          sectionEl.addEventListener('mouseleave', handlePointerLeave);
 
-        const handlePointerLeave = (): void => {
-          pX(0);
-          pY(0);
-        };
-
-        sectionRef.value?.addEventListener('mousemove', handlePointerMove);
-        sectionRef.value?.addEventListener('mouseleave', handlePointerLeave);
-      }
-    }, sectionRef.value);
+          return () => {
+            sectionEl.removeEventListener('mousemove', handlePointerMove);
+            sectionEl.removeEventListener('mouseleave', handlePointerLeave);
+          };
+        }
+      },
+      sectionEl,
+    );
   }
 });
 
 onUnmounted(() => {
-  if (gsapCtx) {
-    gsapCtx.revert();
-    gsapCtx = null;
+  if (mm) {
+    mm.revert();
+    mm = null;
   }
 });
 

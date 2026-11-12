@@ -1,17 +1,23 @@
 import { onUnmounted, type Ref } from 'vue';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomEase } from 'gsap/CustomEase';
+import { Flip } from 'gsap/Flip';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, CustomEase, Flip);
+
+const EDITORIAL_OUT = CustomEase.create('editorialOut', '0.22, 1, 0.36, 1');
+const CANVA_SUCCESSION = CustomEase.create('canvaSuccession', '0.16, 1, 0.3, 1');
 
 /**
  * Editorial Motion Tokens: Calibrated easing curves, durations, and spatial distances
- * inspired by high-end design engineering (Linear, Apple, Vercel).
+ * powered by GSAP CustomEase and official plugin architecture.
  */
 export const MOTION_TOKENS = {
   ease: {
-    editorial: 'expo.out',
+    editorial: EDITORIAL_OUT,
+    succession: CANVA_SUCCESSION,
     smooth: 'power3.out',
     gentle: 'power2.out',
     snappy: 'power4.out',
@@ -47,6 +53,7 @@ export interface ModalAnimationElements {
 
 export function useMotionSystem() {
   const { isReducedMotion } = useReducedMotion();
+  const activeCleanups: Array<() => void> = [];
 
   /**
    * Universal GSAP Modal Entrance Choreography
@@ -71,7 +78,7 @@ export function useMotionSystem() {
       0,
     );
 
-    // 2. Modal card zooms up with depth perspective
+    // 2. Modal card zooms up with CustomEase editorial curve
     if (card) {
       tl.fromTo(
         card,
@@ -81,7 +88,7 @@ export function useMotionSystem() {
           scale: 1,
           y: 0,
           duration: MOTION_TOKENS.duration.normal,
-          ease: MOTION_TOKENS.ease.smooth,
+          ease: MOTION_TOKENS.ease.editorial,
           clearProps: 'transform,willChange',
         },
         0.04,
@@ -97,7 +104,7 @@ export function useMotionSystem() {
           opacity: 1,
           y: 0,
           duration: MOTION_TOKENS.duration.quick,
-          ease: MOTION_TOKENS.ease.gentle,
+          ease: MOTION_TOKENS.ease.editorial,
           clearProps: 'transform,willChange',
         },
         0.12,
@@ -114,7 +121,7 @@ export function useMotionSystem() {
           y: 0,
           duration: MOTION_TOKENS.duration.quick,
           stagger: MOTION_TOKENS.stagger.tight,
-          ease: MOTION_TOKENS.ease.gentle,
+          ease: MOTION_TOKENS.ease.editorial,
           clearProps: 'transform,willChange',
         },
         0.16,
@@ -130,7 +137,7 @@ export function useMotionSystem() {
           opacity: 1,
           y: 0,
           duration: MOTION_TOKENS.duration.quick,
-          ease: MOTION_TOKENS.ease.gentle,
+          ease: MOTION_TOKENS.ease.editorial,
           clearProps: 'transform,willChange',
         },
         0.24,
@@ -183,22 +190,24 @@ export function useMotionSystem() {
   };
 
   /**
-   * Magnetic Button Interaction Composable using gsap.quickTo
-   * Creates a tactile physics pull toward the mouse cursor.
+   * Magnetic Button Interaction Composable using gsap.quickTo & gsap.utils.clamp
+   * Creates a tactile physics pull toward the mouse cursor with automatic cleanup.
    */
   const registerMagnetic = (
     targetRef: Ref<HTMLElement | null>,
-    options?: { strength?: number },
+    options?: { strength?: number; maxPull?: number },
   ): (() => void) => {
     if (typeof window === 'undefined') return () => {};
 
     const strength = options?.strength ?? 0.28;
+    const maxPull = options?.maxPull ?? 14;
     const el = targetRef.value;
     if (!el || isReducedMotion.value) return () => {};
 
     // Only apply magnetic behavior on desktop pointers (hover: hover)
     if (window.matchMedia('(hover: none)').matches) return () => {};
 
+    const clampPull = gsap.utils.clamp(-maxPull, maxPull);
     const xTo = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' });
     const yTo = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' });
 
@@ -206,8 +215,8 @@ export function useMotionSystem() {
       const rect = el.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      const deltaX = (e.clientX - centerX) * strength;
-      const deltaY = (e.clientY - centerY) * strength;
+      const deltaX = clampPull((e.clientX - centerX) * strength);
+      const deltaY = clampPull((e.clientY - centerY) * strength);
       xTo(deltaX);
       yTo(deltaY);
     };
@@ -220,18 +229,30 @@ export function useMotionSystem() {
     el.addEventListener('mousemove', handleMouseMove);
     el.addEventListener('mouseleave', handleMouseLeave);
 
+    let cleaned = false;
     const cleanup = (): void => {
+      if (cleaned) return;
+      cleaned = true;
       el.removeEventListener('mousemove', handleMouseMove);
       el.removeEventListener('mouseleave', handleMouseLeave);
       gsap.set(el, { clearProps: 'x,y' });
     };
 
-    onUnmounted(cleanup);
+    activeCleanups.push(cleanup);
     return cleanup;
   };
 
+  onUnmounted(() => {
+    while (activeCleanups.length > 0) {
+      const fn = activeCleanups.pop();
+      fn?.();
+    }
+  });
+
   return {
     tokens: MOTION_TOKENS,
+    Flip,
+    ScrollTrigger,
     isReducedMotion,
     animateModalEnter,
     animateModalLeave,

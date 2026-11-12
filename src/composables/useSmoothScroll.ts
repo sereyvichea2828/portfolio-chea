@@ -2,9 +2,10 @@ import { shallowRef, onMounted, onUnmounted, type ShallowRef } from 'vue';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 let globalLenis: Lenis | null = null;
 let tickerListener: ((time: number) => void) | null = null;
@@ -132,40 +133,45 @@ export function useSmoothScroll(): SmoothScrollController {
   ): void => {
     const navOffset = options?.offset ?? (typeof target === 'number' ? 0 : -84);
 
-    // Native scrolling fallback for reduced-motion or unavailable Lenis.
+    // Native / GSAP ScrollToPlugin fallback for reduced-motion or unavailable Lenis.
     if (isReducedMotion.value || !globalLenis) {
       if (typeof window === 'undefined') return;
 
-      const behavior: ScrollBehavior =
-        isReducedMotion.value || options?.immediate ? 'auto' : 'smooth';
+      const isImmediate = isReducedMotion.value || Boolean(options?.immediate);
+
+      if (!isImmediate) {
+        gsap.to(window, {
+          duration: options?.duration ?? 0.85,
+          ease: 'power3.out',
+          scrollTo: {
+            y: target,
+            offsetY: -navOffset,
+            autoKill: true,
+          },
+          onComplete: options?.onComplete,
+        });
+        return;
+      }
 
       if (typeof target === 'string') {
         const el = document.querySelector<HTMLElement>(target);
-
         if (el) {
           const top = el.getBoundingClientRect().top + window.scrollY + navOffset;
-
-          window.scrollTo({ top, behavior });
+          window.scrollTo({ top, behavior: 'auto' });
           options?.onComplete?.();
         }
-
         return;
       }
 
       if (typeof target === 'number') {
-        window.scrollTo({
-          top: target,
-          behavior,
-        });
-
+        window.scrollTo({ top: target, behavior: 'auto' });
         options?.onComplete?.();
         return;
       }
 
       if (target instanceof HTMLElement) {
         const top = target.getBoundingClientRect().top + window.scrollY + navOffset;
-
-        window.scrollTo({ top, behavior });
+        window.scrollTo({ top, behavior: 'auto' });
         options?.onComplete?.();
       }
 

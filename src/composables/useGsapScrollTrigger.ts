@@ -1,13 +1,20 @@
 import { onMounted, onUnmounted, type Ref } from 'vue'
-import gsap from 'gsap'
+import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useReducedMotion } from '@/composables/useReducedMotion'
+import { CustomEase } from 'gsap/CustomEase'
+import { Flip } from 'gsap/Flip'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, CustomEase, Flip, ScrollToPlugin)
+
+// Register calibrated editorial easing curves once
+const EDITORIAL_EASE = CustomEase.create('editorialOut', '0.22, 1, 0.36, 1')
+const SUCCESSION_EASE = CustomEase.create('canvaSuccession', '0.16, 1, 0.3, 1')
 
 export const MOTION_SYSTEM = {
   ease: {
-    out: 'power3.out',
+    out: EDITORIAL_EASE,
+    succession: SUCCESSION_EASE,
     gentle: 'power2.out',
     inOut: 'power2.inOut',
     snappy: 'expo.out',
@@ -32,8 +39,10 @@ export const MOTION_SYSTEM = {
 
 export interface ScrollAnimationConfig {
   start?: string
+  end?: string
   once?: boolean
   toggleActions?: string
+  refreshPriority?: number
 }
 
 export function useGsapScrollTrigger(
@@ -42,12 +51,13 @@ export function useGsapScrollTrigger(
     tl: gsap.core.Timeline
     container: HTMLElement
     gsap: typeof gsap
+    ScrollTrigger: typeof ScrollTrigger
     motion: typeof MOTION_SYSTEM
+    isDesktop: boolean
   }) => void,
-  config: ScrollAnimationConfig = {}
+  config: ScrollAnimationConfig = {},
 ): void {
-  const { isReducedMotion } = useReducedMotion()
-  let ctx: gsap.Context | null = null
+  let mm: gsap.MatchMedia | null = null
 
   onMounted(() => {
     if (typeof window === 'undefined') return
@@ -55,41 +65,71 @@ export function useGsapScrollTrigger(
     const container = containerRef.value
     if (!container) return
 
-    // Accessibility guarantee: If reduced motion is preferred, reveal all elements immediately
-    if (isReducedMotion.value) {
-      container.style.opacity = '1'
-      const animatedEls = container.querySelectorAll<HTMLElement>('*')
-      animatedEls.forEach((el) => {
-        el.style.opacity = '1'
-        el.style.transform = 'none'
-      })
-      return
-    }
+    // Official GSAP matchMedia() pattern: Scopes selectors to container, handles responsive
+    // breakpoints and prefers-reduced-motion automatically, and reverts cleanly on unmount.
+    mm = gsap.matchMedia()
 
-    // Official GSAP Vue 3 pattern: Scoped context for automatic lifecycle tracking & cleanup
-    ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: config.start ?? 'top 85%',
-          once: config.once ?? true,
-          toggleActions: config.toggleActions ?? 'play none none none',
-        },
-      })
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px)',
+        isMobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { isDesktop, reduceMotion } = context.conditions ?? {}
 
-      setupAnimation({ tl, container, gsap, motion: MOTION_SYSTEM })
-    }, container)
+        if (reduceMotion) {
+          gsap.set(container, { autoAlpha: 1, clearProps: 'transform' })
+          const animatedEls = gsap.utils.toArray<HTMLElement>('*', container)
+          if (animatedEls.length > 0) {
+            gsap.set(animatedEls, { autoAlpha: 1, clearProps: 'transform,filter,willChange' })
+          }
+          return
+        }
 
-    // Recalculate ScrollTrigger start/end coordinates after DOM & fonts settle
+        const tl = gsap.timeline({
+          defaults: {
+            ease: MOTION_SYSTEM.ease.out,
+            duration: MOTION_SYSTEM.duration.normal,
+          },
+          scrollTrigger: {
+            trigger: container,
+            start: config.start ?? 'top 85%',
+            end: config.end,
+            once: config.once ?? true,
+            toggleActions: config.toggleActions ?? 'play none none none',
+            refreshPriority: config.refreshPriority,
+          },
+        })
+
+        setupAnimation({
+          tl,
+          container,
+          gsap,
+          ScrollTrigger,
+          motion: MOTION_SYSTEM,
+          isDesktop: Boolean(isDesktop),
+        })
+      },
+      container,
+    )
+
+    // Recalculate ScrollTrigger start/end coordinates after DOM & Khmer web fonts settle
     requestAnimationFrame(() => {
       ScrollTrigger.refresh()
     })
+
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        ScrollTrigger.refresh()
+      })
+    }
   })
 
   onUnmounted(() => {
-    if (ctx) {
-      ctx.revert()
-      ctx = null
+    if (mm) {
+      mm.revert()
+      mm = null
     }
   })
 }

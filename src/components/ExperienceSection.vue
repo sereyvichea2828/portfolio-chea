@@ -204,40 +204,63 @@ onUnmounted(() => {
   }
 });
 
-useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
+useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
   if (isReducedMotion.value) {
     const all = container.querySelectorAll('.experience-header, .experience-entry');
     all.forEach((el) => {
       (el as HTMLElement).style.opacity = '1';
       (el as HTMLElement).style.transform = 'none';
     });
+    const spineProgress = container.querySelector<HTMLElement>('.timeline-spine-progress');
+    if (spineProgress) {
+      spineProgress.style.transform = 'scaleY(1)';
+    }
     return;
   }
 
   const header = container.querySelector('.experience-header');
   const entries = container.querySelectorAll('.experience-entry');
+  const spineProgress = container.querySelector('.timeline-spine-progress');
+  const timelineWrap = container.querySelector('.experience-timeline-wrap');
 
   if (header) {
     tl.fromTo(
       header,
-      { y: 16, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,willChange' },
+      { y: 16, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.65, clearProps: 'transform,willChange' },
     );
   }
 
   if (entries.length > 0) {
     tl.fromTo(
       entries,
-      { y: 16, opacity: 0 },
+      { y: 16, autoAlpha: 0 },
       {
         y: 0,
-        opacity: 1,
+        autoAlpha: 1,
         duration: 0.6,
         stagger: 0.1,
-        ease: 'power3.out',
         clearProps: 'transform,willChange',
       },
       '-=0.35',
+    );
+  }
+
+  // Scroll-scrubbed vertical timeline progress spine
+  if (spineProgress && timelineWrap) {
+    g.fromTo(
+      spineProgress,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timelineWrap,
+          start: 'top 72%',
+          end: 'bottom 78%',
+          scrub: 0.25,
+        },
+      },
     );
   }
 });
@@ -269,12 +292,16 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
       </div>
 
       <!-- 2. Vertical Chronological Timeline (From Scratch to Now) -->
-      <div class="relative space-y-8 sm:space-y-12">
-        <!-- Mathematically Centered Timeline Vertical Spine -->
+      <div class="experience-timeline-wrap relative space-y-8 sm:space-y-12">
+        <!-- Mathematically Centered Timeline Vertical Spine (Base Track + ScrollTrigger Scrub Progress) -->
         <div
-          class="absolute left-3.5 sm:left-5 top-7 bottom-6 w-0.5 -translate-x-1/2 bg-slate-200 pointer-events-none"
+          class="absolute left-3.5 sm:left-5 top-7 bottom-6 w-0.5 -translate-x-1/2 bg-slate-200 pointer-events-none overflow-hidden"
           aria-hidden="true"
-        />
+        >
+          <div
+            class="timeline-spine-progress w-full h-full bg-primary origin-top scale-y-0"
+          />
+        </div>
 
         <article
           v-for="exp in EXPERIENCES"

@@ -11,6 +11,8 @@ import { useScrollObserver } from '@/composables/useScrollObserver'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 
+gsap.registerPlugin(ScrollTrigger)
+
 const route = useRoute()
 const { isReducedMotion } = useReducedMotion()
 
@@ -40,14 +42,16 @@ const getRouteKey = (currentRoute: RouteLocationNormalizedLoaded): string => {
 }
 
 const progressBarRef = ref<HTMLDivElement | null>(null)
-let progressTween: gsap.core.Tween | null = null
+let mm: gsap.MatchMedia | null = null
 
 onMounted(() => {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !progressBarRef.value) return
 
-  // Ultra-Thin Editorial Scroll Progress Bar (GSAP ScrollTrigger Driven)
-  if (!isReducedMotion.value && progressBarRef.value) {
-    progressTween = gsap.to(progressBarRef.value, {
+  // Ultra-Thin Editorial Scroll Progress Bar (GSAP matchMedia + ScrollTrigger Scrub)
+  mm = gsap.matchMedia()
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    if (!progressBarRef.value) return
+    gsap.to(progressBarRef.value, {
       scaleX: 1,
       ease: 'none',
       scrollTrigger: {
@@ -57,13 +61,13 @@ onMounted(() => {
         scrub: 0.15,
       },
     })
-  }
+  })
 })
 
 onUnmounted(() => {
-  if (progressTween) {
-    progressTween.kill()
-    progressTween = null
+  if (mm) {
+    mm.revert()
+    mm = null
   }
 })
 

@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, nextTick } from 'vue';
+import { gsap } from 'gsap';
+import { Flip } from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SKILL_GROUPS } from '@/data/portfolioData';
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import TechnologyLogo from '@/components/TechnologyLogo.vue';
 import { ArrowRight } from 'lucide-vue-next';
+
+gsap.registerPlugin(Flip, ScrollTrigger);
 
 const emit = defineEmits<{
   (e: 'navigate', sectionId: string): void;
@@ -42,6 +47,41 @@ const tabs = [
   { id: 'database', label: 'មូលដ្ឋានទិន្នន័យ' },
   { id: 'tools', label: 'ឧបករណ៍វិស្វកម្ម' },
 ] as const;
+
+const selectCategoryTab = async (tabId: string): Promise<void> => {
+  if (activeTab.value === tabId) return;
+
+  if (isReducedMotion.value || !sectionRef.value) {
+    activeTab.value = tabId;
+    await nextTick();
+    ScrollTrigger.refresh();
+    return;
+  }
+
+  // Official GSAP Flip Plugin: Capture First state -> Apply DOM state change -> Invert & Play
+  const groupEls = gsap.utils.toArray<HTMLElement>('.category-group', sectionRef.value);
+  const flipState = Flip.getState(groupEls);
+
+  activeTab.value = tabId;
+  await nextTick();
+
+  Flip.from(flipState, {
+    duration: 0.42,
+    ease: 'editorialOut',
+    simple: true,
+    scale: false,
+    stagger: 0.04,
+    onEnter: (elements) =>
+      gsap.fromTo(
+        elements,
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.35, ease: 'editorialOut', clearProps: 'transform,willChange' },
+      ),
+    onComplete: () => {
+      ScrollTrigger.refresh();
+    },
+  });
+};
 
 useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
   if (isReducedMotion.value) {
@@ -171,7 +211,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
               ? 'bg-primary text-white font-semibold shadow-xs'
               : 'bg-white/80 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80',
           ]"
-          @click="activeTab = tab.id"
+          @click="selectCategoryTab(tab.id)"
         >
           {{ tab.label }}
         </button>

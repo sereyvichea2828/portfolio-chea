@@ -38,7 +38,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
       <!-- Section Header -->
       <div class="testimonials-header max-w-3xl mb-16">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-8 h-0.5 bg-linear-to-r from-emerald-500 to-indigo-500 rounded-full" />
+          <span class="w-8 h-0.5 bg-primary rounded-full" />
           <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
             កិច្ចសហការ និងទំនុកចិត្ត
           </p>

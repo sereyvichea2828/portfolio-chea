@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
+import { ref, reactive, onMounted } from 'vue';
 import { CONTACT_INFO } from '@/data/portfolioData';
 import type { ContactFormData, ContactFormErrors } from '@/types/portfolio';
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
+import { useMotionSystem } from '@/composables/useMotionSystem';
 import { ArrowUpRight, Send } from 'lucide-vue-next';
 
 const sectionRef = ref<HTMLElement | null>(null);
+const submitBtnRef = ref<HTMLButtonElement | null>(null);
 const { isReducedMotion } = useReducedMotion();
+const { registerMagnetic } = useMotionSystem();
+
+onMounted(() => {
+  registerMagnetic(submitBtnRef, { strength: 0.2 });
+});
 
 useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
   if (isReducedMotion.value) {
@@ -304,6 +311,7 @@ const handleSubmit = (): void => {
             <!-- Action & Clear Context Notice -->
             <div class="pt-2 space-y-3">
               <button
+                ref="submitBtnRef"
                 type="submit"
                 class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover active:bg-primary-dark text-white font-semibold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer min-h-11"
               >

@@ -12,7 +12,13 @@
   --font-sans: 'Kantumruy Pro', 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Koulen', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
 
-  /* 0. Custom User Color Palette Tokens */
+  /* 0. Custom User Color Palette Tokens (Oceanic Navy & Alabaster System) */
+  --color-midnight: var(--palette-midnight);
+  --color-prussian: var(--palette-navy);
+  --color-steel: var(--palette-steel);
+  --color-ice: var(--palette-ice);
+  --color-alabaster: var(--palette-alabaster);
+
   --color-primary: var(--color-primary);
   --color-primary-dark: var(--color-primary-dark);
   --color-primary-light: var(--color-primary-light);
@@ -28,6 +34,19 @@
   --color-text-muted: var(--color-text-muted);
   --color-border: var(--color-border);
   --color-border-light: var(--color-border-light);
+
+  /* Unified Slate Scale -> Mapped to Oceanic Navy Palette (#F6FAFD -> #0A1931) */
+  --color-slate-50: var(--slate-50);
+  --color-slate-100: var(--slate-100);
+  --color-slate-200: var(--slate-200);
+  --color-slate-300: var(--slate-300);
+  --color-slate-400: var(--slate-400);
+  --color-slate-500: var(--slate-500);
+  --color-slate-600: var(--slate-600);
+  --color-slate-700: var(--slate-700);
+  --color-slate-800: var(--slate-800);
+  --color-slate-900: var(--slate-900);
+  --color-slate-950: var(--slate-950);
 
   /* 1. Canvas & Surfaces (Synchronized with custom-colors.css) */
   --color-canvas: var(--canvas);

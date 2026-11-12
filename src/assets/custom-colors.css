@@ -1,8 +1,15 @@
 /* ==========================================================================
    🎨 CUSTOM COLOR SYSTEM / ក្ដារកំណត់ពណ៌ផ្ទាល់ខ្លួន
    ==========================================================================
+   🌊 OCEANIC NAVY & ALABASTER PALETTE:
+   - #0A1931 : Deep Midnight Navy (Headings, Deep Ink, Active States)
+   - #1A3D63 : Royal Prussian Navy (Primary Brand, Buttons, DT Monogram)
+   - #4A7FA7 : Steel Ocean Blue (Accents, Eyebrows, Muted Copy, Interactive Focus)
+   - #B3CFE5 : Powder Ice Blue (Architectural Borders, Dividers, Wave Sheen)
+   - #F6FAFD : Alabaster Ice White (Primary Page Canvas & Soft Surfaces)
+
    💡 HOW TO CUSTOMIZE:
-   Simply change any Hex color code below (#FFFFFF, #1676D2, etc.)
+   Simply change any Hex color code below (#0A1931, #1A3D63, #4A7FA7, #B3CFE5, #F6FAFD)
    Your entire portfolio will update automatically!
 
    💡 របៀបប្តូរពណ៌៖
@@ -11,67 +18,92 @@
 
 :root {
   /* ========================================================================
-     1. BUTTON & LOGO ACCENT COLORS (btn & DT logo bg: #1676D2)
+     0. CORE 5-COLOR PALETTE SWATCHES
+     ======================================================================== */
+  --palette-midnight: #0A1931;
+  --palette-navy: #1A3D63;
+  --palette-steel: #4A7FA7;
+  --palette-ice: #B3CFE5;
+  --palette-alabaster: #F6FAFD;
+
+  /* ========================================================================
+     1. BUTTON & LOGO ACCENT COLORS (Primary: #1A3D63 | Deep: #0A1931 | Steel: #4A7FA7)
      ======================================================================== */
   /* Primary Action Buttons & DT Logo Background */
-  --color-primary: #1676D2;
-  --color-primary-dark: #105A9B;
-  --color-primary-light: #48A0F0;
-  --color-primary-hover: #0868C9;
+  --color-primary: #1A3D63;
+  --color-primary-dark: #0A1931;
+  --color-primary-light: #4A7FA7;
+  --color-primary-hover: #0A1931;
 
   /* Secondary & Accent colors */
-  --color-secondary: #90C8FF;
-  --color-accent: #8ED9EB;
-  --color-navy: #123B63;
+  --color-secondary: #B3CFE5;
+  --color-accent: #4A7FA7;
+  --color-navy: #0A1931;
 
   /* ========================================================================
-     2. BACKGROUND COLORS (my bg use #FFFFFF)
+     2. BACKGROUND & SURFACE COLORS (Canvas: #F6FAFD)
      ======================================================================== */
-  --color-background: #FFFFFF;          /* Pure white canvas */
-  --color-background-soft: #F8FAFC;     /* Subtle soft recess */
-  --color-background-blue: #EDF7FE;     /* Delicate blue tint */
-  --color-surface: #FFFFFF;             /* Crisp pure white for cards & modals */
+  --color-background: #F6FAFD;          /* Alabaster Ice White canvas */
+  --color-background-soft: #EBF3FA;     /* Subtle soft ice recess */
+  --color-background-blue: #DFECF6;     /* Delicate powder-blue tint */
+  --color-surface: #FFFFFF;             /* Crisp elevated surface for cards & modals */
 
   /* ========================================================================
-     3. TYPOGRAPHY (Original High-Contrast Slate Palette - Easy to Read)
+     3. TYPOGRAPHY & BORDERS (Oceanic Navy Hierarchy - WCAG AAA/AA Contrast)
      ======================================================================== */
-  --color-heading: #0F172A;             /* Slate 900: Primary headings */
-  --color-text: #475569;                /* Slate 600: Readable body copy */
-  --color-text-muted: #64748B;          /* Slate 500: Captions & timestamps */
+  --color-heading: #0A1931;             /* Midnight Navy: Primary headings (16.8:1) */
+  --color-text: #1A3D63;                /* Prussian Navy: Readable body copy (10.4:1) */
+  --color-text-muted: #4A7FA7;          /* Steel Ocean Blue: Eyebrows & captions */
 
   /* Borders and shadows */
-  --color-border: #E2E8F0;
-  --color-border-light: #F1F5F9;
-  --color-shadow: rgba(22, 118, 210, 0.08);
+  --color-border: #B3CFE5;              /* Powder Ice Blue border */
+  --color-border-light: #DCEAF5;        /* Soft ice hairline divider */
+  --color-shadow: rgba(10, 25, 49, 0.08);
 
   /* ========================================================================
      4. DESIGN SYSTEM TOKEN MAPPING (ការភ្ជាប់ពណ៌ទៅកាន់ប្រព័ន្ធរចនាទូទៅ)
      ======================================================================== */
-  /* Primary Brand Accent (ប៊ូតុងសកម្មភាព & DT Logo #1676D2) */
-  --accent: var(--color-primary);             /* #1676D2 */
-  --accent-hover: var(--color-primary-hover); /* #0868C9 */
-  --accent-active: var(--color-primary-dark);  /* #105A9B */
-  --accent-subtle: #EEF2FF;
-  --accent-border: #C7D2FE;
-  --accent-violet: #7C3AED;
+  /* Primary Brand Accent (ប៊ូតុងសកម្មភាព & DT Logo #1A3D63) */
+  --accent: var(--color-primary);             /* #1A3D63 */
+  --accent-hover: var(--color-primary-hover); /* #0A1931 */
+  --accent-active: var(--color-primary-dark); /* #0A1931 */
+  --accent-subtle: #EBF3FA;
+  --accent-border: #B3CFE5;
+  --accent-violet: #4A7FA7;
 
-  /* Background & Canvas (bg: #FFFFFF) */
-  --canvas: var(--color-background);          /* #FFFFFF */
-  --canvas-subtle: var(--color-background-soft); /* #F8FAFC */
-  --canvas-muted: var(--color-border);        /* #E2E8F0 */
-  --surface: var(--color-surface);            /* #FFFFFF */
-  --surface-hover: var(--color-background-soft); /* #F8FAFC */
+  /* Background & Canvas (bg: #F6FAFD) */
+  --canvas: var(--color-background);             /* #F6FAFD */
+  --canvas-subtle: var(--color-background-soft); /* #EBF3FA */
+  --canvas-muted: var(--color-border);           /* #B3CFE5 */
+  --surface: var(--color-surface);               /* #FFFFFF */
+  --surface-hover: var(--color-background);      /* #F6FAFD */
 
-  /* Original Natural Slate Typography (ងាយស្រួលអាន មិនចាំងភ្នែក) */
-  --ink: #0F172A;                             /* Slate 900 */
-  --ink-secondary: #334155;                   /* Slate 700 */
-  --ink-muted: #475569;                       /* Slate 600 */
-  --ink-faint: #64748B;                       /* Slate 500 */
+  /* Oceanic Navy Typography (ងាយស្រួលអាន មិនចាំងភ្នែក) */
+  --ink: #0A1931;                             /* Midnight Navy */
+  --ink-secondary: #1A3D63;                   /* Prussian Navy */
+  --ink-muted: #26547C;                       /* Deep Steel Blue */
+  --ink-faint: #4A7FA7;                       /* Steel Ocean Blue */
 
   /* Borders & Hairlines */
-  --line: var(--color-border);                /* #E2E8F0 */
-  --line-card: var(--color-border);           /* #E2E8F0 */
-  --line-hover: #CBD5E1;
+  --line: var(--color-border);                /* #B3CFE5 */
+  --line-card: var(--color-border);           /* #B3CFE5 */
+  --line-hover: #4A7FA7;                      /* Steel Ocean Blue */
+
+  /* ========================================================================
+     5. UNIFIED TAILWIND SLATE SCALE MAPPING
+     Harmonizes all utility classes (slate-50 to slate-950) with the 5-color palette
+     ======================================================================== */
+  --slate-50: #F6FAFD;
+  --slate-100: #EBF3FA;
+  --slate-200: #B3CFE5;
+  --slate-300: #8BB6D6;
+  --slate-400: #5E90B5;
+  --slate-500: #4A7FA7;
+  --slate-600: #26547C;
+  --slate-700: #1A3D63;
+  --slate-800: #122B49;
+  --slate-900: #0A1931;
+  --slate-950: #061020;
 
   /* Status & Functional Indicators */
   --success: #15803D;

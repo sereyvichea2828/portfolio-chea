@@ -365,7 +365,7 @@ onUnmounted(() => {
     <!-- Step 1: Ambient Background Radial Glow -->
     <div
       ref="ambientGlowRef"
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-linear-to-tr from-purple-200/35 via-indigo-100/25 to-cyan-100/30 blur-3xl pointer-events-none opacity-60"
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-linear-to-tr from-secondary/35 via-primary-light/20 to-secondary/30 blur-3xl pointer-events-none opacity-60"
       aria-hidden="true"
     />
 
@@ -391,7 +391,7 @@ onUnmounted(() => {
           cy="0"
           rx="200"
           ry="150"
-          stroke="#E9D5FF"
+          stroke="#B3CFE5"
           stroke-width="1.5"
           stroke-dasharray="4 6"
           opacity="0.65"
@@ -401,9 +401,9 @@ onUnmounted(() => {
           cx="0"
           cy="0"
           r="75"
-          stroke="#E0E7FF"
+          stroke="#B3CFE5"
           stroke-width="1.5"
-          opacity="0.4"
+          opacity="0.45"
         />
 
         <!-- Step 3: Radial Spoke Lines to Each Satellite Node -->
@@ -433,16 +433,16 @@ onUnmounted(() => {
             :cx="sat.desktopPos.x * 0.55"
             :cy="sat.desktopPos.y * 0.55"
             r="2.5"
-            fill="#9333EA"
-            opacity="0.7"
+            fill="#4A7FA7"
+            opacity="0.75"
           />
         </g>
 
         <defs>
           <linearGradient id="orbit-line-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C084FC" stop-opacity="0.8" />
-            <stop offset="50%" stop-color="#818CF8" stop-opacity="0.6" />
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.4" />
+            <stop offset="0%" stop-color="#1A3D63" stop-opacity="0.75" />
+            <stop offset="50%" stop-color="#4A7FA7" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#B3CFE5" stop-opacity="0.45" />
           </linearGradient>
         </defs>
       </svg>
@@ -454,12 +454,12 @@ onUnmounted(() => {
       >
         <div
           ref="vueLogoBoxRef"
-          class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/85 backdrop-blur-xl border border-white/90 shadow-xl shadow-purple-950/10 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-emerald-500/15 group-hover:border-emerald-300/80"
+          class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/85 backdrop-blur-xl border border-slate-200/90 shadow-xl shadow-slate-900/10 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/15 group-hover:border-primary-light/80"
         >
           <!-- Soft Glowing Halo behind Vue Logo -->
           <div
             ref="vueHaloRef"
-            class="absolute inset-0 rounded-3xl bg-linear-to-tr from-emerald-400/25 via-purple-300/20 to-cyan-300/25 blur-md pointer-events-none opacity-20"
+            class="absolute inset-0 rounded-3xl bg-linear-to-tr from-secondary/35 via-primary-light/25 to-secondary/35 blur-md pointer-events-none opacity-25"
             aria-hidden="true"
           />
           <TechLogo name="vue" size-class="w-14 h-14 sm:w-16 sm:h-16" />
@@ -468,9 +468,9 @@ onUnmounted(() => {
         <!-- Step 6: Core Engine Label Badge -->
         <div
           ref="coreEngineBadgeRef"
-          class="mt-2.5 px-3.5 py-1 rounded-full bg-emerald-50/95 border border-emerald-200/90 text-xs font-bold text-emerald-700 shadow-xs flex items-center gap-1.5 whitespace-nowrap z-20"
+          class="mt-2.5 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-primary shadow-xs flex items-center gap-1.5 whitespace-nowrap z-20"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
           <span>ម៉ាស៊ីនស្នូលចម្បង</span>
         </div>
       </div>
@@ -507,7 +507,7 @@ onUnmounted(() => {
             <TechLogo :name="sat.name" size-class="w-7 h-7" />
             <div class="flex flex-col text-left whitespace-nowrap">
               <span
-                class="text-xs font-bold text-slate-900 group-hover:text-purple-700 transition-colors"
+                class="text-xs font-bold text-slate-900 group-hover:text-primary transition-colors"
               >
                 {{ sat.name }}
               </span>
@@ -525,12 +525,12 @@ onUnmounted(() => {
       <!-- Vue 3 Mobile Centerpiece -->
       <div ref="mobileHubRef" class="flex flex-col items-center">
         <div
-          class="w-20 h-20 rounded-2xl bg-white/90 backdrop-blur-xl border border-white shadow-lg shadow-purple-950/10 flex items-center justify-center p-3"
+          class="w-20 h-20 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/90 shadow-lg shadow-slate-900/10 flex items-center justify-center p-3"
         >
           <TechLogo name="vue" size-class="w-12 h-12" />
         </div>
         <span
-          class="mt-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200"
+          class="mt-2 text-xs font-bold text-primary bg-slate-100 px-3 py-1 rounded-full border border-slate-200"
         >
           ម៉ាស៊ីនស្នូលចម្បង
         </span>
