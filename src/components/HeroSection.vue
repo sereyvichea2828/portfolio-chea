@@ -319,12 +319,12 @@ const handleScrollIndicatorClick = (): void => {
           >
             <div
               class="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs select-none bg-slate-900"
-              style="aspect-ratio: 1792 / 2400"
+              style="aspect-ratio: 780 / 1024"
             >
               <img
                 :src="HERO_CONTENT.portraitImage"
                 :alt="HERO_CONTENT.portraitAlt"
-                class="w-full h-full object-cover block filter contrast-[1.02]"
+                class="w-full h-full object-cover block"
                 loading="eager"
               />
             </div>
