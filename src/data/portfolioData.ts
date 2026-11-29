@@ -1,119 +1,134 @@
+import type { LocalizedText } from '@/composables/useLocale';
 import type {
   Project,
   SkillGroup,
+  SkillMetricCard,
   ExperienceItem,
   AboutContentData,
   NavItem,
   ServiceItem,
+  ReasonItem,
   ProcessStep,
-  TestimonialItem,
 } from '@/types/portfolio';
 
 export const NAVIGATION_ITEMS: readonly NavItem[] = [
-  { label: 'ទំព័រដើម', href: '#home' },
-  { label: 'អំពីខ្ញុំ', href: '#about' },
-  { label: 'សេវាកម្ម', href: '#services' },
-  { label: 'ជំនាញ', href: '#skills' },
-  { label: 'គម្រោង', href: '#projects' },
-  { label: 'បទពិសោធន៍', href: '#experience' },
-  { label: 'ដំណើរការការងារ', href: '#process' },
-  { label: 'ទំនាក់ទំនង', href: '#contact' },
+  { label: { km: 'ទំព័រដើម', en: 'Home' }, href: '#home' },
+  { label: { km: 'អំពីខ្ញុំ', en: 'About' }, href: '#about' },
+  { label: { km: 'សេវាកម្ម', en: 'Services' }, href: '#services' },
+  { label: { km: 'ជំនាញ', en: 'Skills' }, href: '#skills' },
+  { label: { km: 'ស្នាដៃ', en: 'Projects' }, href: '#projects' },
+  { label: { km: 'បទពិសោធន៍', en: 'Experience' }, href: '#experience' },
+  { label: { km: 'ទំនាក់ទំនង', en: 'Contact' }, href: '#contact' },
 ] as const;
 
 export const HERO_CONTENT = {
   name: 'Try Sereyvichea',
-  eyebrow: 'អ្នកអភិវឌ្ឍន៍កម្មវិធីពេញលេញ និងស្ថាបត្យករប្រព័ន្ធ',
-  headline: 'បង្កើតគេហទំព័រទំនើប និងដំណោះស្រាយឌីជីថលប្រកបដោយប្រសិទ្ធភាព',
   khmerName: 'ទ្រី សេរីវិជ្ជា',
-  title: 'អ្នកអភិវឌ្ឍន៍កម្មវិធីពេញលេញ',
-  supportingStatement:
-    'ខ្ញុំផ្តោតលើការអភិវឌ្ឍកម្មវិធីគេហទំព័រទំនើប ដែលមានល្បឿនលឿន និងសុវត្ថិភាព ព្រមទាំងផ្តល់បទពិសោធន៍ដ៏ល្អដល់អ្នកប្រើប្រាស់។ ខ្ញុំយកចិត្តទុកដាក់លើស្ថាបត្យកម្មប្រព័ន្ធ និងការសរសេរកូដដែលមានរចនាសម្ព័ន្ធច្បាស់លាស់ ងាយស្រួលថែទាំ និងអាចពង្រីកសមត្ថភាពបាននាពេលអនាគត។',
-  primaryCta: 'ទស្សនាគម្រោងស្នាដៃ',
-  secondaryCta: 'ប្រវត្តិរូបសង្ខេប',
+  eyebrow: {
+    km: 'ទទួលធ្វើគម្រោងគេហទំព័រ និងប្រព័ន្ធកម្មវិធី',
+    en: 'Available for Web & System Engineering',
+  },
+  headlineLines: {
+    km: ['បង្កើតគេហទំព័រ', 'និងប្រព័ន្ធកម្មវិធីទំនើប', 'ដែលដំណើរការរហ័ស និងរឹងមាំ'],
+    en: ['Building clean web apps', 'and reliable systems', 'for real-world use'],
+  },
+  roleTitle: {
+    km: 'អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធ (Full-Stack)',
+    en: 'Full-Stack Web & System Developer',
+  },
+  supportingStatement: {
+    km: 'ខ្ញុំផ្តោតលើការអភិវឌ្ឍគេហទំព័រ និងប្រព័ន្ធគ្រប់គ្រងទិន្នន័យឱ្យមានល្បឿនលឿន សុវត្ថិភាព និងងាយស្រួលប្រើប្រាស់ ជាមួយកូដដែលមានរចនាសម្ព័ន្ធច្បាស់លាស់ និងងាយស្រួលថែទាំទៅថ្ងៃមុខ។',
+    en: 'I design and engineer fast, secure web applications and backend systems with clear structure, clean TypeScript contracts, and long-term maintainability.',
+  },
+  primaryCta: {
+    km: 'មើលស្នាដៃគម្រោង',
+    en: 'Explore Selected Work',
+  },
+  secondaryCta: {
+    km: 'មើលប្រវត្តិរូប (CV)',
+    en: 'View Resume',
+  },
   portraitImage: '/developer-portrait.jpg',
-  portraitAlt: 'ទ្រី សេរីវិជ្ជា — អ្នកអភិវឌ្ឍន៍កម្មវិធីពេញលេញ',
-  floatingStats: [
-    { label: 'បទពិសោធន៍ការងារ', value: '៤ ឆ្នាំ' },
-    { label: 'គម្រោងសម្រេចបាន', value: '២៨ គម្រោង' },
-    { label: 'ស្ថេរភាពដំណើរការ', value: '៩៩.៩%' },
-  ],
+  portraitAlt: {
+    km: 'ទ្រី សេរីវិជ្ជា — អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធ (Full-Stack)',
+    en: 'Try Sereyvichea — Full-Stack Web & System Developer',
+  },
+  locationTag: {
+    km: 'រាជធានីភ្នំពេញ',
+    en: 'Phnom Penh, Cambodia',
+  },
 } as const;
 
 export const ABOUT_CONTENT: AboutContentData = {
-  sectionTag: 'អំពីខ្ញុំ & ដំណើរការងារ',
-  headline: 'ដំណើរដើមទង និងគោលការណ៍របស់ខ្ញុំ',
-  subheadline:
-    'ការកសាងកម្មវិធីចេញពីក្តីស្រឡាញ់ ឆ្ពោះទៅកាន់ការបង្កើតដំណោះស្រាយជាក់ស្តែងសម្រាប់មនុស្សគ្រប់គ្នា។',
-  leadBio:
-    'សួស្តី! ខ្ញុំបាទឈ្មោះ ទ្រី សេរីវិជ្ជា ជាអ្នកបង្កើតកម្មវិធី និងគេហទំព័រមួយរូបរស់នៅរាជធានីភ្នំពេញ។ បច្ចុប្បន្ន ខ្ញុំជានិស្សិតផ្នែកវិស្វកម្មបច្ចេកវិទ្យាព័ត៌មាន ដែលមានការចាប់អារម្មណ៍ និងក្តីស្រឡាញ់យ៉ាងជ្រាលជ្រៅលើការបង្កើតឧបករណ៍ឌីជីថលដែលមានប្រយោជន៍ និងជួយសម្រួលដល់ការរស់នៅ ក៏ដូចជាការបំពេញការងារប្រចាំថ្ងៃរបស់មនុស្សជុំវិញខ្លួន។',
+  sectionTag: { km: 'អំពីខ្ញុំ', en: 'ABOUT ME' },
+  headline: {
+    km: 'បង្កើតដោយការគិតគូរ អភិវឌ្ឍដោយគោលដៅច្បាស់លាស់',
+    en: 'Engineering with Clarity, Building for Real People',
+  },
+  leadBio: {
+    km: 'សួស្តី! ខ្ញុំឈ្មោះ ទ្រី សេរីវិជ្ជា ជាអ្នកអភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធកម្មវិធីនៅរាជធានីភ្នំពេញ។ បច្ចុប្បន្ន ខ្ញុំជានិស្សិតផ្នែកវិស្វកម្មបច្ចេកវិទ្យាព័ត៌មាន (ITE) ដែលស្រឡាញ់ការបង្កើតដំណោះស្រាយឌីជីថលជាក់ស្តែង ដើម្បីជួយសម្រួលការងារប្រចាំថ្ងៃ។',
+    en: 'Hello! I am Try Sereyvichea, an Information Technology Engineering student and Full-Stack Developer based in Phnom Penh, Cambodia, focused on building practical digital systems that solve everyday operational problems.',
+  },
   storyParagraphs: [
-    'ដំណើរនៃការសរសេរកូដរបស់ខ្ញុំ បានចាប់ផ្តើមចេញពីការចង់ដឹងចង់ឃើញអំពីរបៀបដែលកុំព្យូទ័រ និងគេហទំព័រដំណើរការ។ ពីការសរសេរកូដដោះស្រាយលំហាត់គណិតវិទ្យា និងតក្កវិទ្យាដំបូងៗ ខ្ញុំបានបន្តស្រាវជ្រាវ និងអនុវត្តជាក់ស្តែងឥតឈប់ឈរ រហូតឈានដល់ការកសាងប្រព័ន្ធគេហទំព័រពេញលេញមួយ ដែលរួមបញ្ចូលគ្នាតាំងពីផ្ទៃមុខកម្មវិធីដែលទាក់ទាញ ប្រព័ន្ធផ្ទុកទិន្នន័យរឹងមាំ រហូតដល់ការដាក់ឱ្យដំណើរការលើម៉ាស៊ីនបម្រើអ៊ីនធឺណិតប្រកបដោយសុវត្ថិភាព។',
-    'សម្រាប់ខ្ញុំ ការសរសេរកម្មវិធីមិនមែនគ្រាន់តែជាការធ្វើឱ្យកូដដំណើរការបាននោះទេ ប៉ុន្តែជាសិល្បៈនៃការរៀបចំកូដឱ្យមានសណ្តាប់ធ្នាប់ ងាយស្រួលយល់ និងងាយស្រួលថែទាំទៅថ្ងៃមុខ ដើម្បីធានាថាកម្មវិធីដែលបង្កើតឡើងពិតជាមានស្ថេរភាព និងផ្តល់ទំនុកចិត្តខ្ពស់ដល់អ្នកប្រើប្រាស់។',
+    {
+      km: 'ការងារសរសេរកូដរបស់ខ្ញុំចាប់ផ្តើមពីការចង់ដឹងថាតើកម្មវិធី និងគេហទំព័រដំណើរការយ៉ាងដូចម្តេចនៅពីក្រោយខ្នង។ ចាប់ពីការសរសេរកម្មវិធីគណិតវិទ្យាដំបូងៗ រហូតដល់ការកសាងប្រព័ន្ធគេហទំព័រពេញលេញ ខ្ញុំបានអនុវត្តផ្ទាល់ទាំងផ្នែកចំណុចប្រទាក់ខាងមុខ (Frontend) ម៉ាស៊ីនបម្រើ (Backend) មូលដ្ឋានទិន្នន័យ និងការបង្ហោះដំណើរការលើ Server។',
+      en: 'My journey started with curiosity about how software systems work beneath the surface. From early algorithmic math solvers to full-stack platforms, I have hands-on experience spanning UI engineering, backend APIs, database modeling, and cloud server deployment.',
+    },
+    {
+      km: 'សម្រាប់ខ្ញុំ កូដល្អមិនមែនគ្រាន់តែដំណើរការបាននោះទេ ប៉ុន្តែត្រូវតែស្អាត មានសុវត្ថិភាព ងាយស្រួលអាន និងអាចពង្រីកមុខងារថ្មីៗបន្តទៀតបានយ៉ាងរលូន។',
+      en: 'Good engineering is not just code that runs—it is clean, secure, readable, and built so teams can scale new features reliably over time.',
+    },
   ],
-  credentialNote:
-    'ក្រៅពីការសិក្សាលើជំនាញវិស្វកម្មនៅសាកលវិទ្យាល័យ ខ្ញុំក៏បានឆ្លងកាត់ការបណ្តុះបណ្តាល និងទទួលបានវិញ្ញាបនបត្របញ្ជាក់សមត្ថភាពផ្លូវការលើការគ្រប់គ្រងម៉ាស៊ីនបម្រើ និងការរៀបចំប្រព័ន្ធស្វ័យប្រវត្តិកម្រិតស្តង់ដារ ពីស្ថាប័នបច្ចេកវិទ្យាក្នុងស្រុកផងដែរ (លេខសម្គាល់៖ TFD-2026-000054)។',
+  credentialNote: {
+    km: 'បន្ថែមពីការសិក្សានៅសាកលវិទ្យាល័យ ខ្ញុំក៏បានបញ្ចប់វគ្គបណ្តុះបណ្តាលផ្លូវការលើការគ្រប់គ្រង Server និងប្រព័ន្ធស្វ័យប្រវត្តិកម្ម DevOps ពី TFDevs (លេខវិញ្ញាបនបត្រ៖ TFD-2026-000054)។',
+    en: 'Alongside university engineering studies, I earned an official DevOps Essential certification covering Linux servers, Docker, and CI/CD automation from TFDevs (Credential ID: TFD-2026-000054).',
+  },
+  stats: [
+    {
+      value: { km: '៣+', en: '3+' },
+      label: { km: 'ឆ្នាំនៃការសិក្សា និងអនុវត្តកូដ', en: 'Years Hands-On Coding' },
+    },
+    {
+      value: { km: '១០+', en: '10+' },
+      label: { km: 'គម្រោង និងប្រព័ន្ធសាកល្បង', en: 'Systems & Apps Built' },
+    },
+    {
+      value: { km: '១០០%', en: '100%' },
+      label: { km: 'ការប្តេជ្ញាលើគុណភាពកូដ', en: 'Focus on Clean Code' },
+    },
+  ],
   capabilities: [
     {
       id: 'frontend-dev',
-      title: 'ការអភិវឌ្ឍផ្ទៃមុខគេហទំព័រ',
-      description:
-        'បង្កើតទំព័រគេហទំព័រឱ្យមានភាពស្រស់ស្អាត ទាក់ទាញ និងងាយស្រួលប្រើប្រាស់។ ខ្ញុំរៀបចំប្លង់ឱ្យត្រូវតាមទម្រង់អេក្រង់នីមួយៗ មិនថានៅលើទូរស័ព្ទដៃ ថេប្លេត ឬកុំព្យូទ័រឡើយ ដោយផ្តោតលើភាពរលូននៃការចុចបញ្ជា និងល្បឿនឆ្លើយតបភ្លាមៗ។',
+      title: { km: 'ការរចនា និងអភិវឌ្ឍផ្ទៃមុខ (Frontend)', en: 'Frontend UI Engineering' },
+      description: {
+        km: 'បង្កើតគេហទំព័រដែលស្រស់ស្អាត ងាយស្រួលចុចបញ្ជា និងសម្របតាមទំហំអេក្រង់ទាំងទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ។',
+        en: 'Responsive, tactile web interfaces crafted with Vue 3, TypeScript, and Tailwind CSS across phone, tablet, and desktop screens.',
+      },
     },
     {
       id: 'backend-systems',
-      title: 'ការកសាងប្រព័ន្ធដំណើរការនៅពីក្រោយ',
-      description:
-        'បង្កើតប្រព័ន្ធតក្កវិជ្ជាដែលដំណើរការនៅពីក្រោយខ្នង ដើម្បីភ្ជាប់រាល់ការបញ្ជាពីអ្នកប្រើប្រាស់ទៅកាន់ប្រព័ន្ធខាងក្នុង។ ខ្ញុំយកចិត្តទុកដាក់លើការរៀបចំលំហូរការងារឱ្យច្បាស់លាស់ ការពារសុវត្ថិភាពព័ត៌មាន និងធានាថាកម្មវិធីដំណើរការបានត្រឹមត្រូវជានិច្ច។',
+      title: { km: 'ប្រព័ន្ធដំណើរការខាងក្រោយ (Backend)', en: 'Backend & API Architecture' },
+      description: {
+        km: 'រៀបចំប្រព័ន្ធតក្កវិជ្ជា API ការផ្ទៀងផ្ទាត់សិទ្ធិគណនី និងសុវត្ថិភាពទិន្នន័យឱ្យដំណើរការរឹងមាំ។',
+        en: 'Structured REST APIs, role-based access control, and server-side validation engineered for reliability and security.',
+      },
     },
     {
       id: 'data-management',
-      title: 'ការរៀបចំ និងគ្រប់គ្រងទិន្នន័យ',
-      description:
-        'រៀបចំរចនាសម្ព័ន្ធសម្រាប់ផ្ទុក និងចាត់ចែងព័ត៌មានឱ្យមានរបៀបរៀបរយ។ ការរៀបចំទិន្នន័យបានល្អជួយឱ្យកម្មវិធីអាចស្វែងរក រក្សាទុក និងទាញយកព័ត៌មានមកបង្ហាញបានយ៉ាងរហ័ស មិនស្មុគស្មាញ និងមានសុវត្ថិភាពខ្ពស់។',
+      title: { km: 'ការរចនាមូលដ្ឋានទិន្នន័យ', en: 'Database Design & Optimization' },
+      description: {
+        km: 'រៀបចំរចនាសម្ព័ន្ធទិន្នន័យ PostgreSQL, MySQL និង MongoDB ឱ្យងាយស្រួលស្វែងរក និងរក្សាទុកបានរហ័ស។',
+        en: 'Clean relational and document schemas in PostgreSQL, MySQL, and MongoDB tuned with proper indexing for fast queries.',
+      },
     },
     {
       id: 'server-deployment',
-      title: 'ការបង្ហោះ និងថែទាំម៉ាស៊ីនបម្រើ',
-      description:
-        'រៀបចំដាក់កម្មវិធីឱ្យដំណើរការលើប្រព័ន្ធអ៊ីនធឺណិតពិតប្រាកដ ដោយធានាលើការការពារសុវត្ថិភាព និងការរៀបចំប្រព័ន្ធស្វ័យប្រវត្តិកម្ម។ ខ្ញុំតាមដាន និងថែទាំម៉ាស៊ីនបម្រើឱ្យដំណើរការជាប្រចាំដោយរលូន គ្មានការរអាក់រអួល និងអាចទទួលការប្រើប្រាស់បានគ្រប់ពេលវេលា។',
-    },
-  ],
-  principles: [
-    {
-      id: 'understand-first',
-      title: 'ស្វែងយល់ពីបញ្ហាឱ្យច្បាស់មុនចាប់ផ្តើមសរសេរកូដ',
-      description:
-        'ខ្ញុំតែងតែចំណាយពេលស្តាប់ និងស្វែងយល់ពីតម្រូវការជាក់ស្តែងរបស់អ្នកប្រើប្រាស់ជាមុនសិន ពីព្រោះការយល់ច្បាស់ពីបញ្ហានាំទៅរកដំណោះស្រាយដែលសាមញ្ញ និងចំគោលដៅបំផុត។',
-    },
-    {
-      id: 'plan-structure',
-      title: 'រៀបចំរចនាសម្ព័ន្ធ និងគ្រោងការណ៍ទុកជាមុន',
-      description:
-        'មុននឹងចាប់ផ្តើមសរសេរកូដ ខ្ញុំគិតគូរ និងរៀបចំប្លង់នៃប្រព័ន្ធឱ្យបានម៉ត់ចត់ ដើម្បីឱ្យផ្នែកនីមួយៗអាចដំណើរការស៊ីសង្វាក់គ្នា និងងាយស្រួលពង្រីកមុខងារថ្មីៗនៅពេលក្រោយ។',
-    },
-    {
-      id: 'clean-maintainable',
-      title: 'សរសេរកូដឱ្យមានសណ្តាប់ធ្នាប់ និងងាយយល់',
-      description:
-        'ខ្ញុំប្រកាន់ខ្ជាប់នូវការសរសេរកូដដែលមានរបៀបរៀបរយ ច្បាស់លាស់ និងស្អាត ដែលជួយឱ្យខ្លួនឯង ឬអ្នកដទៃអាចអានយល់ និងកែលម្អបន្តបានយ៉ាងរហ័សដោយមិនមានការភ័ន្តច្រឡំ។',
-    },
-    {
-      id: 'security-performance',
-      title: 'យកចិត្តទុកដាក់លើសុវត្ថិភាព និងល្បឿនដំណើរការ',
-      description:
-        'សុវត្ថិភាពទិន្នន័យរបស់អ្នកប្រើប្រាស់ និងល្បឿននៃកម្មវិធីជាអាទិភាពចម្បង។ ខ្ញុំកាត់បន្ថយភាពយឺតយ៉ាវ និងការពារហានិភ័យផ្សេងៗ ដើម្បីផ្តល់បទពិសោធន៍ដ៏កក់ក្តៅដល់អ្នកប្រើប្រាស់។',
-    },
-    {
-      id: 'test-thoroughly',
-      title: 'ផ្ទៀងផ្ទាត់ និងធ្វើតេស្តឱ្យហ្មត់ចត់មុននឹងប្រគល់ការងារ',
-      description:
-        'រាល់មុខងារទាំងអស់ត្រូវតែឆ្លងកាត់ការសាកល្បង និងផ្ទៀងផ្ទាត់យ៉ាងលម្អិតលើគ្រប់ឧបករណ៍ ដើម្បីកាត់បន្ថយកំហុសឱ្យនៅកម្រិតទាបបំផុត មុនពេលដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការ។',
-    },
-    {
-      id: 'continuous-learning',
-      title: 'បន្តរៀនសូត្រ និងកែលម្អសមត្ថភាពជានិច្ច',
-      description:
-        'វិស័យបច្ចេកវិទ្យាតែងតែមានការរីកចម្រើនឥតឈប់ឈរ។ ខ្ញុំតែងតែឆ្លៀតពេលស្រាវជ្រាវ រៀនសូត្រពីវិធីសាស្ត្រថ្មីៗ និងអនុវត្តជាក់ស្តែង ដើម្បីអភិវឌ្ឍគុណភាពការងារឱ្យកាន់តែប្រសើរឡើង។',
+      title: { km: 'ការបង្ហោះ និងថែទាំ Server', en: 'Deployment & DevOps' },
+      description: {
+        km: 'ដាក់កម្មវិធីឱ្យដំណើរការលើអ៊ីនធឺណិតដោយប្រើ Docker, Linux និងប្រព័ន្ធស្វ័យប្រវត្តិកម្មប្រកបដោយស្ថិរភាព។',
+        en: 'Containerized deployments with Docker, Nginx, and Linux automation for predictable uptime and clean releases.',
+      },
     },
   ],
 };
@@ -121,263 +136,358 @@ export const ABOUT_CONTENT: AboutContentData = {
 export const SERVICES: readonly ServiceItem[] = [
   {
     id: 'frontend',
-    title: 'ការអភិវឌ្ឍចំណុចប្រទាក់ខាងមុខ',
-    description:
-      'ការកសាងចំណុចប្រទាក់ដែលរស់រវើក ងាយស្រួលបញ្ជា និងឆ្លើយតបលើគ្រប់ឧបករណ៍ ដោយប្រើប្រាស់សមាសភាគទំនើប និងចលនារលូន។',
+    title: { km: 'អភិវឌ្ឍចំណុចប្រទាក់គេហទំព័រ', en: 'Frontend Development' },
+    description: {
+      km: 'បង្កើតផ្ទាំងគេហទំព័រទំនើប ដែលផ្ទុកទំព័របានលឿន មើលទៅស្អាតច្បាស់ និងប្រើបានងាយលើគ្រប់ឧបករណ៍។',
+      en: 'Fast, clean, responsive interfaces built for everyday usability across mobile and desktop devices.',
+    },
     items: [
-      'ចំណុចប្រទាក់ដែលសម្របតាមទំហំអេក្រង់គ្រប់ប្រភេទ',
-      'ការគ្រប់គ្រងសមាសភាគកូដ និងស្ថានភាពទិន្នន័យប្រកបដោយប្រសិទ្ធភាព',
-      'ប្រព័ន្ធស្តង់ដាររចនា និងការកំណត់ទម្រង់ពណ៌ច្បាស់លាស់',
-      'ការបង្កើនល្បឿនផ្ទុកទំព័រ និងភាពងាយស្រួលក្នុងការប្រើប្រាស់',
+      { km: 'ប្លង់ឆ្លើយតបគ្រប់ទំហំអេក្រង់', en: 'Mobile-first responsive layouts' },
+      { km: 'សមាសភាគកូដ Vue 3 & TypeScript', en: 'Modular Vue 3 & TypeScript architecture' },
+      { km: 'អក្សរខ្មែរ និងអង់គ្លេសត្រឹមត្រូវតាមស្តង់ដារ', en: 'Crisp bilingual Khmer & English typography' },
     ],
     iconName: 'Layout',
-    accentColor: 'lavender',
   },
   {
     id: 'backend',
-    title: 'ការអភិវឌ្ឍប្រព័ន្ធដំណើរការខាងក្រោយ',
-    description:
-      'តក្កវិជ្ជាកម្មវិធីម៉ាស៊ីនបម្រើរឹងមាំ សេវាកម្មតភ្ជាប់ទិន្នន័យ និងប្រព័ន្ធផ្ទៀងផ្ទាត់សិទ្ធិប្រកបដោយសុវត្ថិភាពខ្ពស់។',
+    title: { km: 'កសាងប្រព័ន្ធ Server និង API', en: 'Backend & API Services' },
+    description: {
+      km: 'សរសេរប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ និងសេវាកម្មតភ្ជាប់ API ដែលមានសុវត្ថិភាព និងរៀបចំរចនាសម្ព័ន្ធច្បាស់លាស់។',
+      en: 'Maintainable Node.js and Express APIs with strict input validation and secure session handling.',
+    },
     items: [
-      'តក្កវិជ្ជាម៉ាស៊ីនបម្រើ និងការចាត់ចែងដំណើរការការងារស្របគ្នា',
-      'ស្ថាបត្យកម្មសេវាកម្មតភ្ជាប់ទិន្នន័យ និងការគ្រប់គ្រងកំណែប្រែ',
-      'ប្រព័ន្ធផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងការកំណត់សិទ្ធិតាមតួនាទី',
-      'ប្រព័ន្ធដំណើរការខាងក្រោយដែលអាចពង្រីកបាន និងងាយស្រួលថែទាំ',
+      { km: 'រចនាសម្ព័ន្ធ REST API ច្បាស់លាស់', en: 'Clean RESTful API design' },
+      { km: 'ប្រព័ន្ធចូលគណនី និងបែងចែកសិទ្ធិ', en: 'JWT auth & role-based permissions' },
+      { km: 'ការការពារសុវត្ថិភាព និងការបញ្ជូនទិន្នន័យរហ័ស', en: 'Rate limiting & input sanitization' },
     ],
     iconName: 'Server',
-    accentColor: 'periwinkle',
   },
   {
     id: 'fullstack',
-    title: 'ការអភិវឌ្ឍកម្មវិធីពេញលេញ',
-    description:
-      'ដំណោះស្រាយផលិតផលឌីជីថលពីដើមដល់ចប់ ដែលតភ្ជាប់ចំណុចប្រទាក់ខាងមុខជាមួយហេដ្ឋារចនាសម្ព័ន្ធមូលដ្ឋានទិន្នន័យដែលអាចពង្រីកបាន។',
+    title: { km: 'ប្រព័ន្ធកម្មវិធីពេញលេញ', en: 'Full-Stack Web Systems' },
+    description: {
+      km: 'តភ្ជាប់ផ្នែកខាងមុខ ផ្នែកខាងក្រោយ និងមូលដ្ឋានទិន្នន័យចូលគ្នាជាប្រព័ន្ធគ្រប់គ្រងតែមួយ។',
+      en: 'Complete end-to-end platforms integrating UI workflows, business logic, and persistent data storage.',
+    },
     items: [
-      'ការអភិវឌ្ឍផលិតផលឌីជីថលពេញលេញពីដើមដល់ចប់',
-      'ការតភ្ជាប់មូលដ្ឋានទិន្នន័យទំនាក់ទំនង និងទិន្នន័យឯកសារ',
-      'ការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវនៃទិន្នន័យរវាងផ្នែកខាងមុខ និងខាងក្រោយ',
-      'ការរៀបចំប្រព័ន្ធបញ្ចេញកម្មវិធីដោយស្វ័យប្រវត្តិតាមរយៈកញ្ចប់ឯករាជ្យ',
+      { km: 'ប្រព័ន្ធគ្រប់គ្រងសាលា និងអាជីវកម្ម', en: 'Academic & operational management portals' },
+      { km: 'ផ្ទាំងគ្រប់គ្រងទិន្នន័យតាមពេលវេលាជាក់ស្តែង', en: 'Real-time dashboards & live updates' },
+      { km: 'ការវេចខ្ចប់ និងដាក់ដំណើរការជាក់ស្តែង', en: 'Production bundling & release setup' },
     ],
     iconName: 'Layers',
-    accentColor: 'aqua',
   },
   {
     id: 'api-database',
-    title: 'ការតភ្ជាប់សេវាកម្ម និងមូលដ្ឋានទិន្នន័យ',
-    description:
-      'ការរៀបចំរចនាសម្ព័ន្ធទិន្នន័យប្រកបដោយប្រសិទ្ធភាព ការកែប្រែទម្រង់ទិន្នន័យ និងការតភ្ជាប់សេវាកម្មខាងក្រៅយ៉ាងរលូន។',
+    title: { km: 'មូលដ្ឋានទិន្នន័យ និង Cloud Server', en: 'Databases & Deployment' },
+    description: {
+      km: 'រៀបចំទម្រង់មូលដ្ឋានទិន្នន័យឱ្យត្រឹមត្រូវ និងដាក់ពង្រាយកម្មវិធីលើម៉ាស៊ីនបម្រើដោយប្រើ Docker។',
+      en: 'Structured schema design, database migrations, and containerized hosting setups.',
+    },
     items: [
-      'ការបង្កើតសេវាកម្មតភ្ជាប់ទិន្នន័យ និងឯកសារបច្ចេកទេសច្បាស់លាស់',
-      'ការរចនាម៉ូដែលទិន្នន័យដែលមានរចនាសម្ព័ន្ធ និងគ្មានរចនាសម្ព័ន្ធ',
-      'ការផ្ទៀងផ្ទាត់ទម្រង់ទិន្នន័យយ៉ាងហ្មត់ចត់ និងប្រព័ន្ធត្រួតពិនិត្យដំណើរការ',
-      'ប្រព័ន្ធរក្សាទុកទិន្នន័យបណ្តោះអាសន្នដែលមានល្បឿនឆ្លើយតបរហ័ស',
+      { km: 'PostgreSQL, MySQL & MongoDB', en: 'PostgreSQL, MySQL & MongoDB modeling' },
+      { km: 'កញ្ចប់ដំណើរការ Docker & Linux', en: 'Docker & Linux server configuration' },
+      { km: 'ការតាមដានល្បឿន និងស្ថិរភាពប្រព័ន្ធ', en: 'Performance tuning & uptime checks' },
     ],
     iconName: 'Database',
-    accentColor: 'indigo',
+  },
+] as const;
+
+export const REASONS_TO_WORK: readonly ReasonItem[] = [
+  {
+    id: 'clean-architecture',
+    title: { km: 'កូដស្អាត ងាយស្រួលថែទាំ', en: 'Clean & Maintainable Code' },
+    description: {
+      km: 'រៀបចំឯកសារកូដតាមផ្នែកច្បាស់លាស់ និងប្រើប្រាស់ TypeScript ដើម្បីកាត់បន្ថយកំហុស និងងាយស្រួលកែលម្អបន្ត។',
+      en: 'Modular file organization with strict TypeScript contracts so future updates never break existing screens.',
+    },
+    actionLabel: { km: 'មើលជំនាញបច្ចេកទេស', en: 'View Technical Stack' },
+    targetSection: '#skills',
+    iconName: 'Code2',
+  },
+  {
+    id: 'security-speed',
+    title: { km: 'សុវត្ថិភាព និងល្បឿនជាអាទិភាព', en: 'Security & Speed First' },
+    description: {
+      km: 'ផ្ទៀងផ្ទាត់ទិន្នន័យគ្រប់ជំហាន ការពារសិទ្ធិចូលប្រើ និងកាត់បន្ថយទំហំឯកសារដើម្បីឱ្យទំព័របើកបានរហ័ស។',
+      en: 'Strict input verification, safe auth flows, and lean asset bundles for fast loading on mobile networks.',
+    },
+    actionLabel: { km: 'មើលគម្រោងជាក់ស្តែង', en: 'Inspect Live Projects' },
+    targetSection: '#projects',
+    iconName: 'ShieldCheck',
+  },
+  {
+    id: 'end-to-end',
+    title: { km: 'ទទួលខុសត្រូវពីដើមដល់ចប់', en: 'End-to-End Ownership' },
+    description: {
+      km: 'ចាប់ពីការរៀបចំប្លង់ ការសរសេរកូដ រហូតដល់ការដាក់ឱ្យដំណើរការលើ Server ពិតប្រាកដ និងការធ្វើតេស្តលើឧបករណ៍ជាក់ស្តែង។',
+      en: 'From initial planning and interface craft to real deployment and cross-device testing before handoff.',
+    },
+    actionLabel: { km: 'ចាប់ផ្តើមពិភាក្សាការងារ', en: 'Start a Conversation' },
+    targetSection: '#contact',
+    iconName: 'Rocket',
+  },
+] as const;
+
+export const SKILL_METRICS: readonly SkillMetricCard[] = [
+  {
+    id: 'frontend-eng',
+    title: { km: 'ការអភិវឌ្ឍផ្នែកខាងមុខ (Frontend)', en: 'Frontend Engineering' },
+    percentage: 92,
+    summary: { km: 'Vue 3, TypeScript, Tailwind CSS', en: 'Vue 3, TypeScript, Tailwind CSS' },
+  },
+  {
+    id: 'backend-eng',
+    title: { km: 'ប្រព័ន្ធ Server និង REST API', en: 'Backend & API Logic' },
+    percentage: 86,
+    summary: { km: 'Node.js, Express, JWT Auth', en: 'Node.js, Express, JWT Auth' },
+  },
+  {
+    id: 'database-eng',
+    title: { km: 'ការរៀបចំមូលដ្ឋានទិន្នន័យ', en: 'Database Architecture' },
+    percentage: 84,
+    summary: { km: 'PostgreSQL, MongoDB, MySQL', en: 'PostgreSQL, MongoDB, MySQL' },
+  },
+  {
+    id: 'devops-eng',
+    title: { km: 'ការគ្រប់គ្រង Server និង DevOps', en: 'DevOps & Deployment' },
+    percentage: 80,
+    summary: { km: 'Docker, Linux, CI/CD, Nginx', en: 'Docker, Linux, CI/CD, Nginx' },
   },
 ] as const;
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     id: 'frontend',
-    title: 'ផ្នែកចំណុចប្រទាក់ខាងមុខ',
-    subtitle: 'ចំណុចប្រទាក់ដែលមានល្បឿនលឿន និងប្រព័ន្ធរចនាស្រស់ស្អាត',
+    title: { km: 'ផ្នែកចំណុចប្រទាក់ខាងមុខ (Frontend)', en: 'Frontend Engineering' },
+    subtitle: {
+      km: 'បច្ចេកវិទ្យាសម្រាប់សាងសង់ទំព័រគេហទំព័ររលូន និងឆ្លើយតបគ្រប់ទំហំអេក្រង់',
+      en: 'Tools for responsive interfaces and structured client state',
+    },
     iconName: 'Code2',
-    badgeAccent: 'violet',
     skills: [
       {
         name: 'Vue 3',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'ការរៀបចំកូដតាមទម្រង់ទំនើប និងមានរបៀបរៀបរយ',
-        brandColor: '#42B883',
+        highlight: {
+          km: 'សរសេរដោយប្រើ Composition API និងបែងចែកសមាសភាគកូដស្អាត',
+          en: 'Composition API architecture with modular reusable components',
+        },
         category: 'frontend',
       },
       {
         name: 'TypeScript',
-        experience: 'ជឿនលឿន',
-        highlight: 'កិច្ចសន្យាកូដច្បាស់លាស់ និង\u200Bការផ្ទៀងផ្ទាត់\u200Bប្រភេទត្រឹមត្រូវ',
-        brandColor: '#3178C6',
+        highlight: {
+          km: 'កំណត់ប្រភេទទិន្នន័យច្បាស់លាស់ ជួយការពារកំហុសមុនពេលដំណើរការ',
+          en: 'Strict interface contracts across UI components and API payloads',
+        },
         category: 'frontend',
       },
       {
         name: 'JavaScript',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'ស្តង់ដារទំនើប និងដំណើរការការងារស្របគ្នា',
-        brandColor: '#F7DF1E',
+        highlight: {
+          km: 'ស្តង់ដារ ESNext និងការគ្រប់គ្រងដំណើរការ Async យ៉ាងរលូន',
+          en: 'Modern ESNext standards and clean asynchronous control flow',
+        },
         category: 'frontend',
       },
       {
         name: 'Tailwind CSS',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'ប្រព័ន្ធខ្នាតរចនាស្តង់ដារ និងរចនាប័ទ្មទាក់ទាញ',
-        brandColor: '#06B6D4',
+        highlight: {
+          km: 'រចនាប្លង់តាមខ្នាតស្តង់ដារ លឿន និងស៊ីសង្វាក់គ្នាលើគ្រប់ទំព័រ',
+          en: 'Consistent utility-driven spacing, color tokens, and responsive grids',
+        },
         category: 'frontend',
       },
       {
         name: 'HTML5 & CSS3',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'រចនាសម្ព័ន្ធកូដត្រឹមត្រូវ និងការសម្របតាមទំហំអេក្រង់',
-        brandColor: '#E34F26',
+        highlight: {
+          km: 'រចនាសម្ព័ន្ធកូដត្រឹមត្រូវ ងាយស្រួលស្វែងរក (SEO) និងគាំទ្រការប្រើប្រាស់ទូទៅ',
+          en: 'Semantic markup, accessible landmarks, and clean modern layout rules',
+        },
         category: 'frontend',
       },
       {
         name: 'Three.js',
-        experience: 'ស្ទាត់ជំនាញ',
-        highlight: 'ការបង្ហាញរូបភាពបីវិមាត្រ\u200Bអន្តរកម្មលើគេហទំព័រ',
-        brandColor: '#0F172A',
+        highlight: {
+          km: 'បង្ហាញក្រាហ្វិក និងផ្ទាំងអន្តរកម្មលើគេហទំព័រតាមតម្រូវការ',
+          en: 'Interactive 3D scenes and hardware/math visualizations when needed',
+        },
         category: 'frontend',
       },
     ],
   },
   {
     id: 'backend',
-    title: 'ផ្នែកដំណើរការខាងក្រោយ',
-    subtitle: 'សេវាកម្មម៉ាស៊ីនបម្រើដែលអាចពង្រីកបាន និងប្រព័ន្ធការពារសុវត្ថិភាព',
+    title: { km: 'ផ្នែកដំណើរការខាងក្រោយ (Backend)', en: 'Backend & APIs' },
+    subtitle: {
+      km: 'សេវាកម្ម Server ដែលរឹងមាំ មានសុវត្ថិភាព និងដំណើរការទិន្នន័យត្រឹមត្រូវ',
+      en: 'Reliable server runtimes, APIs, and authentication layers',
+    },
     iconName: 'Server',
-    badgeAccent: 'cyan',
     skills: [
       {
         name: 'Node.js',
-        experience: 'ជឿនលឿន',
-        highlight: 'ដំណើរការការងារ\u200Bពហុភារកិច្ច\u200Bស្របគ្នាយ៉ាងរហ័ស',
-        brandColor: '#5FA04E',
+        highlight: {
+          km: 'ដំណើរការសំណើទិន្នន័យច្រើនស្របគ្នាបានរហ័ស និងមានស្ថិរភាព',
+          en: 'Fast event-driven server runtime for APIs and real-time services',
+        },
         category: 'backend',
       },
       {
         name: 'Express.js',
-        experience: 'ជឿនលឿន',
-        highlight: 'ស្ថាបត្យកម្មសេវាកម្ម\u200Bម៉ាស៊ីនបម្រើកម្រិតខ្ពស់',
-        brandColor: '#0F172A',
+        highlight: {
+          km: 'បែងចែក Routes, Controllers និង Services តាមលំដាប់ច្បាស់លាស់',
+          en: 'Clean layered routing, middleware pipelines, and error handling',
+        },
         category: 'backend',
       },
       {
         name: 'REST APIs',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'កិច្ចសន្យាកូដស្អាត និងការបែងចែកទំព័រទិន្នន័យ',
-        brandColor: '#6366F1',
+        highlight: {
+          km: 'រៀបចំ Endpoint តាមស្តង់ដារ HTTP និងមានការបែងចែកទំព័រទិន្នន័យត្រឹមត្រូវ',
+          en: 'Consistent response envelopes, status discipline, and pagination',
+        },
         category: 'backend',
       },
       {
         name: 'JWT & OAuth2',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការគ្រប់គ្រងសិទ្ធិប្រើប្រាស់\u200Bតាមតួនាទីជាក់លាក់',
-        brandColor: '#F59E0B',
+        highlight: {
+          km: 'ផ្ទៀងផ្ទាត់គណនី និងបែងចែកសិទ្ធិតាមតួនាទី',
+          en: 'Token-based authentication and role-scoped authorization guards',
+        },
         category: 'backend',
       },
       {
         name: 'WebSocket & SSE',
-        experience: 'ស្ទាត់ជំនាញ',
-        highlight: 'ការបញ្ជូនទិន្នន័យទៅវិញទៅមកភ្លាមៗ',
-        brandColor: '#10B981',
+        highlight: {
+          km: 'ធ្វើបច្ចុប្បន្នភាពទិន្នន័យភ្លាមៗដោយមិនបាច់ផ្ទុកទំព័រឡើងវិញ',
+          en: 'Live event streams for attendance tracking and status telemetry',
+        },
         category: 'backend',
       },
       {
         name: 'Security Middleware',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការការពារសុវត្ថិភាពបណ្តាញ និងកំណត់ចំនួនសំណើ',
-        brandColor: '#4F46E5',
+        highlight: {
+          km: 'ការពារការវាយប្រហារផ្សេងៗ ដូចជា Rate Limiting និងការត្រួតពិនិត្យទិន្នន័យបញ្ចូល',
+          en: 'Helmet headers, CORS whitelisting, rate limiting, and sanitization',
+        },
         category: 'backend',
       },
     ],
   },
   {
     id: 'database',
-    title: 'មូលដ្ឋានទិន្នន័យ និងឃ្លាំងផ្ទុកទិន្នន័យ',
-    subtitle: 'ការរៀបចំទិន្នន័យទំនាក់ទំនង ទិន្នន័យឯកសារ និងការបង្កើនល្បឿនចងចាំ',
+    title: { km: 'មូលដ្ឋានទិន្នន័យ (Databases)', en: 'Databases & Caching' },
+    subtitle: {
+      km: 'ការរៀបចំរចនាសម្ព័ន្ធទិន្នន័យ និងការបង្កើនល្បឿនទាញយកទិន្នន័យ',
+      en: 'Relational modeling, document stores, and low-latency caching',
+    },
     iconName: 'Database',
-    badgeAccent: 'indigo',
     skills: [
       {
         name: 'PostgreSQL',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការសរសេរសំណួរទិន្នន័យស្មុគស្មាញ និងការរៀបចំលិបិក្រម',
-        brandColor: '#336791',
+        highlight: {
+          km: 'រចនាតារាងទិន្នន័យទំនាក់ទំនង និងសរសេរសំណួរទិន្នន័យស្មុគស្មាញ',
+          en: 'Structured relational schemas, foreign keys, and indexed queries',
+        },
         category: 'database',
       },
       {
         name: 'MongoDB',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការចម្រាញ់ និងទាញទិន្នន័យស្មុគស្មាញ',
-        brandColor: '#47A248',
+        highlight: {
+          km: 'រៀបចំទិន្នន័យឯកសារ Mongoose និងប្រើ Index ដើម្បីស្វែងរកបានរហ័ស',
+          en: 'Document modeling with Mongoose and compound ESR indexing',
+        },
         category: 'database',
       },
       {
         name: 'MySQL',
-        experience: 'ស្ទាត់ជំនាញ',
-        highlight: 'ការរចនាម៉ូដែលទិន្នន័យ\u200Bទំនាក់ទំនងច្បាស់លាស់',
-        brandColor: '#00758F',
+        highlight: {
+          km: 'គ្រប់គ្រងទិន្នន័យប្រព័ន្ធគ្រប់គ្រងទូទៅ និងការរក្សាទុកប្រកបដោយសណ្តាប់ធ្នាប់',
+          en: 'Reliable transactional storage for academic and web backends',
+        },
         category: 'database',
       },
       {
         name: 'Redis',
-        experience: 'ស្ទាត់ជំនាញ',
-        highlight: 'ការគ្រប់គ្រងឃ្លាំងទិន្នន័យបណ្តោះអាសន្ន និងជួរការងារ',
-        brandColor: '#DC382D',
+        highlight: {
+          km: 'រក្សាទុកទិន្នន័យបណ្តោះអាសន្ន ជួយកាត់បន្ថយបន្ទុកលើមូលដ្ឋានទិន្នន័យ',
+          en: 'Fast in-memory caching for sessions and frequent lookups',
+        },
         category: 'database',
       },
       {
         name: 'Database Migrations',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការកែប្រែទម្រង់ទិន្នន័យ\u200Bដោយមិនបាច់ផ្អាកដំណើរការ',
-        brandColor: '#6366F1',
+        highlight: {
+          km: 'កែប្រែទម្រង់តារាងទិន្នន័យជាដំណាក់កាលដោយមិនបាត់បង់ទិន្នន័យចាស់',
+          en: 'Safe versioned schema changes across development and production',
+        },
         category: 'database',
       },
       {
         name: 'Prisma ORM',
-        experience: 'ស្ទាត់ជំនាញ',
-        highlight: 'ស្រទាប់ទិន្នន័យ\u200Bដែលមានការផ្ទៀងផ្ទាត់ប្រភេទកូដ',
-        brandColor: '#2D3748',
+        highlight: {
+          km: 'ភ្ជាប់ទិន្នន័យជាមួយ TypeScript ឱ្យកាន់តែងាយស្រួល និងមានសុវត្ថិភាព',
+          en: 'Type-safe database client with clean query ergonomics',
+        },
         category: 'database',
       },
     ],
   },
   {
     id: 'tools',
-    title: 'ឧបករណ៍វិស្វកម្ម និងស្វ័យប្រវត្តិកម្ម',
-    subtitle: 'ការវេចខ្ចប់កម្មវិធី បរិស្ថានអភិវឌ្ឍន៍ និងខ្សែសង្វាក់បញ្ចេញប្រព័ន្ធស្វ័យប្រវត្តិ',
+    title: { km: 'ឧបករណ៍ និង DevOps', en: 'Tooling & DevOps' },
+    subtitle: {
+      km: 'ការគ្រប់គ្រងកំណែប្រែកូដ ការវេចខ្ចប់កម្មវិធី និងការបង្ហោះលើម៉ាស៊ីនបម្រើ',
+      en: 'Version control, build tooling, and containerized server workflows',
+    },
     iconName: 'Cpu',
-    badgeAccent: 'emerald',
     skills: [
       {
         name: 'Git & GitHub',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'ការគ្រប់គ្រងកំណែប្រែកូដជាប្រព័ន្ធ និងការងារជាក្រុម',
-        brandColor: '#F05032',
+        highlight: {
+          km: 'គ្រប់គ្រងសាខាកូដ ពិនិត្យកូដ និងសហការការងារជាក្រុម',
+          en: 'Clean branching workflows, commit hygiene, and collaboration',
+        },
         category: 'tools',
       },
       {
         name: 'Docker',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការបង្កើតកញ្ចប់ដំណើរការ\u200Bប្រព័ន្ធជាដំណាក់កាល',
-        brandColor: '#2496ED',
+        highlight: {
+          km: 'វេចខ្ចប់កម្មវិធី និងមូលដ្ឋានទិន្នន័យឱ្យដំណើរការដូចគ្នាគ្រប់ម៉ាស៊ីន',
+          en: 'Multi-stage Dockerfiles and Docker Compose local/prod stacks',
+        },
         category: 'tools',
       },
       {
         name: 'Vite',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'ការវេចខ្ចប់កូដមានល្បឿនលឿន និងទម្ងន់ស្រាល',
-        brandColor: '#646CFF',
+        highlight: {
+          km: 'បង្កើត និងចងក្រងឯកសារគេហទំព័រឱ្យមានទំហំតូច និងផ្ទុកបានលឿន',
+          en: 'Rapid local dev servers and lean optimized production bundles',
+        },
         category: 'tools',
       },
       {
         name: 'Postman',
-        experience: 'ជឿនលឿន',
-        highlight: 'ការផ្ទៀងផ្ទាត់កិច្ចសន្យា\u200Bតភ្ជាប់ទិន្នន័យ\u200Bដោយស្វ័យប្រវត្តិ',
-        brandColor: '#FF6C37',
+        highlight: {
+          km: 'សាកល្បង និងផ្ទៀងផ្ទាត់រាល់ Endpoint API មុនពេលភ្ជាប់ជាមួយផ្ទៃមុខ',
+          en: 'Endpoint verification, payload contracts, and auth flow testing',
+        },
         category: 'tools',
       },
       {
         name: 'VS Code',
-        experience: 'កម្រិតខ្ពស់',
-        highlight: 'បរិស្ថានសរសេរកូដ\u200Bប្រកបដោយភាពរហ័សរហួន',
-        brandColor: '#007ACC',
+        highlight: {
+          km: 'រៀបចំបរិស្ថានសរសេរកូដ និងឧបករណ៍ជំនួយឱ្យធ្វើការបានរហ័ស',
+          en: 'Customized TypeScript and Vue tooling workflow',
+        },
         category: 'tools',
       },
       {
         name: 'Linux / Bash',
-        experience: 'ស្ទាត់ជំនាញ',
-        highlight: 'ការបញ្ជា និងគ្រប់គ្រងដំណើរការសេវាកម្មម៉ាស៊ីនបម្រើ',
-        brandColor: '#FCC624',
+        highlight: {
+          km: 'បញ្ជា និងរៀបចំសេវាកម្ម Nginx, SSH និងប្រព័ន្ធលើម៉ាស៊ីនបម្រើ Linux',
+          en: 'CLI server administration, Nginx routing, and deployment scripting',
+        },
         category: 'tools',
       },
     ],
@@ -387,210 +497,283 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
 export const PROJECTS: readonly Project[] = [
   {
     id: 'ite-a3-ecosystem',
-    title: 'ប្រព័ន្ធគ្រប់គ្រងនិស្សិតវិស្វកម្មបច្ចេកវិទ្យាព័ត៌មាន',
-    tagline:
-      'ប្រព័ន្ធគ្រប់គ្រងប្រតិបត្តិការសាលា វត្តមានស្កេនតាមទីតាំងភូមិសាស្ត្រពិត និងការចាត់ចែងវេនស្វ័យប្រវត្តិ',
-    category: 'Full Stack',
-    description:
-      'វេទិកាគ្រប់គ្រងកិច្ចការសិក្សាកម្រិតស្ថាប័ន រួមបញ្ចូលប្រព័ន្ធវត្តមានស្កេនដែលការពារការបន្លំតាមរយៈទីតាំងភូមិសាស្ត្រជាក់ស្តែង ការចាត់ចែងវេនបំពេញភារកិច្ចស្វ័យប្រវត្តិ និងការធ្វើសមកាលកម្មទិន្នន័យក្នុងពេលជាក់ស្តែង។',
-    challenge:
-      'ការទប់ស្កាត់ការបន្លំស្កេនវត្តមានជំនួសគ្នា ព្រមទាំងការលុបបំបាត់បញ្ហាពន្យារពេលនៃម៉ាស៊ីនបម្រើពេលចាប់ផ្តើមដំបូង និងការគណនាថ្ងៃឈប់សម្រាកតាមប្រតិទិនចន្ទគតិខ្មែរដ៏ស្មុគស្មាញ។',
-    solution:
-      'បានរៀបចំក្បួនដោះស្រាយផ្ទៀងផ្ទាត់ទីតាំងភូមិសាស្ត្រតាមកូអរដោនេផែនដី បង្កើតយន្តការការពារការគាំងដំណើរការក្នុងអង្គចងចាំ និងបង្កើតក្បួនដោះស្រាយផ្គូផ្គងវេនដោយស្វ័យប្រវត្តិ។',
+    title: {
+      km: 'ប្រព័ន្ធគ្រប់គ្រងការសិក្សា និងវត្តមាន ITE A3',
+      en: 'ITE A3 Academic & Attendance Platform',
+    },
+    tagline: {
+      km: 'ប្រព័ន្ធស្កេនវត្តមានតាមទីតាំងភូមិសាស្ត្រពិត និងការរៀបចំវេនប្រចាំថ្ងៃ',
+      en: 'Geolocation-verified attendance, projector shift scheduling, and campus operations',
+    },
+    category: { km: 'ប្រព័ន្ធពេញលេញ (Full Stack)', en: 'Full Stack' },
+    description: {
+      km: 'វេទិកាគ្រប់គ្រងការសិក្សា និងប្រតិបត្តិការថ្នាក់រៀន ដែលរួមបញ្ចូលប្រព័ន្ធស្កេនវត្តមានការពារការបន្លំតាមទីតាំង GPS ពិតប្រាកដ ការចាត់ចែងវេនប្រចាំថ្ងៃ និងកាលវិភាគសិក្សា។',
+      en: 'A campus operations platform featuring anti-spoof geolocation attendance check-in, automated shift rotation, and live schedule tracking.',
+    },
+    challenge: {
+      km: 'ទប់ស្កាត់ការស្កេនវត្តមានជំនួសគ្នាពីចម្ងាយ កាត់បន្ថយការយឺតយ៉ាវពេលបើកប្រព័ន្ធដំបូង និងដោះស្រាយការគណនាថ្ងៃបុណ្យជាតិតាមប្រតិទិនចន្ទគតិខ្មែរ។',
+      en: 'Preventing remote proxy check-ins, eliminating cold-start delays, and accurately handling Khmer lunar calendar holidays in scheduling.',
+    },
+    solution: {
+      km: 'បានអនុវត្តការផ្ទៀងផ្ទាត់ទីតាំងតាមកូអរដោនេផែនដី ប្រព័ន្ធចងចាំបណ្តោះអាសន្នសម្រាប់ទិន្នន័យសកម្ម និងក្បួនដោះស្រាយផ្គូផ្គងវេនដោយស្វ័យប្រវត្តិ។',
+      en: 'Implemented coordinate geofencing validation, optimized hot-path caching, and deterministic shift scheduling logic.',
+    },
     metrics: [
-      { label: 'ទំហំកូដសរុប', value: '៥៧ពាន់ បន្ទាត់' },
-      { label: 'ល្បឿនឆ្លើយតប', value: 'ក្រោម ៥០មិល្លីវិនាទី' },
-      { label: 'សុវត្ថិភាពវត្តមាន', value: 'ការពារការបន្លំ ១០០%' },
+      {
+        label: { km: 'ទំហំប្រព័ន្ធ', en: 'Codebase' },
+        value: { km: '៥៧ពាន់+ បន្ទាត់', en: '57K+ Lines' },
+      },
+      {
+        label: { km: 'ល្បឿនឆ្លើយតប', en: 'API Latency' },
+        value: { km: 'ក្រោម ៥០ms', en: '< 50ms' },
+      },
+      {
+        label: { km: 'សុវត្ថិភាពវត្តមាន', en: 'Check-In Security' },
+        value: { km: 'ផ្ទៀងផ្ទាត់ទីតាំងផ្ទាល់', en: 'GPS Verified' },
+      },
     ],
     tags: ['Vue 3', 'TypeScript', 'Node.js'],
     featured: true,
     demoUrl: 'https://ite.dytetech.com',
     githubUrl: '',
-    accentColor: 'indigo',
     mockupType: 'campus',
     imageUrl: '/images/projects/ite-a3.png',
-    imageAlt: 'ប្រព័ន្ធគ្រប់គ្រងការសិក្សា ITE A3 - វេទិកាវេនយកប្រូដិកទ័រ និងកាលវិភាគ',
+    imageAlt: {
+      km: 'រូបភាពប្រព័ន្ធគ្រប់គ្រងការសិក្សា ITE A3',
+      en: 'ITE A3 Academic and Schedule Platform Preview',
+    },
   },
   {
     id: 'linear-systems-optimizer',
-    title: 'ប្រព័ន្ធគ្រប់គ្រងកាលវិភាគណាត់ជួបមន្ទីរពេទ្យ',
-    tagline:
-      'ប្រព័ន្ធគណនាម៉ាទ្រីសលីនេអ៊ែរ ក្បួនដោះស្រាយ Gaussian Elimination & Least Squares សម្រាប់ការបែងចែកធនធាន',
-    category: 'Mathematics',
-    description:
-      'វេទិកាគំរូគណិតវិទ្យាកុំព្យូទ័រ ដែលអនុវត្តវិធីសាស្ត្រពិជគណិតលីនេអ៊ែរ និង Least Squares ជាមួយ Partial Pivoting ដើម្បីបង្កើនប្រសិទ្ធភាពនៃការបែងចែកធនធានវេជ្ជសាស្ត្រក្នុងមន្ទីរពេទ្យ។',
-    challenge:
-      'ការអនុវត្តក្បួនដោះស្រាយ Gaussian Elimination និងសមីការ Least Squares (AᵀAx = Aᵀb) លើកម្មវិធីរុករកដោយមិនឱ្យបាត់បង់ភាពជាក់លាក់នៃលេខទសភាគលើម៉ាទ្រីសធំៗ។',
-    solution:
-      'បានបង្កើតម៉ាស៊ីនដោះស្រាយលើកម្មវិធីរុករកដោយផ្ទាល់ ដោយប្រើបច្ចេកទេស Partial Pivoting កម្រិតអត់ឱន Epsilon (1e-10) ការប្តូរទិសដៅម៉ាទ្រីស និងការបង្ហាញជំហានគណនាតាមពេលវេលាជាក់ស្តែង។',
+    title: {
+      km: 'ប្រព័ន្ធគណនាកាលវិភាគណាត់ជួបមន្ទីរពេទ្យ',
+      en: 'Hospital Schedule Linear Systems Solver',
+    },
+    tagline: {
+      km: 'ការអនុវត្តពិជគណិតលីនេអ៊ែរ Gaussian Elimination & Least Squares លើកម្មវិធីរុករក',
+      en: 'Interactive Linear Algebra & Least Squares optimization for resource scheduling',
+    },
+    category: { km: 'គណិតវិទ្យាកុំព្យូទ័រ', en: 'Mathematics' },
+    description: {
+      km: 'កម្មវិធីគណនាគណិតវិទ្យាដែលអនុវត្តវិធីសាស្ត្រ Gaussian Elimination និង Least Squares ដើម្បីជួយបែងចែកពេលវេលា និងធនធានវេជ្ជសាស្ត្រឱ្យមានប្រសិទ្ធភាព។',
+      en: 'A numerical computation web tool applying Gaussian Elimination with Partial Pivoting and Least Squares modeling to balance clinical schedules.',
+    },
+    challenge: {
+      km: 'រក្សាភាពត្រឹមត្រូវនៃលេខទសភាគលើម៉ាទ្រីសទំហំធំ និងបង្ហាញជំហានគណនាម្តងមួយជំហានឱ្យងាយស្រួលតាមដាន និងយល់ច្បាស់។',
+      en: 'Maintaining floating-point accuracy on larger matrices while rendering clear step-by-step elimination stages directly in the browser.',
+    },
+    solution: {
+      km: 'បានសរសេរម៉ាស៊ីនគណនាដោយប្រើបច្ចេកទេស Partial Pivoting កម្រិតលម្អៀង Epsilon (1e-10) និងបង្ហាញលទ្ធផលជាជំហានភ្លាមៗ។',
+      en: 'Built an in-browser solver using Partial Pivoting with 1e-10 epsilon precision and live step inspection.',
+    },
     metrics: [
-      { label: 'ក្បួនដោះស្រាយ', value: 'O(n³) Gaussian' },
-      { label: 'ទំហំម៉ាទ្រីស', value: 'ដល់ ១០×១០' },
-      { label: 'កម្រិតលម្អៀង', value: '1e-10 Epsilon' },
+      {
+        label: { km: 'ក្បួនដោះស្រាយ', en: 'Algorithm' },
+        value: { km: 'Gaussian O(n³)', en: 'O(n³) Gaussian' },
+      },
+      {
+        label: { km: 'ទំហំម៉ាទ្រីស', en: 'Matrix Size' },
+        value: { km: 'រហូតដល់ ១០×១០', en: 'Up to 10×10' },
+      },
+      {
+        label: { km: 'ភាពជាក់លាក់', en: 'Precision' },
+        value: { km: '1e-10 Epsilon', en: '1e-10 Epsilon' },
+      },
     ],
     tags: ['Vue 3', 'Linear Algebra', 'Numerical Methods'],
     featured: false,
     demoUrl: 'https://math.dytetech.com',
     githubUrl: '',
-    accentColor: 'indigo',
     mockupType: 'math',
     imageUrl: '/images/projects/healthcare-optimization.png',
-    imageAlt: 'ប្រព័ន្ធគ្រប់គ្រងកាលវិភាគណាត់ជួបមន្ទីរពេទ្យ',
+    imageAlt: {
+      km: 'រូបភាពប្រព័ន្ធគណនាកាលវិភាគណាត់ជួបមន្ទីរពេទ្យ',
+      en: 'Hospital Appointment Linear Optimization Preview',
+    },
   },
   {
     id: 'digital-door-lock-system',
-    title: 'ប្រព័ន្ធគ្រប់គ្រងសោរទ្វារឌីជីថលឆ្លាតវៃ',
-    tagline:
-      'ស្ថាបត្យកម្មសុវត្ថិភាពទ្វារឆ្លាតវៃ Dual-Microcontroller (Arduino Uno & Nano) ជាមួយ ៤ កម្រិតផ្ទៀងផ្ទាត់ និងផ្ទាំងបញ្ជា Web Bluetooth',
-    category: 'Hardware / Embedded Systems',
-    description:
-      'ប្រព័ន្ធសុវត្ថិភាពផ្នែករឹង និងផ្ទាំងគ្រប់គ្រងគេហទំព័រសម្រាប់មហាវិទ្យាល័យវិស្វកម្ម។ ដំណើរការដោយក្បួនដោះស្រាយសមកាលកម្មរវាង Arduino Uno Master និង Nano Slave តាមច្រក I2C/UART រួមបញ្ចូល ៤ ស្រទាប់ផ្ទៀងផ្ទាត់៖ ក្តារចុច ៤x៤, ស្កេនក្រយៅដៃអុបទិក, កាត RFID ឥតខ្សែ, និងការបញ្ជាពីចម្ងាយតាម Web Bluetooth Telemetry។',
-    challenge:
-      'ការសមកាលកម្មទិន្នន័យរវាងម៉ាស៊ីនមីក្រូកុងត្រូល័រទាំងពីរក្នុងល្បឿនលឿនដោយមិនឱ្យគាំងដំណើរការ (Zero Race Conditions), ការគ្រប់គ្រងចរន្តម៉ូទ័រ Solenoid/Servo ដោយសុវត្ថិភាព, និងការបង្កើតផ្ទាំង Web Portal ដែលបញ្ជាតាមរយៈ Web Bluetooth API ដោយផ្ទាល់ពីកម្មវិធីរុករក។',
-    solution:
-      'បានរចនាសៀគ្វីបែងចែក Master-Slave ជាមួយ Hardware Interrupt Handling, ក្បួនដោះស្រាយ State-Machine សម្រាប់ទប់ស្កាត់ការកកស្ទះទិន្នន័យលើ Serial Bus, និងបង្កើតចំណុចប្រទាក់ Web Dashboard ទំនើបតាមរចនាបថ Apple Design ដែលបង្ហាញទិន្នន័យ Telemetry និងប្រវត្តិការចេញចូលក្នុងពេលជាក់ស្តែង។',
+    title: {
+      km: 'ប្រព័ន្ធសោរទ្វារឌីជីថលឆ្លាតវៃ (IoT)',
+      en: 'Smart Digital Door Lock System (IoT)',
+    },
+    tagline: {
+      km: 'ប្រព័ន្ធ Arduino Uno & Nano សុវត្ថិភាព ៤ កម្រិត ភ្ជាប់ជាមួយផ្ទាំងបញ្ជា Web Bluetooth',
+      en: 'Dual-microcontroller security lock with 4 auth layers and Web Bluetooth portal',
+    },
+    category: { km: 'ផ្នែករឹង និង IoT', en: 'Hardware / Embedded' },
+    description: {
+      km: 'ប្រព័ន្ធសុវត្ថិភាពទ្វារឆ្លាតវៃសម្រាប់មហាវិទ្យាល័យវិស្វកម្ម ដែលដំណើរការលើ Arduino Uno Master និង Nano Slave រួមបញ្ចូលក្តារចុច ស្កេនក្រយៅដៃ កាត RFID និងការបញ្ជាតាម Web Bluetooth។',
+      en: 'Embedded hardware security system combining keypad PIN, optical fingerprint, RFID cards, and browser-based Web Bluetooth telemetry.',
+    },
+    challenge: {
+      km: 'ធ្វើឱ្យមីក្រូកុងត្រូល័រទាំងពីរផ្ទេរទិន្នន័យគ្នាបានលឿនដោយគ្មានការគាំង គ្រប់គ្រងចរន្តភ្លើងម៉ូទ័រសោរ និងបញ្ជាផ្ទាល់ពីគេហទំព័រតាម Bluetooth។',
+      en: 'Synchronizing dual-microcontroller serial communication reliably without race conditions while supporting live browser BLE control.',
+    },
+    solution: {
+      km: 'បានរចនាសៀគ្វី Master-Slave តាម I2C/UART ប្រើ State-Machine ការពារការកកស្ទះទិន្នន័យ និងសាងសង់ Web Dashboard បង្ហាញប្រវត្តិចេញចូលភ្លាមៗ។',
+      en: 'Engineered a Master-Slave I2C/UART state machine paired with a real-time Web Bluetooth telemetry dashboard.',
+    },
     metrics: [
-      { label: 'ស្រទាប់សុវត្ថិភាព', value: '៤ កម្រិត (Biometrics, RFID, Keypad, BLE)' },
-      { label: 'មីក្រូកុងត្រូល័រ', value: 'Arduino Uno + Nano' },
-      { label: 'ល្បឿនឆ្លើយតប', value: 'ក្រោម ១០០មិល្លីវិនាទី' },
+      {
+        label: { km: 'ស្រទាប់សុវត្ថិភាព', en: 'Auth Layers' },
+        value: { km: '៤ កម្រិត', en: '4 Layers' },
+      },
+      {
+        label: { km: 'ផ្នែករឹងស្នូល', en: 'Hardware' },
+        value: { km: 'Uno + Nano', en: 'Uno + Nano' },
+      },
+      {
+        label: { km: 'ល្បឿនឆ្លើយតប', en: 'Response' },
+        value: { km: 'ក្រោម ១០០ms', en: '< 100ms' },
+      },
     ],
     tags: ['Vue 3', 'IoT / Embedded', 'Arduino', 'Web Bluetooth'],
     featured: false,
     demoUrl: 'https://iee.dytetech.com',
     githubUrl: '',
-    accentColor: 'emerald',
     mockupType: 'hardware',
     imageUrl: '/images/projects/digital-door-lock.png',
-    imageAlt: 'ប្រព័ន្ធគ្រប់គ្រងសោរទ្វារឌីជីថលឆ្លាតវៃ — IEE Digital Door Lock System',
+    imageAlt: {
+      km: 'រូបភាពប្រព័ន្ធសោរទ្វារឌីជីថលឆ្លាតវៃ',
+      en: 'Digital Door Lock Web Bluetooth Dashboard Preview',
+    },
   },
 ] as const;
 
 export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     number: '01',
-    title: 'ស្វែងយល់ និងកំណត់បញ្ហា',
-    summary: 'ស្វែងយល់ពីតម្រូវការអ្នកប្រើប្រាស់ និងឫសគល់នៃបញ្ហា។',
-    description:
-      'សិក្សាស៊ីជម្រៅលើតម្រូវការផលិតផល លំហូរនៃអ្នកប្រើប្រាស់គោលដៅ ឧបសគ្គបច្ចេកទេស និងការរំពឹងទុកនៃប្រព័ន្ធ ដើម្បីកំណត់គោលដៅដែលអាចវាស់វែងបានច្បាស់លាស់។',
-    deliverables: ['ឯកសារកំណត់តម្រូវការ', 'ផែនទីដំណើរអ្នកប្រើប្រាស់', 'លក្ខណៈវិនិច្ឆ័យជោគជ័យ'],
+    title: { km: 'ស្វែងយល់ពីបញ្ហា', en: 'Discover' },
+    summary: { km: 'ស្តាប់តម្រូវការពិត', en: 'Clarify real needs' },
+    description: {
+      km: 'សិក្សាពីគោលបំណង លំហូរការងារជាក់ស្តែង និងលក្ខខណ្ឌបច្ចេកទេសជាក់ស្តែង។',
+      en: 'Align on goals, user workflows, and practical technical constraints.',
+    },
+    deliverables: [
+      { km: 'កំណត់ត្រាតម្រូវការ', en: 'Scope brief' },
+      { km: 'លំហូរការងារ', en: 'User flow' },
+    ],
   },
   {
     number: '02',
-    title: 'រៀបចំផែនការស្ថាបត្យកម្ម',
-    summary: 'កំណត់ស្ថាបត្យកម្ម លំហូរទិន្នន័យ និងជម្រើសបច្ចេកវិទ្យា។',
-    description:
-      'រៀបចំស្ថាបត្យកម្មប្រព័ន្ធដ៏រឹងមាំ ម៉ូដែលទិន្នន័យ កិច្ចសន្យាទម្រង់ទិន្នន័យ និងជ្រើសរើសបណ្ណាល័យកូដ ព្រមទាំងបរិស្ថានដាក់ពង្រាយដែលសមស្របបំផុត។',
+    title: { km: 'រៀបចំគ្រោងប្រព័ន្ធ', en: 'Architect' },
+    summary: { km: 'រៀបចំរចនាសម្ព័ន្ធ', en: 'Structure data & APIs' },
+    description: {
+      km: 'កំណត់តារាងទិន្នន័យ ទម្រង់ API និងជ្រើសរើសបច្ចេកវិទ្យាដែលសមស្រប។',
+      en: 'Design database schemas, API contracts, and clean system boundaries.',
+    },
     deliverables: [
-      'ដ្យាក្រាមស្ថាបត្យកម្មប្រព័ន្ធ',
-      'កិច្ចសន្យាទម្រង់ទិន្នន័យ',
-      'ផែនទីបង្ហាញផ្លូវបច្ចេកវិទ្យា',
+      { km: 'ម៉ូដែលទិន្នន័យ', en: 'Data model' },
+      { km: 'ប្លង់ API', en: 'API plan' },
     ],
   },
   {
     number: '03',
-    title: 'រចនាចំណុចប្រទាក់',
-    summary: 'រៀបចំចំណុចប្រទាក់ អន្តរកម្ម និងភាពឆ្លើយតបលើគ្រប់ឧបករណ៍។',
-    description:
-      'រចនាចំណុចប្រទាក់ដែលស្អាត និងងាយស្រួលបញ្ជា ដោយមានឋានានុក្រមអក្សរច្បាស់លាស់ កម្រិតពណ៌តាមស្តង់ដារ ចលនារលូន និងប្លង់សម្របតាមទំហំអេក្រង់។',
+    title: { km: 'រចនាចំណុចប្រទាក់', en: 'Design UI' },
+    summary: { km: 'ប្លង់ស្អាត ងាយស្រួលប្រើ', en: 'Simple & clear layout' },
+    description: {
+      km: 'រៀបចំប្លង់អេក្រង់ ពណ៌ និងទំហំអក្សរឱ្យមើលស្រួលលើទូរស័ព្ទ និងកុំព្យូទ័រ។',
+      en: 'Craft uncluttered screens with strong contrast and responsive sizing.',
+    },
     deliverables: [
-      'ប្រព័ន្ធខ្នាតរចនាស្តង់ដារ',
-      'គំនូសប្លង់ទម្រង់អេក្រង់',
-      'លក្ខណៈបច្ចេកទេសនៃអន្តរកម្ម',
+      { km: 'ប្រព័ន្ធពណ៌ និងអក្សរ', en: 'Design tokens' },
+      { km: 'ប្លង់អេក្រង់', en: 'Screen layouts' },
     ],
   },
   {
     number: '04',
-    title: 'សរសេរកូដ និងអភិវឌ្ឍន៍',
-    summary: 'បង្កើតសមាសភាគប្រើឡើងវិញបាន តក្កវិជ្ជាកម្មវិធី និងការតភ្ជាប់ទិន្នន័យ។',
-    description:
-      'សរសេរកូដស្អាត និងមានប្រភេទច្បាស់លាស់ជាមួយទម្រង់កូដទំនើប កិច្ចសន្យាតឹងរ៉ឹង សេវាកម្មម៉ូឌុល និងការគ្រប់គ្រងកំហុសទូលំទូលាយ។',
+    title: { km: 'សរសេរកូដ និងភ្ជាប់ប្រព័ន្ធ', en: 'Build' },
+    summary: { km: 'អភិវឌ្ឍកូដស្អាត', en: 'Clean typed codebase' },
+    description: {
+      km: 'សរសេរកូដតាមផ្នែកច្បាស់លាស់ ភ្ជាប់ Backend និងផ្ទៀងផ្ទាត់សុវត្ថិភាព។',
+      en: 'Implement modular frontend components, APIs, and validation rules.',
+    },
     deliverables: [
-      'សមាសភាគកូដតាមផ្នែក',
-      'សេវាកម្មតភ្ជាប់ទិន្នន័យត្រឹមត្រូវ',
-      'ប្រព័ន្ធគ្រប់គ្រងស្ថានភាពទិន្នន័យ',
+      { km: 'កូដប្រភពស្អាត', en: 'Modular code' },
+      { km: 'ការតភ្ជាប់ទិន្នន័យ', en: 'API integration' },
     ],
   },
   {
     number: '05',
-    title: 'ធ្វើតេស្ត និងដាក់ឱ្យដំណើរការ',
-    summary: 'ផ្ទៀងផ្ទាត់មុខងារ កែតម្រូវបញ្ហា និងរៀបចំបញ្ចេញប្រព័ន្ធ។',
-    description:
-      'ធ្វើតេស្តផ្ទៀងផ្ទាត់ដោយស្វ័យប្រវត្តិ ត្រួតពិនិត្យល្បឿនផ្ទុកទំព័រ ផ្ទៀងផ្ទាត់លើឧបករណ៍ផ្សេងៗ និងបញ្ចេញកម្មវិធីតាមរយៈកញ្ចប់ដំណើរការឯករាជ្យ។',
+    title: { km: 'តេស្ត និងដាក់ដំណើរការ', en: 'Ship' },
+    summary: { km: 'ពិនិត្យមុនប្រគល់', en: 'Verify & deploy' },
+    description: {
+      km: 'សាកល្បងលើឧបករណ៍ជាក់ស្តែង ពិនិត្យល្បឿន និងដាក់ឱ្យដំណើរការលើ Server។',
+      en: 'Cross-device testing, bundle checks, and clean production release.',
+    },
     deliverables: [
-      'ការត្រួតពិនិត្យគុណភាព និងល្បឿន',
-      'ការរៀបចំកូដដោយគ្មានកំហុស',
-      'ការដាក់ពង្រាយលើប្រព័ន្ធដំណើរការ',
+      { km: 'ការធ្វើតេស្តលើឧបករណ៍', en: 'QA verification' },
+      { km: 'ដាក់ដំណើរការផ្ទាល់', en: 'Live deployment' },
     ],
-  },
-] as const;
-
-export const TESTIMONIALS: readonly TestimonialItem[] = [
-  {
-    id: 'test-1',
-    quote:
-      'សេរីវិជ្ជា មានជំនាញដ៏កម្រដែលរួមបញ្ចូលទាំងសោភ័ណភាពនៃការរចនា និងភាពម៉ត់ចត់ផ្នែកស្ថាបត្យកម្មប្រព័ន្ធខាងក្រោយ។ កម្មវិធីគេហទំព័រដែលគាត់បង្កើតឡើងមានចលនារលូន និងអាចទ្រទ្រង់ទិន្នន័យធំៗបានយ៉ាងល្អឥតខ្ចោះ។',
-    author: 'Dara Seng',
-    role: 'ស្ថាបត្យករដឹកនាំបច្ចេកទេស',
-    company: 'NextGen Digital Labs',
-    avatar:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80',
-  },
-  {
-    id: 'test-2',
-    quote:
-      'ការយកចិត្តទុកដាក់របស់គាត់លើព័ត៌មានលម្អិតនៃការរចនា ចលនារស់រវើក និងប្រភេទកូដតឹងរ៉ឹង បានលើកកម្ពស់បទពិសោធន៍ផលិតផលរបស់យើងយ៉ាងខ្លាំង។ គាត់ជាវិស្វករពិតប្រាកដ។',
-    author: 'Elena Rostova',
-    role: 'នាយកគ្រប់គ្រងផលិតផល',
-    company: 'OmniFlow Solutions',
-    avatar:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80',
-  },
-  {
-    id: 'test-3',
-    quote:
-      'ល្បឿននៃការបញ្ចេញការងាររហ័ស ទំនាក់ទំនងច្បាស់លាស់ និងកូដមានរបៀបរៀបរយខ្ពស់។ គាត់បានប្រែក្លាយប្រព័ន្ធតាមដានទិន្នន័យដ៏ស្មុគស្មាញរបស់យើងទៅជាចំណុចប្រទាក់ដែលអ្នកប្រើប្រាស់ចូលចិត្ត។',
-    author: 'Marcus Chen',
-    role: 'អនុប្រធានផ្នែកវិស្វកម្ម',
-    company: 'BlueWave Innovations',
-    avatar:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80',
   },
 ] as const;
 
 export const EXPERIENCES: readonly ExperienceItem[] = [
   {
-    id: 'senior-fullstack',
-    period: '២០២៦ — បច្ចុប្បន្ន',
-    role: 'វិស្វករកម្មវិធីពេញលេញជាន់ខ្ពស់',
-    description:
-      'ដឹកនាំការរៀបចំផែនការស្ថាបត្យកម្មស្នូលសម្រាប់កម្មវិធីគេហទំព័រកម្រិតខ្ពស់ ណែនាំក្រុមការងារវិស្វកម្មលើទម្រង់កូដទំនើប និងរៀបចំស្តង់ដារល្បឿននៃចំណុចប្រទាក់ខាងមុខ។',
+    id: 'ite-engineering-track',
+    eraBadge: { km: 'បច្ចុប្បន្ន', en: 'Current' },
+    period: { km: '២០២៣ — បច្ចុប្បន្ន', en: '2023 — Present' },
+    role: {
+      km: 'និស្សិតវិស្វកម្មបច្ចេកវិទ្យាព័ត៌មាន & អ្នកអភិវឌ្ឍន៍ប្រព័ន្ធ Full-Stack',
+      en: 'IT Engineering Student & Full-Stack Builder',
+    },
+    company: 'សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (ITE) / DyteTech',
+    description: {
+      km: 'សិក្សាស្រាវជ្រាវ និងអភិវឌ្ឍគម្រោងកម្មវិធីគេហទំព័រជាក់ស្តែង ដោយផ្តោតលើរចនាសម្ព័ន្ធកូដស្អាត សុវត្ថិភាពទិន្នន័យ និងដំណោះស្រាយដែលប្រើបានពិតប្រាកដក្នុងសាលា និងការងារ។',
+      en: 'Studying Information Technology Engineering while building production-ready web platforms, academic attendance tools, and hardware-connected dashboards.',
+    },
     achievements: [
-      'រៀបចំស្ថាបត្យកម្មបណ្ណាល័យសមាសភាគកូដ និងប្រព័ន្ធរចនាដែលត្រូវបានអនុវត្តលើផលិតផលស្ថាប័នចំនួន ៨ កាត់បន្ថយរយៈពេលអភិវឌ្ឍន៍ ៣៥%។',
-      'បង្កើតផ្ទាំងតាមដានទិន្នន័យជាក់ស្តែងដែលដំណើរការទិន្នន័យជាង ១០ លានព្រឹត្តិការណ៍ប្រចាំថ្ងៃ ជាមួយនឹងល្បឿនឆ្លើយតបក្រោមមួយវិនាទី។',
-      'អនុវត្តការកំណត់កូដតឹងរ៉ឹង និងលុបបំបាត់បញ្ហាមិនស៊ីសង្វាក់គ្នានៃទិន្នន័យក្នុងប្រព័ន្ធផលិតកម្មរហូតដល់ ៩៩%។',
+      {
+        km: 'បង្កើតប្រព័ន្ធគ្រប់គ្រងការសិក្សា និងវត្តមាន ITE A3 សម្រាប់ការប្រើប្រាស់ជាក់ស្តែង។',
+        en: 'Built and deployed the ITE A3 academic and geolocation attendance platform.',
+      },
+      {
+        km: 'សាងសង់ប្រព័ន្ធសោរទ្វារឆ្លាតវៃ IoT តភ្ជាប់ Arduino ជាមួយគេហទំព័រតាម Web Bluetooth។',
+        en: 'Engineered an Arduino-powered smart lock controlled live via Web Bluetooth.',
+      },
+      {
+        km: 'បង្កើតកម្មវិធីគណនាគណិតវិទ្យា Linear Algebra លើគេហទំព័រសម្រាប់បែងចែកកាលវិភាគ។',
+        en: 'Developed an interactive Gaussian & Least Squares schedule optimizer.',
+      },
     ],
     technologies: ['Vue 3', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Tailwind CSS'],
     isCurrent: true,
   },
   {
     id: 'devops-essential-tfdevs',
-    period: 'តុលា ២០២៦',
-    role: 'វគ្គបណ្តុះបណ្តាលវិស្វកម្ម DevOps Essential',
+    eraBadge: { km: 'វិញ្ញាបនបត្រ', en: 'Credential' },
+    period: { km: 'តុលា ២០២៦', en: 'October 2026' },
+    role: {
+      km: 'វគ្គបណ្តុះបណ្តាលវិស្វកម្ម DevOps Essential',
+      en: 'DevOps Essential Engineering Program',
+    },
     company: 'TFDevs',
     subtitle: 'Batch 1 (ON-DE-I-26)',
-    description:
-      'បានបញ្ចប់វគ្គបណ្តុះបណ្តាលបច្ចេកវិទ្យា DevOps Essential នៅ TFDevs ដោយជោគជ័យ ផ្តោតលើការកសាង និងចាត់ចែងហេដ្ឋារចនាសម្ព័ន្ធកម្មវិធីទំនើប ការរៀបចំ Containerization ជាមួយ Docker ការគ្រប់គ្រង CI/CD Pipelines និងការគ្រប់គ្រងម៉ាស៊ីនបម្រើ Cloud។',
+    description: {
+      km: 'បានបញ្ចប់វគ្គបណ្តុះបណ្តាល DevOps Essential នៅ TFDevs ផ្តោតលើការរៀបចំ Docker Container, Docker Compose, ប្រព័ន្ធ CI/CD និងការគ្រប់គ្រងម៉ាស៊ីនបម្រើ Linux Cloud។',
+      en: 'Completed DevOps Essential training at TFDevs focused on Docker containerization, Docker Compose orchestration, CI/CD automation, and Linux cloud hosting.',
+    },
     achievements: [
-      'ស្ទាត់ជំនាញលើការវេចខ្ចប់កម្មវិធីជាមួយ Docker Containers, ការរៀបចំ Docker Compose និងការគ្រប់គ្រងបរិស្ថានផលិតកម្ម។',
-      'អនុវត្តការរៀបចំស្វ័យប្រវត្តិកម្ម CI/CD Pipelines និងការដាក់ពង្រាយប្រព័ន្ធលើម៉ាស៊ីនបម្រើ Cloud។',
-      'ទទួលបានវិញ្ញាបនបត្របញ្ជាក់សមត្ថភាពផ្លូវការពី TFDevs (Credential ID: TFD-2026-000054) ផ្ទៀងផ្ទាត់ដោយជោគជ័យ។',
+      {
+        km: 'រៀបចំ Dockerfiles ជាដំណាក់កាល និង Docker Compose សម្រាប់បរិស្ថានប្រតិបត្តិការ។',
+        en: 'Built multi-stage Docker images and multi-service Compose environments.',
+      },
+      {
+        km: 'អនុវត្តខ្សែសង្វាក់បញ្ចេញកូដស្វ័យប្រវត្តិ (CI/CD) និងការដំឡើងលើ Server ពិតប្រាកដ។',
+        en: 'Configured automated CI/CD pipelines and cloud server deployments.',
+      },
+      {
+        km: 'ទទួលបានវិញ្ញាបនបត្រផ្លូវការពី TFDevs (លេខសម្គាល់៖ TFD-2026-000054)។',
+        en: 'Earned verified completion certificate (Credential ID: TFD-2026-000054).',
+      },
     ],
-    technologies: ['Docker', 'Linux', 'CI/CD', 'Cloud Infrastructure', 'DevOps', 'Git'],
+    technologies: ['Docker', 'Linux', 'CI/CD', 'Nginx', 'DevOps', 'Git'],
     certificate: {
       id: 'cert-tfd-2026-000054',
       title: 'DevOps Essential Certificate',
       issuer: 'Mr. Chau Dara — Founder, TFDevs',
-      issueDate: '30 តុលា 2026',
+      issueDate: { km: '៣០ តុលា ២០២៦', en: '30 Oct 2026' },
       credentialId: 'TFD-2026-000054',
       category: 'DevOps & Cloud Engineering',
       imageUrl: '/certificates/certificate-TFD-2026-000054.png',
@@ -601,12 +784,25 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
   },
 ] as const;
 
+export const ENGINEERING_HIGHLIGHTS: readonly { label: LocalizedText; icon: 'Check' | 'Shield' | 'Zap' | 'Server' }[] = [
+  { label: { km: 'កូដស្អាតតាមស្តង់ដារ', en: 'Clean Architecture' }, icon: 'Check' },
+  { label: { km: 'ការពារសុវត្ថិភាពទិន្នន័យ', en: 'Security First' }, icon: 'Shield' },
+  { label: { km: 'ល្បឿនផ្ទុកទំព័ររហ័ស', en: 'Fast Performance' }, icon: 'Zap' },
+  { label: { km: 'ដំណើរការលើ Server រឹងមាំ', en: 'Reliable Hosting' }, icon: 'Server' },
+] as const;
+
 export const CONTACT_INFO = {
-  eyebrow: 'ទំនាក់ទំនងមកខ្ញុំ',
-  headline: 'តើលោកអ្នកមានគម្រោងថ្មីក្នុងចិត្តដែរឬទេ?',
-  supportingText: 'ចូរយើងរួមគ្នាកសាងអ្វីមួយដែលមានប្រយោជន៍ ស្រស់ស្អាត និងមានឧត្តមភាពបច្ចេកទេសខ្ពស់។',
+  eyebrow: { km: 'ទំនាក់ទំនង', en: 'CONTACT' },
+  headline: {
+    km: 'មានគម្រោងថ្មី ឬចង់ពិភាក្សាការងារជាមួយខ្ញុំ?',
+    en: 'Have a project or role in mind?',
+  },
+  supportingText: {
+    km: 'លោកអ្នកអាចផ្ញើសារមកខ្ញុំផ្ទាល់តាមរយៈទម្រង់ខាងក្រោម ឬអ៊ីមែល ដើម្បីពិភាក្សាអំពីតម្រូវការគេហទំព័រ និងប្រព័ន្ធកម្មវិធី។',
+    en: 'Send a note using the form below or reach out directly via email to discuss web applications, architecture, or collaboration.',
+  },
   email: 'dyte.vichea.dev@gmail.com',
-  location: 'រាជធានីភ្នំពេញ កម្ពុជា',
+  location: { km: 'រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា', en: 'Phnom Penh, Cambodia' },
   socials: [
     { name: 'GitHub', url: 'https://github.com/sereyvichea2828', handle: '@sereyvichea2828' },
     {
@@ -621,10 +817,10 @@ export const CONTACT_INFO = {
     },
   ],
   projectTypes: [
-    'កម្មវិធីគេហទំព័រពេញលេញ',
-    'កម្មវិធីចំណុចប្រទាក់ខាងមុខ',
-    'វិស្វកម្មសេវាកម្ម និងប្រព័ន្ធខាងក្រោយ',
-    'បទពិសោធន៍រូបភាពបីវិមាត្រអន្តរកម្ម',
-    'ការពិនិត្យគុណភាពកូដ និងប្រឹក្សាស្ថាបត្យកម្ម',
+    { km: 'គេហទំព័រ និងកម្មវិធីពេញលេញ (Full-Stack)', en: 'Full-Stack Web Application' },
+    { km: 'ចំណុចប្រទាក់គេហទំព័រ (Frontend UI)', en: 'Frontend Interface & Redesign' },
+    { km: 'ប្រព័ន្ធ Server និង REST API', en: 'Backend API & Database' },
+    { km: 'ការបង្ហោះ និងរៀបចំ Docker / Server', en: 'Docker & Server Deployment' },
+    { km: 'កិច្ចសហការការងារ ឬហាត់ការ', en: 'Engineering Role / Collaboration' },
   ],
 } as const;

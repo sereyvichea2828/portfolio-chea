@@ -1,49 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <!-- Oceanic Alabaster Container Linear Gradient -->
-    <linearGradient id="pearlBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="50%" stop-color="#F6FAFD" />
-      <stop offset="100%" stop-color="#EBF3FA" />
+    <linearGradient id="studioTileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1E3A8A" />
     </linearGradient>
-
-    <!-- Powder Ice Blue Border Gradient -->
-    <linearGradient id="pearlBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DCEAF5" />
-      <stop offset="50%" stop-color="#B3CFE5" />
-      <stop offset="100%" stop-color="#4A7FA7" />
-    </linearGradient>
-
-    <!-- Monogram Gradient (Midnight Navy to Prussian Navy) -->
-    <linearGradient id="monogramGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A1931" />
-      <stop offset="65%" stop-color="#1A3D63" />
-      <stop offset="100%" stop-color="#4A7FA7" />
-    </linearGradient>
-
-    <!-- Subtle Ambient Glow -->
-    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#4A7FA7" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#4A7FA7" stop-opacity="0" />
-    </radialGradient>
   </defs>
 
-  <!-- Ambient Light Reflection -->
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#ambientGlow)" />
-
-  <!-- Base Oceanic Glass Tile -->
   <rect
     x="6"
     y="6"
     width="116"
     height="116"
     rx="28"
-    fill="url(#pearlBg)"
-    stroke="url(#pearlBorder)"
-    stroke-width="3"
+    fill="url(#studioTileBg)"
+    stroke="#DBEAFE"
+    stroke-width="2.5"
   />
 
-  <!-- Geometric DT Monogram -->
   <g transform="translate(18, 29.5) scale(1.15)">
     <path
       d="M 4 4
@@ -67,10 +40,7 @@
          C 37 20 34 15 28 14
          L 14 14
          Z"
-      fill="url(#monogramGradient)"
+      fill="#FFFFFF"
     />
   </g>
-
-  <!-- Steel Ocean Blue Accent Dot -->
-  <circle cx="98" cy="98" r="4" fill="#4A7FA7" />
 </svg>

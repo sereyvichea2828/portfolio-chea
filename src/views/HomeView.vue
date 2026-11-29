@@ -3,11 +3,9 @@ import {
   ref,
   watch,
   inject,
-  type Ref,
   onMounted,
   nextTick,
   defineAsyncComponent,
-  onUnmounted,
 } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import HeroSection from '@/components/HeroSection.vue';
@@ -18,9 +16,7 @@ import ProjectsSection from '@/components/ProjectsSection.vue';
 import ExperienceSection from '@/components/ExperienceSection.vue';
 import ProcessSection from '@/components/ProcessSection.vue';
 import ContactSection from '@/components/ContactSection.vue';
-import type { SmoothScrollController } from '@/composables/useSmoothScroll';
 
-// Overlay modals (lazy-loaded upon request)
 const ResumeModal = defineAsyncComponent(() => import('@/components/ResumeModal.vue'));
 
 const router = useRouter();
@@ -34,15 +30,8 @@ const scrollToSection =
     'scrollToSection',
   );
 
-const activeSection = inject<Ref<string>>('activeSection');
-
-const smoothScroll = inject<SmoothScrollController>('smoothScroll');
-
 onMounted(async () => {
-  // useScrollObserver handles initial section alignment and Lenis coordination.
-  // Fallback only if scrollToSection is not provided and not on a modal route.
   if (route.path === '/resume' || scrollToSection) return;
-
   const sectionId = typeof route.meta.sectionId === 'string' ? route.meta.sectionId : 'home';
   await nextTick();
   document.getElementById(sectionId)?.scrollIntoView({
@@ -51,7 +40,6 @@ onMounted(async () => {
   });
 });
 
-// Synchronize /resume route with modal visibility
 watch(
   () => route.path,
   (path) => {
@@ -92,66 +80,50 @@ const closeResumeModal = (): void => {
 
 <template>
   <div class="relative z-10 w-full overflow-x-clip">
-    <!-- Hero Section -->
     <HeroSection @navigate="handleNavigate" @open-resume="openResumeModal" />
 
-    <!-- Section Divider: Hero to About -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- About Section -->
-    <AboutSection @navigate="handleNavigate" />
+    <AboutSection />
 
-    <!-- Section Divider: About to Services -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- Services Section -->
     <ServicesSection @navigate="handleNavigate" />
 
-    <!-- Section Divider: Services to Skills -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- Skills & Technology Wall -->
     <SkillsSection @navigate="handleNavigate" />
 
-    <!-- Section Divider: Skills to Projects -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- Selected Projects Showcase -->
-    <ProjectsSection @navigate="handleNavigate" />
+    <ProjectsSection />
 
-    <!-- Section Divider: Projects to Experience -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- Engineering Journey & Experience Section -->
-    <ExperienceSection @navigate="handleNavigate" />
+    <ExperienceSection />
 
-    <!-- Section Divider: Experience to Process -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- My Development Process -->
-    <ProcessSection @navigate="handleNavigate" />
+    <ProcessSection />
 
-    <!-- Section Divider: Process to Contact -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" aria-hidden="true">
-      <div class="w-full h-px bg-linear-to-r from-transparent via-slate-200/80 to-transparent" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
     </div>
 
-    <!-- Contact Section -->
-    <ContactSection @navigate="handleNavigate" />
+    <ContactSection />
 
-    <!-- Resume / CV Viewer Modal (Lazy-loaded upon trigger) -->
     <ResumeModal v-if="isResumeModalOpen" :is-open="isResumeModalOpen" @close="closeResumeModal" />
   </div>
 </template>

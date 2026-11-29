@@ -470,7 +470,6 @@ onUnmounted(() => {
           ref="coreEngineBadgeRef"
           class="mt-2.5 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-primary shadow-xs flex items-center gap-1.5 whitespace-nowrap z-20"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
           <span>ម៉ាស៊ីនស្នូលចម្បង</span>
         </div>
       </div>

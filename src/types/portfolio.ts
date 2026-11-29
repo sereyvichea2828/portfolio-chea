@@ -1,3 +1,5 @@
+import type { LocalizedText } from '@/composables/useLocale';
+
 export type ProjectCategory =
   | 'All'
   | 'Education'
@@ -8,75 +10,71 @@ export type ProjectCategory =
   | 'Backend/API';
 
 export interface ProjectMetric {
-  label: string;
-  value: string;
+  label: LocalizedText;
+  value: LocalizedText;
 }
 
 export interface Project {
   id: string;
-  title: string;
-  tagline: string;
-  category:
-    | 'Education'
-    | 'Mathematics'
-    | 'Hardware / Embedded Systems'
-    | 'Full Stack'
-    | 'Frontend'
-    | 'Backend/API';
-  description: string;
-  challenge: string;
-  solution: string;
+  title: LocalizedText;
+  tagline: LocalizedText;
+  category: LocalizedText;
+  description: LocalizedText;
+  challenge: LocalizedText;
+  solution: LocalizedText;
   metrics: ProjectMetric[];
   tags: string[];
   featured: boolean;
   demoUrl: string;
   githubUrl: string;
-  accentColor: 'violet' | 'cyan' | 'indigo' | 'emerald';
-  mockupType: 'finance' | 'tasks' | 'api' | 'campus' | 'math' | 'hardware';
+  mockupType: 'campus' | 'math' | 'hardware';
   imageUrl?: string;
-  imageAlt?: string;
+  imageAlt?: LocalizedText;
 }
 
 export interface ServiceItem {
   id: string;
-  title: string;
-  description: string;
-  items: string[];
+  title: LocalizedText;
+  description: LocalizedText;
+  items: LocalizedText[];
   iconName: 'Layout' | 'Server' | 'Layers' | 'Database';
-  accentColor: 'lavender' | 'periwinkle' | 'aqua' | 'indigo';
+}
+
+export interface ReasonItem {
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  actionLabel: LocalizedText;
+  targetSection: string;
+  iconName: 'Code2' | 'ShieldCheck' | 'Rocket';
 }
 
 export interface ProcessStep {
   number: string;
-  title: string;
-  summary: string;
-  description: string;
-  deliverables: string[];
+  title: LocalizedText;
+  summary: LocalizedText;
+  description: LocalizedText;
+  deliverables: LocalizedText[];
 }
 
-export interface TestimonialItem {
+export interface SkillMetricCard {
   id: string;
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  avatar: string;
+  title: LocalizedText;
+  percentage: number;
+  summary: LocalizedText;
 }
 
 export interface SkillItem {
   name: string;
-  experience: string;
-  highlight: string;
-  brandColor?: string;
-  category?: 'frontend' | 'backend' | 'database' | 'tools';
+  highlight: LocalizedText;
+  category: 'frontend' | 'backend' | 'database' | 'tools';
 }
 
 export interface SkillGroup {
   id: string;
-  title: string;
-  subtitle: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
   iconName: 'Code2' | 'Server' | 'Database' | 'Cpu';
-  badgeAccent: 'violet' | 'cyan' | 'indigo' | 'emerald';
   skills: SkillItem[];
 }
 
@@ -84,10 +82,9 @@ export interface ExperienceCertificate {
   id: string;
   title: string;
   issuer: string;
-  issueDate: string;
+  issueDate: LocalizedText;
   credentialId?: string;
   category?: string;
-  badgeAccent?: 'violet' | 'emerald' | 'indigo' | 'cyan';
   verifyUrl?: string;
   verificationUrl?: string;
   imageUrl?: string;
@@ -100,58 +97,41 @@ export interface ExperienceCertificate {
 
 export interface ExperienceItem {
   id: string;
-  stageNumber?: string;
-  eraBadge?: string;
-  period: string;
-  role: string;
+  eraBadge?: LocalizedText;
+  period: LocalizedText;
+  role: LocalizedText;
   subtitle?: string;
   company?: string;
-  location?: string;
-  description: string;
-  achievements?: string[];
+  description: LocalizedText;
+  achievements?: LocalizedText[];
   technologies: string[];
   isCurrent?: boolean;
   certificate?: ExperienceCertificate;
 }
 
-export interface StatItem {
-  value: string;
-  label: string;
-  detail: string;
-}
-
-export interface PrincipleItem {
-  id: string;
-  title: string;
-  description: string;
-  iconName: 'Layers' | 'Cpu' | 'ShieldCheck';
+export interface AboutStatItem {
+  value: LocalizedText;
+  label: LocalizedText;
 }
 
 export interface AboutCapabilityItem {
   id: string;
-  title: string;
-  description: string;
-}
-
-export interface AboutPrincipleItem {
-  id: string;
-  title: string;
-  description: string;
+  title: LocalizedText;
+  description: LocalizedText;
 }
 
 export interface AboutContentData {
-  sectionTag: string;
-  headline: string;
-  subheadline?: string;
-  leadBio: string;
-  storyParagraphs: string[];
-  credentialNote: string;
+  sectionTag: LocalizedText;
+  headline: LocalizedText;
+  leadBio: LocalizedText;
+  storyParagraphs: LocalizedText[];
+  credentialNote: LocalizedText;
+  stats: AboutStatItem[];
   capabilities: AboutCapabilityItem[];
-  principles: AboutPrincipleItem[];
 }
 
 export interface NavItem {
-  label: string;
+  label: LocalizedText;
   href: string;
 }
 

@@ -1,9 +1,21 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { SERVICES } from '@/data/portfolioData';
+import { SERVICES, REASONS_TO_WORK } from '@/data/portfolioData';
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
-import { Layout, Server, Layers, Database, Check, ArrowRight } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+import {
+  Layout,
+  Server,
+  Layers,
+  Database,
+  Check,
+  ArrowUpRight,
+  ArrowRight,
+  Code2,
+  ShieldCheck,
+  Rocket,
+} from 'lucide-vue-next';
 
 const emit = defineEmits<{
   (e: 'navigate', sectionId: string): void;
@@ -11,6 +23,7 @@ const emit = defineEmits<{
 
 const sectionRef = ref<HTMLElement | null>(null);
 const { isReducedMotion } = useReducedMotion();
+const { isKhmer, pick } = useLocale();
 
 const handleNavigate = (targetId: string): void => {
   if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
@@ -21,7 +34,7 @@ const handleNavigate = (targetId: string): void => {
 
 useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
   if (isReducedMotion.value) {
-    const all = container.querySelectorAll('.services-header, .service-item');
+    const all = container.querySelectorAll('.services-header, .service-item, .reason-card');
     all.forEach((el) => {
       (el as HTMLElement).style.opacity = '1';
       (el as HTMLElement).style.transform = 'none';
@@ -31,18 +44,13 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
 
   const header = container.querySelector('.services-header');
   const items = container.querySelectorAll('.service-item');
+  const reasons = container.querySelectorAll('.reason-card');
 
   if (header) {
     tl.fromTo(
       header,
       { y: 16, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        ease: 'power3.out',
-        clearProps: 'transform,willChange',
-      },
+      { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,willChange' },
     );
   }
   if (items.length > 0) {
@@ -52,12 +60,27 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
       {
         y: 0,
         opacity: 1,
-        duration: 0.65,
-        stagger: 0.08,
+        duration: 0.5,
+        stagger: 0.06,
         ease: 'power3.out',
         clearProps: 'transform,willChange',
       },
-      '-=0.4',
+      '-=0.3',
+    );
+  }
+  if (reasons.length > 0) {
+    tl.fromTo(
+      reasons,
+      { y: 14, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,willChange',
+      },
+      '-=0.25',
     );
   }
 });
@@ -74,94 +97,152 @@ const getServiceIcon = (name: string) => {
       return Database;
   }
 };
+
+const getReasonIcon = (name: string) => {
+  switch (name) {
+    case 'Code2':
+      return Code2;
+    case 'ShieldCheck':
+      return ShieldCheck;
+    default:
+      return Rocket;
+  }
+};
 </script>
 
 <template>
-  <section id="services" ref="sectionRef" class="py-14 sm:py-20 relative z-10 scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- 1. Section Header -->
-      <div class="services-header max-w-3xl mb-12 sm:mb-16 space-y-2.5">
-        <p class="text-xs sm:text-sm font-semibold tracking-wider text-slate-500 uppercase">
-          សេវាកម្ម & ជំនាញបច្ចេកវិទ្យា
-        </p>
-        <h2
-          class="text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-extrabold text-slate-900 leading-[1.3] font-heading tracking-normal"
-        >
-          សេវាកម្មដែលខ្ញុំផ្តល់ជូន
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-          សមត្ថភាពអភិវឌ្ឍន៍ពេញលេញពីដើមដល់ចប់ ចាប់ពីចំណុចប្រទាក់អ្នកប្រើប្រាស់រលូន
-          រហូតដល់ប្រព័ន្ធដំណើរការខាងក្រោយ និងទិន្នន័យរឹងមាំ។
-        </p>
-      </div>
+  <section id="services" ref="sectionRef" class="py-12 sm:py-20 lg:py-24 relative z-10 scroll-mt-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-20">
+      <!-- Part 1: Services I Offer (Image 2 & 3 clean card rhythm) -->
+      <div class="space-y-10 sm:space-y-12">
+        <div class="services-header max-w-2xl space-y-2.5">
+          <p
+            class="text-xs sm:text-sm font-semibold text-primary"
+            :class="isKhmer ? '' : 'uppercase tracking-wider'"
+          >
+            {{ isKhmer ? 'សេវាកម្មដែលផ្តល់ជូន' : 'SERVICES' }}
+          </p>
+          <h2
+            class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
+            :class="isKhmer ? 'leading-snug' : 'leading-tight'"
+          >
+            {{ isKhmer ? 'អ្វីដែលខ្ញុំអាចជួយបង្កើតជូនលោកអ្នក' : 'What I Build' }}
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            {{
+              isKhmer
+                ? 'សេវាកម្មអភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធកម្មវិធីពេញលេញ ចាប់ពីចំណុចប្រទាក់ខាងមុខ រហូតដល់ការដាក់ដំណើរការលើ Server។'
+                : 'Practical full-stack engineering from responsive user interfaces to secure APIs and containerized deployments.'
+            }}
+          </p>
+        </div>
 
-      <!-- 2. Services 2x2 Editorial Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-        <div
-          v-for="(service, index) in SERVICES"
-          :key="service.id"
-          class="service-item group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/70 backdrop-blur-xs p-6 sm:p-8 hover:border-secondary hover:bg-white/95 transition-all duration-300 shadow-2xs hover:shadow-primary/5"
-        >
-          <!-- Top Metadata Bar (Icon + Number + Category) -->
-          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
-              <component
-                :is="getServiceIcon(service.iconName)"
-                class="w-5 h-5 text-slate-700 group-hover:text-primary transition-colors shrink-0"
-                aria-hidden="true"
-              />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <div
+            v-for="service in SERVICES"
+            :key="service.id"
+            class="service-item studio-card p-6 flex flex-col justify-between group"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-11 h-11 rounded-xl bg-primary/10 text-primary border border-primary/15 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200"
+                >
+                  <component
+                    :is="getServiceIcon(service.iconName)"
+                    class="w-5 h-5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <ArrowUpRight
+                  class="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 font-heading leading-snug">
+                  {{ pick(service.title) }}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {{ pick(service.description) }}
+                </p>
+              </div>
             </div>
-            <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">
-              {{ service.id }}
-            </span>
-          </div>
 
-          <!-- Title & Description -->
-          <div class="space-y-2 py-4">
-            <h3
-              class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-primary-dark transition-colors font-heading leading-snug"
-            >
-              {{ service.title }}
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              {{ service.description }}
-            </p>
-          </div>
-
-          <!-- Included Capabilities List -->
-          <div class="pt-4 mt-auto border-t border-slate-100 space-y-2.5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              សមត្ថភាពស្នូល
-            </p>
-            <ul class="space-y-2" role="list">
+            <ul class="pt-4 mt-5 border-t border-slate-100 space-y-2" role="list">
               <li
                 v-for="(item, idx) in service.items"
                 :key="idx"
-                class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed"
               >
-                <Check
-                  class="w-3.5 h-3.5 text-slate-400 mt-1 shrink-0 group-hover:text-primary transition-colors"
-                  aria-hidden="true"
-                />
-                <span>{{ item }}</span>
+                <Check class="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+                <span>{{ pick(item) }}</span>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Quiet Navigation Links to Adjacent Sections -->
-      <div
-        class="pt-10 sm:pt-14 mt-12 sm:mt-16 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm"
-      >
-        <button
-          type="button"
-          class="font-semibold text-slate-900 hover:text-slate-600 transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-          @click="handleNavigate('#skills')"
-        >
-          <span>ស្វែងយល់ពីជំនាញបច្ចេកវិទ្យាដែលខ្ញុំប្រើប្រាស់</span>
-          <ArrowRight class="w-3.5 h-3.5 text-slate-400" />
-        </button>
+      <!-- Part 2: 3 Key Engineering Pillars (Consistent Left-Aligned Editorial Header) -->
+      <div class="space-y-8 sm:space-y-10">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="text-xs sm:text-sm font-semibold text-primary">
+            គុណតម្លៃការងារ
+          </p>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading leading-normal">
+            មូលហេតុ ៣ យ៉ាងក្នុងការរួមការងារជាមួយខ្ញុំ
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+          <div
+            v-for="reason in REASONS_TO_WORK"
+            :key="reason.id"
+            class="reason-card relative bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
+          >
+            <!-- Top-right crisp L-bracket accent (Image 4 signature detail) -->
+            <span
+              class="pointer-events-none absolute -top-0.5 -right-0.5 w-9 h-9 border-t-3 border-r-3 border-slate-900 rounded-tr-2xl transition-colors group-hover:border-primary"
+              aria-hidden="true"
+            />
+            <!-- Bottom-left crisp L-bracket accent -->
+            <span
+              class="pointer-events-none absolute -bottom-0.5 -left-0.5 w-9 h-9 border-b-3 border-l-3 border-slate-900 rounded-bl-2xl transition-colors group-hover:border-primary"
+              aria-hidden="true"
+            />
+
+            <div class="space-y-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center shadow-xs"
+              >
+                <component :is="getReasonIcon(reason.iconName)" class="w-5 h-5" aria-hidden="true" />
+              </div>
+
+              <h4 class="text-lg font-bold text-slate-900 font-heading leading-snug">
+                {{ pick(reason.title) }}
+              </h4>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {{ pick(reason.description) }}
+              </p>
+            </div>
+
+            <div class="pt-5 mt-5">
+              <button
+                type="button"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-900 hover:text-primary transition-colors cursor-pointer py-1 min-h-11"
+                @click="handleNavigate(reason.targetSection)"
+              >
+                <span>{{ pick(reason.actionLabel) }}</span>
+                <ArrowRight
+                  class="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

@@ -5,8 +5,8 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  sizeClass: 'w-10 h-10',
-  iconClass: 'w-6 h-5',
+  sizeClass: 'w-9 h-9',
+  iconClass: 'w-5 h-4',
 });
 </script>
 
@@ -14,13 +14,12 @@ const props = withDefaults(defineProps<Props>(), {
   <div
     :class="[
       props.sizeClass,
-      'relative rounded-xl bg-primary border border-primary-light/40 shadow-xs flex items-center justify-center shrink-0 transition-all duration-300 ease-out group-hover:bg-primary-hover group-hover:shadow-md group-hover:scale-105',
+      'relative rounded-xl bg-primary border border-primary-dark/15 shadow-xs flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-slate-900',
     ]"
     aria-hidden="true"
   >
-    <!-- Geometric DT Monogram SVG (White) -->
     <svg
-      :class="[props.iconClass, 'relative z-10 text-white transition-colors duration-200']"
+      :class="[props.iconClass, 'relative z-10 text-white']"
       viewBox="0 0 80 60"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { TESTIMONIALS } from '@/data/portfolioData';
+interface TestimonialViewItem {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  avatar: string;
+}
+
+const TESTIMONIALS: readonly TestimonialViewItem[] = [];
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { Quote } from 'lucide-vue-next';
 
@@ -86,7 +95,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
                 {{ item.author }}
               </span>
               <span class="text-xs text-slate-500">
-                {{ item.role }} ·
+                {{ item.role }} /
                 <span class="text-primary font-medium">{{ item.company }}</span>
               </span>
             </div>

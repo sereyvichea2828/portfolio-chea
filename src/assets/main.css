@@ -2,22 +2,23 @@
 @import './custom-colors.css';
 
 /* ==========================================================================
-   DYTE TECH — UNIFIED EDITORIAL DESIGN SYSTEM
-   Synchronized with custom-colors.css for instantaneous color customization.
+   DYTE TECH — CLEAN STUDIO EDITORIAL DESIGN SYSTEM
+   Synchronized with custom-colors.css & Khmer Native Typography Standards.
    ========================================================================== */
 
 @theme {
-  /* Typography Systems — Modern, clean Kantumruy Pro & Koulen display */
+  /* Typography Systems — Native Khmer (Kantumruy Pro / Battambang) + Crisp Latin */
   --font-heading: 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-sans: 'Kantumruy Pro', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Koulen', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  --font-khmer-body: 'Kantumruy Pro', 'Battambang', 'Noto Sans Khmer', system-ui, sans-serif;
+  --font-display: 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  /* 0. Custom User Color Palette Tokens (Oceanic Navy & Alabaster System) */
-  --color-midnight: var(--palette-midnight);
-  --color-prussian: var(--palette-navy);
-  --color-steel: var(--palette-steel);
-  --color-ice: var(--palette-ice);
-  --color-alabaster: var(--palette-alabaster);
+  /* Palette Tokens */
+  --color-midnight: var(--palette-ink);
+  --color-prussian: var(--palette-pine);
+  --color-steel: var(--palette-sage);
+  --color-ice: var(--palette-mist);
+  --color-alabaster: var(--palette-paper);
 
   --color-primary: var(--color-primary);
   --color-primary-dark: var(--color-primary-dark);
@@ -35,7 +36,7 @@
   --color-border: var(--color-border);
   --color-border-light: var(--color-border-light);
 
-  /* Unified Slate Scale -> Mapped to Oceanic Navy Palette (#F6FAFD -> #0A1931) */
+  /* Neutral Studio Slate Scale */
   --color-slate-50: var(--slate-50);
   --color-slate-100: var(--slate-100);
   --color-slate-200: var(--slate-200);
@@ -48,43 +49,42 @@
   --color-slate-900: var(--slate-900);
   --color-slate-950: var(--slate-950);
 
-  /* 1. Canvas & Surfaces (Synchronized with custom-colors.css) */
+  /* Canvas & Surfaces */
   --color-canvas: var(--canvas);
   --color-canvas-subtle: var(--canvas-subtle);
   --color-canvas-muted: var(--canvas-muted);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
 
-  /* 2. Deep Slate / Ink Typography (Original Easy-to-Read Slate) */
+  /* Ink Typography */
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
 
-  /* Semantic Aliases for Charcoal */
   --color-charcoal: var(--ink);
   --color-charcoal-secondary: var(--ink-secondary);
   --color-charcoal-muted: var(--ink-muted);
   --color-charcoal-faint: var(--ink-faint);
 
-  /* 3. Hairlines & Architectural Dividers (Synchronized with custom-colors.css) */
+  /* Hairlines & Borders */
   --color-line: var(--line);
   --color-line-card: var(--line-card);
   --color-line-hover: var(--line-hover);
 
-  /* 4. Restrained Accent (Synchronized with custom-colors.css) */
+  /* Accent Tokens */
   --color-accent-hover: var(--accent-hover);
   --color-accent-active: var(--accent-active);
   --color-accent-subtle: var(--accent-subtle);
   --color-accent-border: var(--accent-border);
   --color-accent-violet: var(--accent-violet);
 
-  /* 5. Functional & Status Indicators (Synchronized with custom-colors.css) */
+  /* Status */
   --color-success: var(--success);
   --color-success-subtle: var(--success-subtle);
   --color-success-border: var(--success-border);
 
-  /* 6. Authentic Pearl & Ink Tokens (100% Backwards Compatible) */
+  /* Backwards-compatible Surface Aliases */
   --color-pearl-bg: var(--canvas);
   --color-pearl-white: var(--surface);
   --color-pearl-lavender: var(--accent-subtle);
@@ -97,7 +97,7 @@
 }
 
 /* ==========================================================================
-   Base Elements
+   Base Elements & Native Khmer Rendering Rules
    ========================================================================== */
 @layer base {
   html {
@@ -106,7 +106,15 @@
     background-color: var(--canvas);
     color: var(--ink);
     scroll-padding-top: 5.5rem;
-    line-height: 1.65;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  html[lang='km'] body {
+    font-family: var(--font-khmer-body);
+    line-height: 1.75;
+    line-break: loose;
   }
 
   section {
@@ -122,10 +130,9 @@
     font-family: var(--font-heading);
     letter-spacing: normal;
     color: var(--ink);
-    line-height: 1.35;
+    line-height: 1.42;
   }
 
-  /* Universal Underline Removal */
   a,
   a:hover,
   a:focus,
@@ -135,258 +142,264 @@
 }
 
 /* ==========================================================================
-   Khmer Typography Safety
-   Prevents negative tracking from colliding diacritics and subscripts
+   Khmer Unicode Safety
+   Never pull subscripts (Coeng) away from base consonants with tracking.
    ========================================================================== */
-  .tracking-tight,
-  .tracking-tighter {
-    letter-spacing: normal;
-  }
+html[lang='km'] .tracking-tight,
+html[lang='km'] .tracking-tighter,
+html[lang='km'] .tracking-wider,
+html[lang='km'] .tracking-widest {
+  letter-spacing: normal;
+}
 
-  /* ==========================================================================
-   Reusable Editorial Design Utilities
-   Ready to use across all sections:
-   .editorial-card, .btn-editorial-primary, .btn-editorial-secondary, .tech-chip
+/* ==========================================================================
+   Clean Studio Component Classes
    ========================================================================== */
-  @layer components {
-    /* Editorial Card Surface (Matches entire site's pearl glass aesthetic) */
-    .editorial-card {
-      background-color: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      box-shadow: 0 4px 12px 0 var(--color-shadow);
-      transition: all 250ms ease;
-    }
-
-    .editorial-card:hover {
-      border-color: var(--line-hover);
-      box-shadow: 0 8px 24px 0 var(--color-shadow);
-    }
-
-    /* Primary Button (btn: #1676D2) */
-    .btn-editorial-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.75rem;
-      background-color: var(--color-primary);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.875rem;
-      min-height: 2.75rem;
-      cursor: pointer;
-      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      transition: all 200ms ease;
-    }
-
-    .btn-editorial-primary:hover {
-      background-color: var(--color-primary-hover);
-      box-shadow: 0 4px 12px 0 var(--color-shadow);
-    }
-
-    .btn-editorial-primary:active {
-      background-color: var(--color-primary-dark);
-    }
-
-    .btn-editorial-primary:focus-visible {
-      outline: none;
-      box-shadow:
-        0 0 0 2px #ffffff,
-        0 0 0 4px var(--accent);
-    }
-
-    /* Secondary Button (Crisp White with Subtle Border) */
-    .btn-editorial-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.75rem;
-      background-color: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      font-weight: 600;
-      font-size: 0.875rem;
-      min-height: 2.75rem;
-      cursor: pointer;
-      box-shadow: 0 1px 2px 0 var(--color-shadow);
-      transition: all 200ms ease;
-    }
-
-    .btn-editorial-secondary:hover {
-      background-color: var(--canvas-subtle);
-      border-color: var(--line-hover);
-    }
-
-    .btn-editorial-secondary:focus-visible {
-      outline: none;
-      box-shadow:
-        0 0 0 2px #ffffff,
-        0 0 0 4px var(--accent);
-    }
-
-    /* Compact Understated Technology Tag */
-    .tech-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.25rem 0.625rem;
-      font-size: 0.75rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-weight: 500;
-      border-radius: 0.375rem;
-      background-color: var(--surface);
-      color: var(--ink-secondary);
-      border: 1px solid var(--line);
-      cursor: default;
-      user-select: none;
-      box-shadow: 0 1px 2px 0 var(--color-shadow);
-      transition: all 200ms ease;
-    }
-
-    .tech-chip:hover {
-      background-color: var(--color-navy);
-      color: #ffffff;
-      border-color: var(--color-navy);
-      box-shadow: 0 2px 4px 0 var(--color-shadow);
-    }
-  }
-
-  /* ==========================================================================
-   Hide Scrollbar Completely Across All Browsers
-   Retains 100% Smooth Scrolling Functionality (Lenis / Trackpad / Wheel / Touch)
-   ========================================================================== */
-  html,
-  body,
-  * {
-    scrollbar-width: none !important; /* Firefox */
-    -ms-overflow-style: none !important; /* IE and Edge */
-  }
-
-  ::-webkit-scrollbar,
-  *::-webkit-scrollbar {
-    display: none !important; /* Chrome, Safari, Opera, Edge */
-    width: 0 !important;
-    height: 0 !important;
-  }
-
-  /* ==========================================================================
-   Lenis Ultra-Smooth Scrolling System
-   ========================================================================== */
-  html,
-  body {
-    scroll-behavior: auto !important;
-  }
-
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
-  .lenis.lenis-smooth iframe {
-    pointer-events: none;
-  }
-
-  /* ==========================================================================
-   Agency-Grade Route Transitions
-   ========================================================================== */
-  .page-pan-enter-active {
+@layer components {
+  /* Pure Crisp Paper Card (Non-AI clean shadow & hairline) */
+  .studio-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow:
+      0 1px 3px 0 rgba(17, 24, 39, 0.04),
+      0 8px 24px -6px rgba(17, 24, 39, 0.05);
     transition:
-      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms ease;
   }
 
-  .page-pan-enter-from {
-    opacity: 0;
-    transform: translate3d(20px, 0, 0);
+  .studio-card:hover {
+    border-color: var(--slate-300);
+    box-shadow:
+      0 2px 6px 0 rgba(17, 24, 39, 0.05),
+      0 14px 30px -8px rgba(17, 24, 39, 0.08);
   }
 
-  .page-pan-enter-to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+  /* High-Contrast Ink Pill Button */
+  .btn-studio-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--slate-900);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px -2px rgba(17, 24, 39, 0.25);
+    transition:
+      background-color 200ms ease,
+      transform 180ms ease,
+      box-shadow 200ms ease;
   }
 
+  .btn-studio-ink:hover {
+    background-color: var(--color-primary);
+    box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.32);
+  }
+
+  .btn-studio-ink:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 4px var(--color-primary);
+  }
+
+  /* Clean Secondary Pill Button */
+  .btn-studio-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--slate-200);
+    font-weight: 600;
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    box-shadow: 0 1px 2px 0 rgba(17, 24, 39, 0.04);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .btn-studio-outline:hover {
+    background-color: var(--slate-50);
+    border-color: var(--slate-300);
+  }
+
+  .btn-studio-outline:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 4px var(--color-primary);
+  }
+
+  /* Backwards-compatible aliases */
+  .editorial-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 2px 10px -2px var(--color-shadow);
+    transition: all 220ms ease;
+  }
+
+  .btn-editorial-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    transition: all 200ms ease;
+  }
+
+  .btn-editorial-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    transition: all 200ms ease;
+  }
+
+  .tech-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    background-color: var(--slate-100);
+    color: var(--ink-secondary);
+    border: 1px solid var(--line);
+    cursor: default;
+    user-select: none;
+  }
+}
+
+/* ==========================================================================
+   Clean Native Scrolling
+   ========================================================================== */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html,
+body {
+  scroll-behavior: auto;
+}
+
+/* ==========================================================================
+   Route Transitions
+   ========================================================================== */
+.page-pan-enter-active {
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-pan-enter-from {
+  opacity: 0;
+  transform: translate3d(16px, 0, 0);
+}
+
+.page-pan-enter-to {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-pan-leave-active {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.page-pan-leave-from {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-pan-leave-to {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0);
+}
+
+.page-fade-enter-active {
+  transition: opacity 260ms ease-out;
+}
+
+.page-fade-leave-active {
+  transition: opacity 180ms ease-in;
+  pointer-events: none;
+}
+
+.page-fade-enter-from,
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+.page-fade-enter-to,
+.page-fade-leave-from {
+  opacity: 1;
+}
+
+.route-transition-container {
+  overflow-x: clip;
+  width: 100%;
+  position: relative;
+  outline: none;
+  border: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-pan-enter-active,
   .page-pan-leave-active {
-    transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
+    transition: opacity 150ms ease-out !important;
+    transform: none !important;
   }
-
-  .page-pan-leave-from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
+  .page-pan-enter-from,
   .page-pan-leave-to {
-    opacity: 0;
-    transform: translate3d(-20px, 0, 0);
+    opacity: 0 !important;
+    transform: none !important;
   }
-
-  .page-fade-enter-active {
-    transition: opacity 300ms ease-out;
+  .page-pan-enter-to,
+  .page-pan-leave-from {
+    opacity: 1 !important;
+    transform: none !important;
   }
-
-  .page-fade-leave-active {
-    transition: opacity 200ms ease-in;
-    pointer-events: none;
-  }
-
-  .page-fade-enter-from,
-  .page-fade-leave-to {
-    opacity: 0;
-  }
-
-  .page-fade-enter-to,
-  .page-fade-leave-from {
-    opacity: 1;
-  }
-
-  .route-transition-container {
-    overflow-x: clip;
-    width: 100%;
-    position: relative;
-    outline: none;
-    border: none;
-  }
-
-  .route-transition-container > * {
-    outline: none;
-    border: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .page-pan-enter-active,
-    .page-pan-leave-active {
-      transition: opacity 150ms ease-out !important;
-      transform: none !important;
-      filter: none !important;
-    }
-    .page-pan-enter-from,
-    .page-pan-leave-to {
-      opacity: 0 !important;
-      transform: none !important;
-      filter: none !important;
-    }
-    .page-pan-enter-to,
-    .page-pan-leave-from {
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
-  }
+}

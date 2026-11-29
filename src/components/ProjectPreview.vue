@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue';
 import type { Project } from '@/types/portfolio';
+import { useLocale } from '@/composables/useLocale';
 import CampusMockup from '@/components/mockups/CampusMockup.vue';
 import MathMockup from '@/components/mockups/MathMockup.vue';
 import HardwareMockup from '@/components/mockups/HardwareMockup.vue';
@@ -11,11 +12,11 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+const { pick } = useLocale();
 
 const imageError = ref<boolean>(false);
 const imageLoaded = ref<boolean>(false);
 
-// Reset image loading and error states whenever the project or its imageUrl changes
 watch(
   () => `${props.project?.id || ''}_${props.project?.imageUrl || ''}`,
   () => {
@@ -42,12 +43,11 @@ const hasValidImage = computed<boolean>(() => {
 
 <template>
   <div class="relative w-full h-full select-none overflow-hidden bg-slate-100 flex items-center justify-center">
-    <!-- 1. Authentic Project Screenshot (Displayed when valid imageUrl exists and load succeeds) -->
     <template v-if="hasValidImage">
       <img
         :src="props.project.imageUrl"
-        :alt="props.project.imageAlt || props.project.title"
-        class="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.01]"
+        :alt="props.project.imageAlt ? pick(props.project.imageAlt) : pick(props.project.title)"
+        class="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.02]"
         :class="imageLoaded ? 'opacity-100' : 'opacity-0'"
         loading="eager"
         @load="handleImageLoad"
@@ -55,7 +55,6 @@ const hasValidImage = computed<boolean>(() => {
       />
     </template>
 
-    <!-- 2. Authentic Project-Specific Domain Mockups (Fallback) -->
     <template v-else-if="props.project.mockupType === 'campus'">
       <CampusMockup />
     </template>
@@ -66,15 +65,14 @@ const hasValidImage = computed<boolean>(() => {
       <HardwareMockup />
     </template>
 
-    <!-- 3. Neutral Fallback Presentation for Unrecognized / Empty Mockup Types (Zero Blank Previews) -->
     <template v-else>
       <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-slate-900 text-slate-300">
         <div class="w-10 h-10 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center mb-3">
           <Layers class="w-5 h-5" />
         </div>
-        <p class="font-bold text-white text-sm">{{ props.project.title }}</p>
+        <p class="font-bold text-white text-sm">{{ pick(props.project.title) }}</p>
         <p class="text-xs text-slate-400 mt-1 max-w-xs">
-          {{ props.project.category }}
+          {{ pick(props.project.category) }}
           <template v-if="props.project.tags?.length">
             / {{ props.project.tags.join(', ') }}
           </template>

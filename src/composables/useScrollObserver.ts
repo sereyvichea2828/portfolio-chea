@@ -217,28 +217,17 @@ export function useScrollObserver(
           previousActiveSection: activeSection.value,
           newActiveSection: newSectionId,
           currentScrollY,
-          reason: `Active section changed to "${newSectionId}". Updating URL via router.replace.`,
+          reason: `Active section changed to "${newSectionId}". Updating URL cleanly via history.replaceState.`,
           isRestoringRoute: isRestoringRoute.value,
           isNavigating: isNavigating.value,
         })
 
-        isPassiveScrollSync.value = true
-        router
-          .replace({
-            path: targetPath,
-            query: currentRoute.query,
-            hash: currentRoute.hash,
-          })
-          .catch(() => {})
-          .finally(() => {
-            if (typeof window !== 'undefined') {
-              window.requestAnimationFrame(() => {
-                isPassiveScrollSync.value = false
-              })
-            } else {
-              isPassiveScrollSync.value = false
-            }
-          })
+        // Update browser URL cleanly without invoking Vue Router lifecycle re-evaluations mid-scroll
+        if (typeof window !== 'undefined') {
+          const search = window.location.search || ''
+          const hash = window.location.hash || ''
+          window.history.replaceState(window.history.state, '', `${targetPath}${search}${hash}`)
+        }
       }
     }, 90)
   }
@@ -433,7 +422,7 @@ export function useScrollObserver(
         navLockTimeout = null
       }
       const scrollY = window.scrollY || window.pageYOffset
-      isScrolled.value = scrollY > 40
+      isScrolled.value = scrollY > 15
       checkScrollState()
     }
 

@@ -4,18 +4,17 @@ import { ABOUT_CONTENT } from '@/data/portfolioData';
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { useCertificateModal } from '@/composables/useCertificateModal';
-import { ArrowRight, ArrowUpRight } from 'lucide-vue-next';
-
-const emit = defineEmits<{
-  (e: 'navigate', sectionId: string): void;
-}>();
+import { useLocale } from '@/composables/useLocale';
+import { ArrowUpRight, Code2, Server, Database, Cloud } from 'lucide-vue-next';
 
 const sectionRef = ref<HTMLElement | null>(null);
 const { isReducedMotion } = useReducedMotion();
+const { openCertificate } = useCertificateModal();
+const { isKhmer, pick } = useLocale();
 
 useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
   if (isReducedMotion.value) {
-    const all = container.querySelectorAll('.about-header, .about-story, .about-body');
+    const all = container.querySelectorAll('.about-header, .about-story, .about-capability');
     all.forEach((el) => {
       (el as HTMLElement).style.opacity = '1';
       (el as HTMLElement).style.transform = 'none';
@@ -25,61 +24,52 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
 
   const header = container.querySelector('.about-header');
   const story = container.querySelector('.about-story');
-  const body = container.querySelector('.about-body');
+  const cards = container.querySelectorAll('.about-capability');
 
   if (header) {
     tl.fromTo(
       header,
-      { y: 20, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        ease: 'power3.out',
-        clearProps: 'transform,willChange',
-      },
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,willChange' },
     );
   }
-
   if (story) {
     tl.fromTo(
       story,
-      { y: 20, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        ease: 'power3.out',
-        clearProps: 'transform,willChange',
-      },
-      '-=0.45',
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,willChange' },
+      '-=0.35',
     );
   }
-
-  if (body) {
+  if (cards.length > 0) {
     tl.fromTo(
-      body,
-      { y: 20, opacity: 0 },
+      cards,
+      { y: 14, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.7,
+        duration: 0.5,
+        stagger: 0.06,
         ease: 'power3.out',
         clearProps: 'transform,willChange',
       },
-      '-=0.4',
+      '-=0.3',
     );
   }
 });
 
-const handleNavigate = (targetId: string): void => {
-  if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
-    document.activeElement.blur();
+const getCapabilityIcon = (id: string) => {
+  switch (id) {
+    case 'frontend-dev':
+      return Code2;
+    case 'backend-systems':
+      return Server;
+    case 'data-management':
+      return Database;
+    default:
+      return Cloud;
   }
-  emit('navigate', targetId);
 };
-
-const { openCertificate } = useCertificateModal();
 
 const handleOpenCertificate = (): void => {
   if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
@@ -90,119 +80,98 @@ const handleOpenCertificate = (): void => {
 </script>
 
 <template>
-  <section id="about" ref="sectionRef" class="py-16 sm:py-20 lg:py-24 relative z-10 scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- 1. Section Header (Standardized Editorial Hierarchy) -->
-      <div class="about-header max-w-3xl mb-12 sm:mb-16 space-y-2.5">
-        <p class="text-xs sm:text-sm font-semibold tracking-wider text-slate-500 uppercase">
-          {{ ABOUT_CONTENT.sectionTag }}
-        </p>
-        <h2
-          class="text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-extrabold text-slate-900 leading-[1.3] font-heading tracking-normal"
-        >
-          {{ ABOUT_CONTENT.headline }}
-        </h2>
-        <p
-          v-if="ABOUT_CONTENT.subheadline"
-          class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal"
-        >
-          {{ ABOUT_CONTENT.subheadline }}
-        </p>
-      </div>
-
-      <!-- 2. Personal Story (Core Focus: Completely Unboxed, Typography-Led) -->
-      <div class="about-story max-w-4xl mb-16 sm:mb-20 space-y-6">
-        <p
-          class="text-lg sm:text-xl lg:text-2xl font-medium text-slate-900 leading-relaxed font-heading"
-        >
-          {{ ABOUT_CONTENT.leadBio }}
-        </p>
-
-        <div class="space-y-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-          <p v-for="(paragraph, pIndex) in ABOUT_CONTENT.storyParagraphs" :key="pIndex">
-            {{ paragraph }}
-          </p>
-        </div>
-
-        <p class="text-sm sm:text-base text-slate-500 leading-relaxed pt-2">
-          {{ ABOUT_CONTENT.credentialNote }}
-          <button
-            type="button"
-            class="text-primary hover:text-primary-hover font-medium inline-flex items-center gap-1 cursor-pointer ml-1.5 underline underline-offset-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-xs"
-            @click="handleOpenCertificate"
-          >
-            <span>មើលវិញ្ញាបនបត្រ</span>
-            <ArrowUpRight class="w-3.5 h-3.5" />
-          </button>
-        </p>
-      </div>
-
-      <!-- 3. Two Editorial Chapters (Unboxed, Pure Spacing & Typography) -->
-      <div class="about-body max-w-4xl space-y-16 sm:space-y-20">
-        <!-- Chapter A: Knowledge & Experience -->
-        <div class="space-y-8 sm:space-y-10">
-          <div class="space-y-1.5">
-            <p class="text-xs sm:text-sm font-semibold tracking-wider text-slate-500 uppercase">
-              ចំណេះដឹង និងការអនុវត្ត
-            </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading">
-              អ្វីដែលខ្ញុំបានហាត់រៀន និងអាចកសាងបាន
-            </h3>
-          </div>
-
-          <!-- Clean 2-column editorial text layout (No cards, no boxes, no numbers, no dots) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 sm:gap-y-10">
-            <div v-for="item in ABOUT_CONTENT.capabilities" :key="item.id" class="space-y-2">
-              <h4 class="text-base sm:text-lg font-bold text-slate-900 font-heading">
-                {{ item.title }}
-              </h4>
-              <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                {{ item.description }}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Chapter B: Working Principles -->
-        <div class="space-y-8 sm:space-y-10">
-          <div class="space-y-1.5">
-            <p class="text-xs sm:text-sm font-semibold tracking-wider text-slate-500 uppercase">
-              របៀបធ្វើការ
-            </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 font-heading">
-              គោលការណ៍ការងារដែលខ្ញុំប្រកាន់ខ្ជាប់
-            </h3>
-          </div>
-
-          <!-- Natural sequence of concise statements (No numbers, no dots, no table lines) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-7 sm:gap-y-8">
-            <div
-              v-for="principle in ABOUT_CONTENT.principles"
-              :key="principle.id"
-              class="space-y-1.5"
+  <section id="about" ref="sectionRef" class="py-12 sm:py-20 lg:py-24 relative z-10 scroll-mt-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
+      <!-- Top Split Composition (Directly inspired by Image 3's About Me section) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Left Column: Section Tag + Headline + 3 Stat Counters -->
+        <div class="about-header lg:col-span-5 space-y-6">
+          <div class="space-y-2.5">
+            <p
+              class="text-xs sm:text-sm font-semibold text-primary"
+              :class="isKhmer ? '' : 'uppercase tracking-wider'"
             >
-              <h4 class="text-base sm:text-lg font-bold text-slate-900 font-heading">
-                {{ principle.title }}
-              </h4>
-              <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                {{ principle.description }}
-              </p>
+              {{ pick(ABOUT_CONTENT.sectionTag) }}
+            </p>
+            <h2
+              class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
+              :class="isKhmer ? 'leading-snug' : 'leading-tight'"
+            >
+              {{ pick(ABOUT_CONTENT.headline) }}
+            </h2>
+          </div>
+
+          <!-- 3-Column Clean Stat Bar (Evenly centered & responsive) -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 bg-white border border-slate-200 rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200 shadow-2xs overflow-hidden"
+          >
+            <div
+              v-for="(stat, sIdx) in ABOUT_CONTENT.stats"
+              :key="sIdx"
+              class="p-4 sm:p-5 flex flex-col items-center justify-center text-center space-y-1.5"
+            >
+              <span class="text-xl sm:text-2xl font-extrabold text-primary font-heading leading-none">
+                {{ pick(stat.value) }}
+              </span>
+              <span class="text-xs text-slate-600 leading-relaxed">
+                {{ pick(stat.label) }}
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Chapter C: Restrained, Understated Navigation Actions -->
-        <div
-          class="pt-6 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 text-sm sm:text-base"
-        >
-          <button
-            type="button"
-            class="font-semibold text-slate-900 hover:text-slate-600 transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-            @click="handleNavigate('#contact')"
+        <!-- Right Column: Clear Bio + Credential Action -->
+        <div class="about-story lg:col-span-7 space-y-4">
+          <p class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed">
+            {{ pick(ABOUT_CONTENT.leadBio) }}
+          </p>
+
+          <div class="space-y-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p v-for="(paragraph, pIndex) in ABOUT_CONTENT.storyParagraphs" :key="pIndex">
+              {{ pick(paragraph) }}
+            </p>
+          </div>
+
+          <div
+            class="pt-4 mt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
-            <span>ពិភាក្សាការងារជាមួយខ្ញុំ</span>
-            <ArrowRight class="w-3.5 h-3.5 text-slate-400" />
-          </button>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-lg">
+              {{ pick(ABOUT_CONTENT.credentialNote) }}
+            </p>
+            <button
+              type="button"
+              class="btn-studio-outline w-full sm:w-auto justify-center shrink-0 self-start sm:self-center text-xs"
+              @click="handleOpenCertificate"
+            >
+              <span>{{ isKhmer ? 'មើលវិញ្ញាបនបត្រ' : 'View Certificate' }}</span>
+              <ArrowUpRight class="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-Card Capability Strip (Horizontal header on mobile to reduce vertical scroll) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div
+          v-for="cap in ABOUT_CONTENT.capabilities"
+          :key="cap.id"
+          class="about-capability studio-card p-5 sm:p-6 flex flex-col justify-between"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 sm:block sm:space-y-3.5">
+              <div
+                class="w-10 h-10 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
+              >
+                <component :is="getCapabilityIcon(cap.id)" class="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 class="text-base font-bold text-slate-900 font-heading leading-snug">
+                {{ pick(cap.title) }}
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {{ pick(cap.description) }}
+            </p>
+          </div>
         </div>
       </div>
     </div>
