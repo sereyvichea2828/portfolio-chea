@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { watch, onMounted, onUnmounted } from 'vue';
-import { HERO_CONTENT, CONTACT_INFO } from '@/data/portfolioData';
+import { HERO_CONTENT } from '@/data/portfolioData';
 import { useModalState } from '@/composables/useModalState';
 import { useMotionSystem } from '@/composables/useMotionSystem';
 import { useLocale } from '@/composables/useLocale';
-import { X, Download, Mail, FileCheck, CheckCircle2 } from 'lucide-vue-next';
+import { X, Download, Eye, FileCheck, CheckCircle2 } from 'lucide-vue-next';
 
 interface Props {
   isOpen: boolean;
@@ -20,13 +20,15 @@ const { registerModal } = useModalState();
 const { animateModalEnter, animateModalLeave } = useMotionSystem();
 const { isKhmer, pick } = useLocale();
 
+// Taken from the CV in public/cv
+const CV_FILE = '/cv/Try_Sereyvichea_CV.pdf';
+
 const competencies = [
-  { km: 'រចនាវេបសាយ', en: 'Vue 3 & TypeScript Architecture' },
-  { km: 'ធ្វើប្រព័ន្ធដំណើរការខាងក្នុង', en: 'Node.js & Express REST APIs' },
-  { km: 'រៀបចំកន្លែងរក្សាទុកព័ត៌មាន', en: 'PostgreSQL & MongoDB Modeling' },
-  { km: 'ការចូលគណនី និងកំណត់សិទ្ធិអ្នកប្រើ', en: 'JWT Authentication & RBAC' },
-  { km: 'ដាក់ប្រព័ន្ធលើអ៊ីនធឺណិត', en: 'Docker & Linux Cloud Deployment' },
-  { km: 'ភ្ជាប់ឧបករណ៍អេឡិចត្រូនិកជាមួយវេបសាយ', en: 'IoT & Web Bluetooth Integration' },
+  { km: 'ធ្វើវេបសាយពីគំនិត រហូតដល់ប្រើបាន', en: 'Complete websites from idea to working page' },
+  { km: 'រចនាផ្នែកខាងមុខ (Vue.js, HTML)', en: 'Front-end with Vue.js and HTML' },
+  { km: 'ធ្វើផ្នែកខាងក្នុង (Express.js)', en: 'Back-end with Express.js' },
+  { km: 'សរសេរកូដ Lua និង C++', en: 'Lua and C++' },
+  { km: 'ឆាប់ចេះរបស់ថ្មី', en: 'Fast learner' },
 ] as const;
 
 const onEnter = (el: Element, done: () => void): void => {
@@ -55,10 +57,6 @@ const handleKeyDown = (e: KeyboardEvent): void => {
   if (e.key === 'Escape' && props.isOpen) {
     handleClose();
   }
-};
-
-const handleDownloadAction = (): void => {
-  window.print();
 };
 
 watch(
@@ -129,8 +127,8 @@ onUnmounted(() => {
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {{
                   isKhmer
-                    ? 'និស្សិត ITE ដែលធ្វើវេបសាយ និងប្រព័ន្ធ ដូចជាប្រព័ន្ធគ្រប់គ្រងការសិក្សា កម្មវិធីគណិតវិទ្យា និងសោទ្វារបញ្ជាតាមវេបសាយ ព្រមទាំងចេះដាក់ប្រព័ន្ធលើអ៊ីនធឺណិត។'
-                    : 'IT Engineering student and Full-Stack developer experienced in building academic operations platforms, mathematical web tools, IoT dashboards, and Dockerized Linux deployments.'
+                    ? 'ខ្ញុំជានិស្សិតឆ្នាំទី២ ផ្នែកវិស្វកម្មព័ត៌មានវិទ្យា នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។ ខ្ញុំចូលចិត្តធ្វើវេបសាយ ឆាប់ចេះរបស់ថ្មី ហើយចង់អភិវឌ្ឍខ្លួនតាមរយៈការងារជាក់ស្តែង និងការងារជាក្រុម។'
+                    : 'IT Engineering student (Year 2) at the Royal University of Phnom Penh. I enjoy building websites, learn new tools quickly, and want to grow through real projects and teamwork.'
                 }}
               </p>
             </div>
@@ -150,17 +148,23 @@ onUnmounted(() => {
 
           <div class="p-5 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center justify-end gap-3 shrink-0 modal-footer-content">
             <a
-              :href="`mailto:${CONTACT_INFO.email}?subject=CV%20Request`"
+              :href="CV_FILE"
+              target="_blank"
+              rel="noopener"
               class="w-full sm:w-auto btn-studio-outline text-xs"
             >
-              <Mail class="w-4 h-4 text-slate-500" />
-              <span>{{ isKhmer ? 'ស្នើសុំ CV ពេញ' : 'Request Full CV' }}</span>
+              <Eye class="w-4 h-4 text-slate-500" />
+              <span>{{ isKhmer ? 'មើល CV ពេញ' : 'View full CV' }}</span>
             </a>
 
-            <button type="button" class="w-full sm:w-auto btn-studio-ink text-xs" @click="handleDownloadAction">
+            <a
+              :href="CV_FILE"
+              download="Try_Sereyvichea_CV.pdf"
+              class="w-full sm:w-auto btn-studio-ink text-xs justify-center"
+            >
               <Download class="w-4 h-4" />
-              <span>{{ isKhmer ? 'បោះពុម្ព / រក្សាទុក PDF' : 'Print / Save PDF' }}</span>
-            </button>
+              <span>{{ isKhmer ? 'ទាញយក CV' : 'Download CV' }}</span>
+            </a>
           </div>
         </div>
       </div>

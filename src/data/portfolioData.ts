@@ -84,7 +84,7 @@ export const QA_CONTENT = {
       keywords: ['បច្ចេកវិទ្យា', 'ប្រើអ្វី', 'ភាសា', 'technolog', 'stack', 'vue', 'node', 'database'],
       question: { km: 'អ្នកប្រើបច្ចេកវិទ្យាអ្វីខ្លះ?', en: 'Which technologies do you use?' },
       answer: {
-        km: 'ខ្ញុំប្រើឧបករណ៍ទំនើបដែលគេនិយមប្រើ ដើម្បីធ្វើវេបសាយ រក្សាទុកព័ត៌មាន និងដាក់លើអ៊ីនធឺណិត។',
+        km: 'ខ្ញុំប្រើឧបករណ៍ទំនើបដែលគេនិយមប្រើ ដើម្បីធ្វើវេបសាយ និងរក្សាទុកព័ត៌មាន។',
         en: 'Vue 3, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, MySQL and Docker.',
       },
       hasCertificate: false,
@@ -177,14 +177,14 @@ export const SERVICES: readonly ServiceItem[] = [
   },
   {
     id: 'api-database',
-    title: { km: 'រក្សាទុកព័ត៌មាន និងដាក់លើអ៊ីនធឺណិត', en: 'Databases & Deployment' },
+    title: { km: 'រក្សាទុកព័ត៌មាន', en: 'Databases & Deployment' },
     description: {
-      km: 'រៀបចំព័ត៌មានឱ្យមានសណ្តាប់ធ្នាប់ ហើយដាក់ប្រព័ន្ធលើអ៊ីនធឺណិតឱ្យគេចូលប្រើបាន។',
+      km: 'រៀបចំព័ត៌មានរបស់អ្នកឱ្យមានសណ្តាប់ធ្នាប់ និងងាយប្រើ។',
       en: 'Structured schema design, database migrations, and containerized hosting setups.',
     },
     items: [
       { km: 'រៀបចំព័ត៌មានឱ្យមានរបៀប', en: 'PostgreSQL, MySQL & MongoDB modeling' },
-      { km: 'ដាក់វេបសាយលើអ៊ីនធឺណិត', en: 'Docker & Linux server configuration' },
+      { km: 'ស្វែងរកព័ត៌មានបានងាយស្រួល', en: 'Docker & Linux server configuration' },
       { km: 'ពិនិត្យល្បឿន និងដំណើរការវេបសាយ', en: 'Performance tuning & uptime checks' },
     ],
     iconName: 'Database',
@@ -218,7 +218,7 @@ export const REASONS_TO_WORK: readonly ReasonItem[] = [
     id: 'end-to-end',
     title: { km: 'ទទួលខុសត្រូវពីដើមដល់ចប់', en: 'End-to-End Ownership' },
     description: {
-      km: 'ចាប់ពីរៀបចំគម្រោង សរសេរកូដ ដាក់លើអ៊ីនធឺណិត រហូតដល់សាកល្បងលើទូរស័ព្ទ និងកុំព្យូទ័រ មុនពេលប្រគល់ការងារ។',
+      km: 'ចាប់ពីរៀបចំគម្រោង សរសេរកូដ រហូតដល់សាកល្បងលើទូរស័ព្ទ និងកុំព្យូទ័រ មុនពេលប្រគល់ការងារ។',
       en: 'From initial planning and interface craft to real deployment and cross-device testing before handoff.',
     },
     actionLabel: { km: 'ទាក់ទងមកខ្ញុំ', en: 'Start a Conversation' },
@@ -416,7 +416,7 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     title: { km: 'សាកល្បង ហើយប្រគល់', en: 'Ship' },
     summary: { km: 'ពិនិត្យមុនឱ្យគេប្រើ', en: 'Verify & deploy' },
     description: {
-      km: 'ខ្ញុំសាកល្បងលើទូរស័ព្ទ និងកុំព្យូទ័រ រួចដាក់លើអ៊ីនធឺណិត ឱ្យអតិថិជនរបស់អ្នកចូលមើលបាន។',
+      km: 'ខ្ញុំសាកល្បងលើទូរស័ព្ទ និងកុំព្យូទ័រ រួចប្រគល់ជូនអ្នកប្រើប្រាស់។',
       en: 'Cross-device testing, bundle checks, and clean production release.',
     },
   },
@@ -464,7 +464,7 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
     company: 'TFDevs',
     subtitle: 'Batch 1 (ON-DE-I-26)',
     description: {
-      km: 'បានបញ្ចប់វគ្គ DevOps Essential នៅ TFDevs ដោយរៀនពីរបៀបដាក់ប្រព័ន្ធលើអ៊ីនធឺណិត និងមើលថែឱ្យដំណើរការបានល្អ។',
+      km: 'បានបញ្ចប់វគ្គ DevOps Essential នៅ TFDevs ដោយរៀនពីរបៀបរៀបចំ និងមើលថែប្រព័ន្ធឱ្យដំណើរការបានល្អ។',
       en: 'Completed DevOps Essential training at TFDevs focused on Docker containerization, Docker Compose orchestration, CI/CD automation, and Linux cloud hosting.',
     },
     achievements: [
@@ -473,7 +473,7 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
         en: 'Built multi-stage Docker images and multi-service Compose environments.',
       },
       {
-        km: 'រៀបចំឱ្យការកែថ្មីឡើងលើអ៊ីនធឺណិតដោយស្វ័យប្រវត្តិ។',
+        km: 'រៀបចំឱ្យការកែថ្មីត្រូវបានដាក់ប្រើដោយស្វ័យប្រវត្តិ។',
         en: 'Configured automated CI/CD pipelines and cloud server deployments.',
       },
       {
@@ -577,7 +577,7 @@ export const CONTACT_INFO = {
     },
     {
       icon: 'online',
-      title: { km: 'ខ្ញុំចង់ដាក់វេបសាយលើអ៊ីនធឺណិត', en: 'Put my website on the internet' },
+      title: { km: 'ខ្ញុំចង់ឱ្យគេចូលមើលវេបសាយបាន', en: 'Put my website on the internet' },
       hint: {
         km: 'មានវេបសាយរួចហើយ តែគេមិនទាន់បើកមើលបាន',
         en: 'It is already made, but people cannot visit it yet',
