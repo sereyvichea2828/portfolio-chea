@@ -69,6 +69,18 @@ const routes: Array<RouteRecordRaw> = [
     },
   },
   {
+    // Inventory demo with a simulated assistant. Loaded only when opened.
+    path: '/stockpilot',
+    component: () => import('../stockpilot/StockPilotLayout.vue'),
+    meta: { standalone: true, title: 'StockPilot — ទ្រី សេរីវិជ្ជា' },
+    children: [
+      { path: '', name: 'sp-dashboard', component: () => import('../stockpilot/views/DashboardView.vue') },
+      { path: 'inventory', name: 'sp-inventory', component: () => import('../stockpilot/views/InventoryView.vue') },
+      { path: 'suppliers', name: 'sp-suppliers', component: () => import('../stockpilot/views/SuppliersView.vue') },
+      { path: 'reorder', name: 'sp-reorder', component: () => import('../stockpilot/views/ReorderView.vue') },
+    ],
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/',
   },

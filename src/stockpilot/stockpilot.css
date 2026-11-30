@@ -1,0 +1,167 @@
+/* StockPilot styles. Imported by the portfolio's main.css.
+   Every colour and class starts with "sp-" and base rules stay inside .sp-root,
+   so nothing here changes the portfolio pages. */
+
+.sp-root {
+  color-scheme: light;
+  --sp-canvas: #f4f7fb;
+  --sp-surface: #ffffff;
+  --sp-surface-muted: #eef3fa;
+  --sp-border: #d8e1ee;
+  --sp-border-strong: #7b8aa3;
+  --sp-text: #0f1c33;
+  --sp-text-muted: #4a5a75;
+  --sp-primary: #1d4ed8;
+  --sp-primary-hover: #1e40af;
+  --sp-on-primary: #ffffff;
+  --sp-primary-soft: #e3ecfd;
+  --sp-ok: #166534;
+  --sp-ok-soft: #dcfce7;
+  --sp-low: #8a4b08;
+  --sp-low-soft: #fef0c7;
+  --sp-out: #a31621;
+  --sp-out-soft: #fde2e4;
+  --sp-chart-in: #1d4ed8;
+  --sp-chart-out: #c2410c;
+}
+
+.sp-root.dark {
+  color-scheme: dark;
+  --sp-canvas: #0a1220;
+  --sp-surface: #111c30;
+  --sp-surface-muted: #18263f;
+  --sp-border: #26385a;
+  --sp-border-strong: #6c80a6;
+  --sp-text: #e8eefb;
+  --sp-text-muted: #a9b8d4;
+  --sp-primary: #7aa7ff;
+  --sp-primary-hover: #9cbdff;
+  --sp-on-primary: #081226;
+  --sp-primary-soft: #1c3057;
+  --sp-ok: #86efac;
+  --sp-ok-soft: #123524;
+  --sp-low: #fcd34d;
+  --sp-low-soft: #3d2c08;
+  --sp-out: #fda4af;
+  --sp-out-soft: #46161d;
+  --sp-chart-in: #7aa7ff;
+  --sp-chart-out: #fb923c;
+}
+
+@theme inline {
+  --color-sp-canvas: var(--sp-canvas);
+  --color-sp-surface: var(--sp-surface);
+  --color-sp-surface-muted: var(--sp-surface-muted);
+  --color-sp-line: var(--sp-border);
+  --color-sp-line-strong: var(--sp-border-strong);
+  --color-sp-ink: var(--sp-text);
+  --color-sp-muted: var(--sp-text-muted);
+  --color-sp-primary: var(--sp-primary);
+  --color-sp-primary-hover: var(--sp-primary-hover);
+  --color-sp-on-primary: var(--sp-on-primary);
+  --color-sp-primary-soft: var(--sp-primary-soft);
+  --color-sp-ok: var(--sp-ok);
+  --color-sp-ok-soft: var(--sp-ok-soft);
+  --color-sp-low: var(--sp-low);
+  --color-sp-low-soft: var(--sp-low-soft);
+  --color-sp-out: var(--sp-out);
+  --color-sp-out-soft: var(--sp-out-soft);
+}
+
+@layer components {
+  .sp-root {
+    height: 100dvh;
+    background: var(--sp-canvas);
+    color: var(--sp-text);
+    font-family: 'Kantumruy Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html:lang(km) .sp-root {
+    line-height: 1.7;
+  }
+
+  /* The portfolio colours all headings; inside StockPilot they follow the theme. */
+  .sp-root :where(h1, h2, h3, h4) {
+    color: inherit;
+    line-height: 1.35;
+  }
+
+  .sp-root :focus-visible {
+    outline: 2px solid var(--sp-primary);
+    outline-offset: 2px;
+  }
+
+  .sp-root :where(button, select, summary) {
+    cursor: pointer;
+  }
+
+  .sp-root button:disabled {
+    cursor: not-allowed;
+  }
+
+  .sp-field {
+    @apply min-h-10 w-full rounded-lg border border-sp-line-strong bg-sp-surface px-3 text-base text-sp-ink placeholder:text-sp-muted sm:text-sm;
+  }
+
+  .sp-card {
+    @apply rounded-xl border border-sp-line bg-sp-surface;
+  }
+}
+
+/* Highlights stock numbers that just changed. */
+.sp-flash {
+  animation: sp-flash 1.8s ease-out forwards;
+}
+
+@keyframes sp-flash {
+  from {
+    background: color-mix(in srgb, var(--sp-primary) 28%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.sp-page-enter-active {
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out;
+}
+
+.sp-page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.sp-toast-enter-active,
+.sp-toast-leave-active,
+.sp-sheet-enter-active,
+.sp-sheet-leave-active {
+  transition:
+    opacity 200ms ease,
+    transform 220ms ease;
+}
+
+.sp-toast-enter-from,
+.sp-toast-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sp-sheet-enter-from,
+.sp-sheet-leave-to {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-root *,
+  .sp-root *::before,
+  .sp-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

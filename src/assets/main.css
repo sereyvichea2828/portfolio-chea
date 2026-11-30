@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './custom-colors.css';
+@import '../stockpilot/stockpilot.css';
 
 /* ==========================================================================
    DYTE TECH — CLEAN STUDIO EDITORIAL DESIGN SYSTEM

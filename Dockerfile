@@ -54,6 +54,8 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Copy custom nginx config
 COPY nginx.conf /etc/nginx/conf.d/app.conf
+# Shared security headers, included by nginx.conf
+COPY security-headers.conf /etc/nginx/snippets/security-headers.conf
 
 # Expose HTTP port (Nginx listens on 80 inside the container)
 EXPOSE 80
