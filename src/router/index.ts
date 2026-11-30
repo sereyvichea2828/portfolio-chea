@@ -14,7 +14,7 @@ export const SECTION_ROUTES: Array<{
     sectionId: 'home',
     title: 'DyteTech — ទ្រី សេរីវិជ្ជា',
   },
-  { path: '/about', name: 'about', sectionId: 'about', title: 'អំពីខ្ញុំ — ទ្រី សេរីវិជ្ជា' },
+  { path: '/about', name: 'about', sectionId: 'about', title: 'សំណួរ និងចម្លើយ — ទ្រី សេរីវិជ្ជា' },
   {
     path: '/services',
     name: 'services',
@@ -25,13 +25,13 @@ export const SECTION_ROUTES: Array<{
     path: '/skills',
     name: 'skills',
     sectionId: 'skills',
-    title: 'ជំនាញបច្ចេកវិទ្យា — ទ្រី សេរីវិជ្ជា',
+    title: 'ជំនាញ — ទ្រី សេរីវិជ្ជា',
   },
   {
     path: '/projects',
     name: 'projects',
     sectionId: 'projects',
-    title: 'គម្រោងស្នាដៃ — ទ្រី សេរីវិជ្ជា',
+    title: 'ស្នាដៃ — ទ្រី សេរីវិជ្ជា',
   },
   {
     path: '/experience',
@@ -43,7 +43,7 @@ export const SECTION_ROUTES: Array<{
     path: '/process',
     name: 'process',
     sectionId: 'process',
-    title: 'ដំណើរការការងារ — ទ្រី សេរីវិជ្ជា',
+    title: 'របៀបធ្វើការ — ទ្រី សេរីវិជ្ជា',
   },
   {
     path: '/contact',

@@ -114,18 +114,18 @@ const closeCaseStudy = (): void => {
             class="text-xs sm:text-sm font-semibold text-primary"
             :class="isKhmer ? '' : 'uppercase tracking-wider'"
           >
-            {{ isKhmer ? 'ស្នាដៃគម្រោង' : 'SELECTED WORK' }}
+            {{ isKhmer ? 'ស្នាដៃ' : 'SELECTED WORK' }}
           </p>
           <h2
             class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
             :class="isKhmer ? 'leading-snug' : 'leading-tight'"
           >
-            {{ isKhmer ? 'គម្រោងជាក់ស្តែងដែលខ្ញុំបានបង្កើត' : 'Selected Projects' }}
+            {{ isKhmer ? 'គម្រោងដែលខ្ញុំបានធ្វើ' : 'Selected Projects' }}
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             {{
               isKhmer
-                ? 'ប្រព័ន្ធគេហទំព័រ និងកម្មវិធីដែលបានអភិវឌ្ឍឡើងដើម្បីដោះស្រាយបញ្ហាពិតប្រាកដ។ ចុចលើកាតនីមួយៗដើម្បីមើលព័ត៌មានលម្អិត។'
+                ? 'ប្រព័ន្ធដែលបង្កើតឡើងដើម្បីដោះស្រាយបញ្ហាពិត។ ចុចលើគម្រោងណាមួយ ដើម្បីមើលលម្អិត។'
                 : 'Real applications built for campus operations, mathematical scheduling, and embedded hardware telemetry.'
             }}
           </p>

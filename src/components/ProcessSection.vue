@@ -60,18 +60,18 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
           class="text-xs sm:text-sm font-semibold text-primary"
           :class="isKhmer ? '' : 'uppercase tracking-wider'"
         >
-          {{ isKhmer ? 'លំហូរការងារ' : 'HOW I WORK' }}
+          {{ isKhmer ? 'របៀបធ្វើការ' : 'HOW I WORK' }}
         </p>
         <h2
           class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
           :class="isKhmer ? 'leading-snug' : 'leading-tight'"
         >
-          {{ isKhmer ? 'ជំហានការងារទាំង ៥ ដំណាក់កាល' : 'Development Process' }}
+          {{ isKhmer ? 'ការងារ ៥ ជំហាន' : 'Development Process' }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           {{
             isKhmer
-              ? 'ដំណើរការការងារច្បាស់លាស់ពីដំណាក់កាលស្តាប់តម្រូវការ រហូតដល់ការធ្វើតេស្ត និងដាក់ប្រព័ន្ធឱ្យដំណើរការជាក់ស្តែង។'
+              ? 'ធ្វើការតាមជំហានច្បាស់លាស់ ចាប់ពីស្តាប់តម្រូវការ រហូតដល់ដាក់ឱ្យប្រើពិត។'
               : 'Five structured stages designed to keep requirements clear, code clean, and launches predictable.'
           }}
         </p>

@@ -15,7 +15,7 @@
 
 <br />
 
-**[🌐 Portfolio](https://ite.dytetech.com)** • **[🎓 Student Portal](https://ite.dytetech.com)** • **[🧮 Math Optimizer](https://math.dytetech.com)** • **[💼 LinkedIn](https://www.linkedin.com/in/try-sereyvichea-8a890a436/)** • **[📫 Email Me](mailto:dyte.vichea.dev@gmail.com)**
+**[🌐 Portfolio](https://ite.dytetech.com)** • **[🎓 Student Portal](https://ite.dytetech.com)** • **[🧮 Math Optimizer](https://math.dytetech.com)** • **[💼 LinkedIn](https://www.linkedin.com/in/try-sereyvichea-8a890a436/)** • **[📫 Email Me](mailto:contact@dytetech.com)**
 
 </div>
 
@@ -266,7 +266,7 @@ portfolio-chea/
 ## 📬 Contact & Connect
 
 - **Engineer:** Try Sereyvichea (ទ្រី សេរីវិជ្ជា)
-- **Email:** [dyte.vichea.dev@gmail.com](mailto:dyte.vichea.dev@gmail.com)
+- **Email:** [contact@dytetech.com](mailto:contact@dytetech.com)
 - **LinkedIn:** [linkedin.com/in/try-sereyvichea-8a890a436](https://www.linkedin.com/in/try-sereyvichea-8a890a436/)
 - **GitHub:** [@sereyvichea2828](https://github.com/sereyvichea2828)
 - **Location:** Phnom Penh, Cambodia

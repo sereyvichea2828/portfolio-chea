@@ -126,8 +126,8 @@ onUnmounted(() => {
             <a
               href="#home"
               class="flex items-center gap-2.5 group rounded-full pl-0.5 pr-2 py-0.5 transition-opacity hover:opacity-90 select-none cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
-              :aria-label="isKhmer ? 'ត្រឡប់ទៅទំព័រដើម' : 'Back to top'"
-              @click.prevent="handleNavClick(NAVIGATION_ITEMS[0])"
+              :aria-label="isKhmer ? 'ទៅទំព័រដើម' : 'Back to top'"
+              @click.prevent="handleNavClick({ label: { km: 'ទំព័រដើម', en: 'Home' }, href: '#home' })"
             >
               <DtMonogram size-class="w-8 h-8 sm:w-9 sm:h-9" icon-class="w-4 h-3.5" />
               <div class="flex flex-col text-left">
@@ -143,7 +143,7 @@ onUnmounted(() => {
             <!-- Center Desktop Links -->
             <nav
               class="hidden lg:flex items-center gap-1"
-              :aria-label="isKhmer ? 'ម៉ឺនុយរុករកចម្បង' : 'Primary navigation'"
+              :aria-label="isKhmer ? 'ម៉ឺនុយ' : 'Primary navigation'"
             >
               <a
                 v-for="item in NAVIGATION_ITEMS"
@@ -171,7 +171,7 @@ onUnmounted(() => {
                   handleNavClick({ label: { km: 'ទំនាក់ទំនង', en: 'Contact' }, href: '#contact' })
                 "
               >
-                <span>{{ isKhmer ? 'ពិភាក្សាការងារ' : 'Book a Call' }}</span>
+                <span>{{ isKhmer ? 'ទាក់ទងខ្ញុំ' : 'Book a Call' }}</span>
                 <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
               </a>
 
@@ -180,7 +180,7 @@ onUnmounted(() => {
                 type="button"
                 class="lg:hidden w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-colors"
                 :aria-expanded="isMobileMenuOpen"
-                :aria-label="isKhmer ? 'បើកបិទម៉ឺនុយ' : 'Toggle menu'"
+                :aria-label="isKhmer ? 'បើក ឬបិទម៉ឺនុយ' : 'Toggle menu'"
                 @click="toggleMobileMenu"
               >
                 <Menu v-if="!isMobileMenuOpen" class="w-5 h-5" />
@@ -237,7 +237,7 @@ onUnmounted(() => {
                   handleNavClick({ label: { km: 'ទំនាក់ទំនង', en: 'Contact' }, href: '#contact' })
                 "
               >
-                <span>ពិភាក្សាការងារ</span>
+                <span>ទាក់ទងខ្ញុំ</span>
                 <ArrowUpRight class="w-4 h-4" />
               </a>
             </div>

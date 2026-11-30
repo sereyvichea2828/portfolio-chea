@@ -162,8 +162,8 @@ html[lang='km'] .tracking-widest {
     border: 1px solid var(--line);
     border-radius: 1rem;
     box-shadow:
-      0 1px 3px 0 rgba(17, 24, 39, 0.04),
-      0 8px 24px -6px rgba(17, 24, 39, 0.05);
+      0 1px 3px 0 rgba(0, 29, 57, 0.04),
+      0 8px 24px -6px rgba(0, 29, 57, 0.05);
     transition:
       border-color 220ms ease,
       box-shadow 220ms ease,
@@ -173,8 +173,8 @@ html[lang='km'] .tracking-widest {
   .studio-card:hover {
     border-color: var(--slate-300);
     box-shadow:
-      0 2px 6px 0 rgba(17, 24, 39, 0.05),
-      0 14px 30px -8px rgba(17, 24, 39, 0.08);
+      0 2px 6px 0 rgba(0, 29, 57, 0.05),
+      0 14px 30px -8px rgba(0, 29, 57, 0.08);
   }
 
   /* High-Contrast Ink Pill Button */
@@ -191,7 +191,7 @@ html[lang='km'] .tracking-widest {
     font-size: 0.875rem;
     min-height: 2.75rem;
     cursor: pointer;
-    box-shadow: 0 2px 8px -2px rgba(17, 24, 39, 0.25);
+    box-shadow: 0 2px 8px -2px rgba(0, 29, 57, 0.25);
     transition:
       background-color 200ms ease,
       transform 180ms ease,
@@ -200,7 +200,7 @@ html[lang='km'] .tracking-widest {
 
   .btn-studio-ink:hover {
     background-color: var(--color-primary);
-    box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.32);
+    box-shadow: 0 6px 16px -4px rgba(10, 65, 116, 0.32);
   }
 
   .btn-studio-ink:focus-visible {
@@ -225,7 +225,7 @@ html[lang='km'] .tracking-widest {
     font-size: 0.875rem;
     min-height: 2.75rem;
     cursor: pointer;
-    box-shadow: 0 1px 2px 0 rgba(17, 24, 39, 0.04);
+    box-shadow: 0 1px 2px 0 rgba(0, 29, 57, 0.04);
     transition:
       background-color 200ms ease,
       border-color 200ms ease;

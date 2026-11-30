@@ -38,7 +38,7 @@ const handleOpenCaseStudy = (event?: MouseEvent | KeyboardEvent): void => {
         tabindex="0"
         :aria-label="
           isKhmer
-            ? `បើកមើលព័ត៌មានលម្អិត ${pick(props.project.title)}`
+            ? `មើលលម្អិត ${pick(props.project.title)}`
             : `Inspect ${pick(props.project.title)}`
         "
         @click="handleOpenCaseStudy($event)"
@@ -86,7 +86,7 @@ const handleOpenCaseStudy = (event?: MouseEvent | KeyboardEvent): void => {
           class="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-primary transition-colors min-h-11 px-1"
           @click.stop
         >
-          <span>{{ isKhmer ? 'បើកមើលផ្ទាល់' : 'Live Demo' }}</span>
+          <span>{{ isKhmer ? 'មើលផ្ទាល់' : 'Live Demo' }}</span>
           <ArrowUpRight class="w-3.5 h-3.5 text-primary" aria-hidden="true" />
         </a>
         <span v-else class="text-xs text-slate-500 truncate">
@@ -97,7 +97,7 @@ const handleOpenCaseStudy = (event?: MouseEvent | KeyboardEvent): void => {
       <button
         type="button"
         class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-900 text-slate-700 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        :aria-label="isKhmer ? 'មើលព័ត៌មានលម្អិត' : 'View case study'"
+        :aria-label="isKhmer ? 'មើលលម្អិត' : 'View case study'"
         @click="handleOpenCaseStudy($event)"
       >
         <ArrowRight class="w-4 h-4" aria-hidden="true" />

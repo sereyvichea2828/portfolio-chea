@@ -1,79 +1,80 @@
 /* ==========================================================================
-   CUSTOM COLOR SYSTEM — 4-COLOR STUDIO ROYAL BLUE & PORCELAIN PALETTE
-   1. #0F172A : Deep Ink (Headings, High-Contrast CTAs, Architectural Accents)
-   2. #2563EB : Studio Royal Blue (Primary Brand Accent, Active States, Links)
-   3. #DBEAFE : Soft Ice Blue (Subtle Icon Tints, Highlights, Progress Tracks)
-   4. #F8FAFC : Cool Porcelain Paper (Page Canvas, paired with #FFFFFF cards)
+   CUSTOM COLOR SYSTEM — OCEAN BLUE PALETTE
+   #001D39 : Headings, dark buttons, dark banner
+   #0A4174 : Primary accent, links, active states
+   #49769F #4E8EA2 #6EA2B3 : Secondary text, hover and details
+   #7BBDE8 #BDD8E9 : Light highlights, borders, background curves
    ========================================================================== */
 
 :root {
   /* 0. Core 4-Color Swatches */
-  --palette-ink: #0F172A;
-  --palette-pine: #2563EB;       /* Primary accent token */
-  --palette-sage: #1D4ED8;       /* Hover / deeper blue */
-  --palette-mist: #EFF6FF;       /* Soft ice wash */
-  --palette-paper: #F8FAFC;      /* Porcelain page canvas */
+  --palette-ink: #001D39;
+  --palette-pine: #0A4174;       /* Primary accent token */
+  --palette-sage: #49769F;       /* Hover blue */
+  --palette-mist: #EDF5FA;       /* Soft blue wash */
+  --palette-paper: #F5F9FC;      /* Pale blue page canvas */
 
   /* 1. Brand & Action Colors */
-  --color-primary: #2563EB;
-  --color-primary-dark: #1E3A8A;
-  --color-primary-light: #3B82F6;
-  --color-primary-hover: #1D4ED8;
+  --color-primary: #0A4174;
+  --color-primary-dark: #001D39;
+  --color-primary-light: #4E8EA2;
+  --color-primary-hover: #49769F;
 
-  --color-secondary: #DBEAFE;
-  --color-accent: #2563EB;
-  --color-navy: #0F172A;
+  --color-secondary: #BDD8E9;
+  --color-sky: #7BBDE8;
+  --color-accent: #0A4174;
+  --color-navy: #001D39;
 
   /* 2. Background & Surface Colors */
-  --color-background: #F8FAFC;
-  --color-background-soft: #F1F5F9;
-  --color-background-blue: #EFF6FF;
+  --color-background: #F5F9FC;
+  --color-background-soft: #EBF3F8;
+  --color-background-blue: #EDF5FA;
   --color-surface: #FFFFFF;
 
   /* 3. Typography & Borders */
-  --color-heading: #0F172A;
-  --color-text: #334155;
-  --color-text-muted: #64748B;
+  --color-heading: #001D39;
+  --color-text: #1F4568;
+  --color-text-muted: #49769F;
 
-  --color-border: #E2E8F0;
-  --color-border-light: #F1F5F9;
-  --color-shadow: rgba(15, 23, 42, 0.06);
+  --color-border: #D6E6F0;
+  --color-border-light: #EBF3F8;
+  --color-shadow: rgba(0, 29, 57, 0.06);
 
   /* 4. Design System Token Mapping */
   --accent: var(--color-primary);
   --accent-hover: var(--color-primary-hover);
   --accent-active: var(--color-primary-dark);
-  --accent-subtle: #EFF6FF;
-  --accent-border: #DBEAFE;
-  --accent-violet: #3B82F6;
+  --accent-subtle: #EDF5FA;
+  --accent-border: #BDD8E9;
+  --accent-violet: #4E8EA2;
 
   --canvas: var(--color-background);
   --canvas-subtle: var(--color-background-soft);
   --canvas-muted: var(--color-border);
   --surface: var(--color-surface);
-  --surface-hover: #F1F5F9;
+  --surface-hover: #EBF3F8;
 
-  --ink: #0F172A;
-  --ink-secondary: #334155;
-  --ink-muted: #475569;
-  --ink-faint: #64748B;
+  --ink: #001D39;
+  --ink-secondary: #1F4568;
+  --ink-muted: #3A5F83;
+  --ink-faint: #49769F;
 
   --line: var(--color-border);
-  --line-card: #E2E8F0;
-  --line-hover: #CBD5E1;
+  --line-card: #D6E6F0;
+  --line-hover: #BDD8E9;
 
-  /* 5. Neutral Slate Scale */
-  --slate-50: #F8FAFC;
-  --slate-100: #F1F5F9;
-  --slate-200: #E2E8F0;
-  --slate-300: #CBD5E1;
-  --slate-400: #94A3B8;
-  --slate-500: #64748B;
-  --slate-600: #475569;
-  --slate-700: #334155;
-  --slate-800: #1E293B;
-  --slate-900: #0F172A;
-  --slate-950: #020617;
+  /* 5. Blue Neutral Scale (keeps slate-* class names) */
+  --slate-50: #F5F9FC;
+  --slate-100: #EBF3F8;
+  --slate-200: #D6E6F0;
+  --slate-300: #BDD8E9;
+  --slate-400: #6EA2B3;
+  --slate-500: #49769F;
+  --slate-600: #3A5F83;
+  --slate-700: #1F4568;
+  --slate-800: #0C2F52;
+  --slate-900: #001D39;
+  --slate-950: #001225;
 
   /* Status */
   --success: #15803D;

@@ -120,16 +120,6 @@ export interface AboutCapabilityItem {
   description: LocalizedText;
 }
 
-export interface AboutContentData {
-  sectionTag: LocalizedText;
-  headline: LocalizedText;
-  leadBio: LocalizedText;
-  storyParagraphs: LocalizedText[];
-  credentialNote: LocalizedText;
-  stats: AboutStatItem[];
-  capabilities: AboutCapabilityItem[];
-}
-
 export interface NavItem {
   label: LocalizedText;
   href: string;

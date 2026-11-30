@@ -271,7 +271,7 @@ onUnmounted(() => {
             ref="closeButtonRef"
             type="button"
             class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer transition-colors modal-close-btn"
-            :aria-label="isKhmer ? 'បិទផ្ទាំង' : 'Close dialog'"
+            :aria-label="isKhmer ? 'បិទ' : 'Close dialog'"
             @click="handleClose"
           >
             <X class="w-5 h-5" />
@@ -297,7 +297,7 @@ onUnmounted(() => {
               <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
                 <span class="font-mono text-primary">01</span>
                 <span class="text-slate-300" aria-hidden="true">/</span>
-                <span>{{ isKhmer ? 'បញ្ហាប្រឈមផ្នែកបច្ចេកទេស' : 'Technical Challenge' }}</span>
+                <span>{{ isKhmer ? 'បញ្ហាដែលជួបប្រទះ' : 'Technical Challenge' }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed pl-4 border-l-2 border-primary/30">
                 {{ pick(props.project.challenge) }}
@@ -308,7 +308,7 @@ onUnmounted(() => {
               <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
                 <span class="font-mono text-primary">02</span>
                 <span class="text-slate-300" aria-hidden="true">/</span>
-                <span>{{ isKhmer ? 'ដំណោះស្រាយវិស្វកម្ម' : 'Engineering Solution' }}</span>
+                <span>{{ isKhmer ? 'ដំណោះស្រាយ' : 'Engineering Solution' }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed pl-4 border-l-2 border-primary/30">
                 {{ pick(props.project.solution) }}
@@ -319,7 +319,7 @@ onUnmounted(() => {
               <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
                 <span class="font-mono text-primary">03</span>
                 <span class="text-slate-300" aria-hidden="true">/</span>
-                <span>{{ isKhmer ? 'លទ្ធផល និងសមត្ថភាពប្រព័ន្ធ' : 'Key Metrics' }}</span>
+                <span>{{ isKhmer ? 'លទ្ធផល' : 'Key Metrics' }}</span>
               </div>
               <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div v-for="(metric, mIdx) in props.project.metrics" :key="mIdx" class="text-center">
@@ -355,7 +355,7 @@ onUnmounted(() => {
               class="btn-studio-outline w-full sm:w-auto justify-center text-xs"
             >
               <Github class="w-4 h-4 text-slate-500" />
-              <span>{{ isKhmer ? 'ប្រភពកូដ' : 'Source Code' }}</span>
+              <span>{{ isKhmer ? 'មើលកូដ' : 'Source Code' }}</span>
             </a>
 
             <a
@@ -365,7 +365,7 @@ onUnmounted(() => {
               rel="noopener noreferrer"
               class="btn-studio-ink w-full sm:w-auto justify-center text-xs"
             >
-              <span>{{ isKhmer ? 'បើកមើលប្រព័ន្ធផ្ទាល់' : 'Open Live App' }}</span>
+              <span>{{ isKhmer ? 'បើកមើលផ្ទាល់' : 'Open Live App' }}</span>
               <ArrowUpRight class="w-4 h-4" />
             </a>
           </div>

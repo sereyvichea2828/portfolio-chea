@@ -74,26 +74,26 @@ const validateForm = (): boolean => {
   let isValid = true;
 
   if (!formState.name.trim()) {
-    errors.name = isKhmer.value ? 'សូមបញ្ចូលឈ្មោះរបស់លោកអ្នក។' : 'Please enter your name.';
+    errors.name = isKhmer.value ? 'សូមបញ្ចូលឈ្មោះ។' : 'Please enter your name.';
     isValid = false;
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!formState.email.trim()) {
     errors.email = isKhmer.value
-      ? 'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់លោកអ្នក។'
+      ? 'សូមបញ្ចូលអ៊ីមែល។'
       : 'Please enter your email address.';
     isValid = false;
   } else if (!emailRegex.test(formState.email.trim())) {
     errors.email = isKhmer.value
-      ? 'សូមបញ្ចូលទម្រង់អ៊ីមែលឱ្យបានត្រឹមត្រូវ។'
+      ? 'អ៊ីមែលមិនត្រឹមត្រូវទេ។'
       : 'Please provide a valid email address.';
     isValid = false;
   }
 
   if (!formState.message.trim() || formState.message.trim().length < 10) {
     errors.message = isKhmer.value
-      ? 'សូមសរសេរសារយ៉ាងតិច ១០ តួអក្សរ។'
+      ? 'សូមសរសេរយ៉ាងតិច ១០ តួអក្សរ។'
       : 'Please enter at least 10 characters.';
     isValid = false;
   }
@@ -106,7 +106,7 @@ const handleSubmit = (): void => {
 
   const targetEmail = CONTACT_INFO.email;
   const subject = encodeURIComponent(
-    `[${formState.projectType}] ${isKhmer.value ? 'សំណើគម្រោងពី' : 'Project inquiry from'} ${formState.name.trim()}`,
+    `[${formState.projectType}] ${isKhmer.value ? 'សំណើការងារពី' : 'Project inquiry from'} ${formState.name.trim()}`,
   );
   const body = encodeURIComponent(
     `${isKhmer.value ? 'ឈ្មោះ' : 'Name'}: ${formState.name.trim()}\n` +
@@ -157,7 +157,7 @@ const handleSubmit = (): void => {
               </div>
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-slate-500">
-                  {{ isKhmer ? 'អ៊ីមែលផ្ទាល់' : 'Direct Email' }}
+                  {{ isKhmer ? 'អ៊ីមែល' : 'Direct Email' }}
                 </p>
                 <a
                   :href="'mailto:' + CONTACT_INFO.email"
@@ -174,7 +174,7 @@ const handleSubmit = (): void => {
               </div>
               <div>
                 <p class="text-xs font-semibold text-slate-500">
-                  {{ isKhmer ? 'ទីតាំងបច្ចុប្បន្ន' : 'Location' }}
+                  {{ isKhmer ? 'ទីតាំង' : 'Location' }}
                 </p>
                 <p class="text-sm sm:text-base font-bold text-slate-900">
                   {{ pick(CONTACT_INFO.location) }}
@@ -184,7 +184,7 @@ const handleSubmit = (): void => {
 
             <div class="pt-4 border-t border-slate-100 space-y-3">
               <p class="text-xs font-semibold text-slate-500">
-                {{ isKhmer ? 'បណ្តាញទំនាក់ទំនងផ្សេងៗ' : 'Connect Online' }}
+                {{ isKhmer ? 'ទំនាក់ទំនងផ្សេងទៀត' : 'Connect Online' }}
               </p>
               <div class="flex flex-wrap gap-2">
                 <a
@@ -209,7 +209,7 @@ const handleSubmit = (): void => {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="contact-name" class="block text-xs font-semibold text-slate-900 mb-1.5">
-                  {{ isKhmer ? 'ឈ្មោះរបស់លោកអ្នក' : 'Your Name' }}
+                  {{ isKhmer ? 'ឈ្មោះ' : 'Your Name' }}
                   <span class="text-rose-500">*</span>
                 </label>
                 <input
@@ -229,7 +229,7 @@ const handleSubmit = (): void => {
 
               <div>
                 <label for="contact-email" class="block text-xs font-semibold text-slate-900 mb-1.5">
-                  {{ isKhmer ? 'អាសយដ្ឋានអ៊ីមែល' : 'Email Address' }}
+                  {{ isKhmer ? 'អ៊ីមែល' : 'Email Address' }}
                   <span class="text-rose-500">*</span>
                 </label>
                 <input
@@ -250,7 +250,7 @@ const handleSubmit = (): void => {
 
             <div>
               <label for="contact-project-type" class="block text-xs font-semibold text-slate-900 mb-1.5">
-                {{ isKhmer ? 'ប្រភេទការងារ ឬគម្រោង' : 'Project Type' }}
+                {{ isKhmer ? 'ប្រភេទការងារ' : 'Project Type' }}
               </label>
               <select
                 id="contact-project-type"
@@ -265,7 +265,7 @@ const handleSubmit = (): void => {
 
             <div>
               <label for="contact-message" class="block text-xs font-semibold text-slate-900 mb-1.5">
-                {{ isKhmer ? 'ព័ត៌មានលម្អិត' : 'Message' }}
+                {{ isKhmer ? 'សារ' : 'Message' }}
                 <span class="text-rose-500">*</span>
               </label>
               <textarea
@@ -274,7 +274,7 @@ const handleSubmit = (): void => {
                 rows="4"
                 :placeholder="
                   isKhmer
-                    ? 'សូមរៀបរាប់ពីតម្រូវការ មុខងារដែលចង់បាន ឬពេលវេលាគម្រោង...'
+                    ? 'សូមប្រាប់ពីអ្វីដែលអ្នកចង់បាន និងពេលដែលត្រូវការ...'
                     : 'Share your project goals, features needed, or timeline...'
                 "
                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:border-primary transition-colors resize-y min-h-28"
@@ -290,13 +290,13 @@ const handleSubmit = (): void => {
             <div class="pt-1 space-y-3">
               <button ref="submitBtnRef" type="submit" class="btn-studio-ink w-full sm:w-auto justify-center">
                 <Send class="w-4 h-4" aria-hidden="true" />
-                <span>{{ isKhmer ? 'បើកកម្មវិធីអ៊ីមែលដើម្បីផ្ញើ' : 'Send via Email Client' }}</span>
+                <span>{{ isKhmer ? 'ផ្ញើតាមអ៊ីមែល' : 'Send via Email Client' }}</span>
               </button>
 
               <p class="text-xs text-slate-500 leading-relaxed">
                 {{
                   isKhmer
-                    ? `ការចុចប៊ូតុងខាងលើនឹងបើកកម្មវិធីអ៊ីមែលរបស់លោកអ្នកទៅកាន់ ${CONTACT_INFO.email} ដោយផ្ទាល់។`
+                    ? `ពេលចុចប៊ូតុងនេះ កម្មវិធីអ៊ីមែលរបស់អ្នកនឹងបើក ដើម្បីផ្ញើទៅ ${CONTACT_INFO.email}។`
                     : `Clicking send opens your default email app addressed directly to ${CONTACT_INFO.email}.`
                 }}
               </p>
@@ -308,7 +308,7 @@ const handleSubmit = (): void => {
               >
                 {{
                   isKhmer
-                    ? 'បានបើកកម្មវិធីអ៊ីមែលរួចរាល់! ប្រសិនបើមិនដំណើរការ សូមផ្ញើផ្ទាល់ទៅ៖ '
+                    ? 'កំពុងបើកកម្មវិធីអ៊ីមែល! បើវាមិនបើកទេ សូមផ្ញើទៅ៖ '
                     : 'Email draft opened! If your mail client did not launch, email directly at '
                 }}
                 <a :href="'mailto:' + CONTACT_INFO.email" class="font-bold text-primary underline">

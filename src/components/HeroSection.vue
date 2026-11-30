@@ -41,7 +41,6 @@ onMounted(() => {
               '.hero-eyebrow',
               '.hero-headline-line',
               '.hero-identity',
-              '.hero-description',
               '.hero-action-item',
               '.hero-portrait',
             ],
@@ -75,13 +74,6 @@ onMounted(() => {
           '.hero-identity',
           { y: 10, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: 0.45, clearProps: 'transform,willChange' },
-          '-=0.3',
-        );
-
-        tl.fromTo(
-          '.hero-description',
-          { y: 10, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.5, clearProps: 'transform,willChange' },
           '-=0.3',
         );
 
@@ -222,11 +214,6 @@ const handleSecondaryClick = (): void => {
             </span>
           </div>
 
-          <!-- Supporting Narrative -->
-          <p class="hero-description text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-            {{ pick(HERO_CONTENT.supportingStatement) }}
-          </p>
-
           <!-- Action Buttons & Social Icons (Full-width stacked on phone, inline on tablet+) -->
           <div class="hero-actions flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-1 sm:pt-2">
             <div class="grid grid-cols-1 sm:flex sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
@@ -284,30 +271,15 @@ const handleSecondaryClick = (): void => {
         <div class="hero-portrait order-1 md:order-2 md:col-span-5 flex justify-center md:justify-end">
           <div
             ref="portraitCardRef"
-            class="relative w-full max-w-56 sm:max-w-72 md:max-w-sm p-2 sm:p-2.5 bg-white rounded-3xl border border-slate-200 shadow-md"
+            class="relative w-full max-w-56 sm:max-w-72 md:max-w-sm rounded-xl overflow-hidden bg-slate-100 shadow-md select-none"
+            style="aspect-ratio: 780 / 1024"
           >
-            <!-- Top-right architectural L-corner bracket -->
-            <span
-              class="pointer-events-none absolute -top-1.5 -right-1.5 w-8 h-8 border-t-3 border-r-3 border-primary rounded-tr-2xl"
-              aria-hidden="true"
+            <img
+              :src="HERO_CONTENT.portraitImage"
+              :alt="pick(HERO_CONTENT.portraitAlt)"
+              class="w-full h-full object-cover block"
+              loading="eager"
             />
-            <!-- Bottom-left architectural L-corner bracket -->
-            <span
-              class="pointer-events-none absolute -bottom-1.5 -left-1.5 w-8 h-8 border-b-3 border-l-3 border-slate-900 rounded-bl-2xl"
-              aria-hidden="true"
-            />
-
-            <div
-              class="relative rounded-2xl overflow-hidden bg-slate-100 select-none"
-              style="aspect-ratio: 780 / 1024"
-            >
-              <img
-                :src="HERO_CONTENT.portraitImage"
-                :alt="pick(HERO_CONTENT.portraitAlt)"
-                class="w-full h-full object-cover block"
-                loading="eager"
-              />
-            </div>
           </div>
         </div>
       </div>

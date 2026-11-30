@@ -79,7 +79,7 @@ const socialLinks = [
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
             {{
               isKhmer
-                ? 'រៀបចំ និងសាងសង់គេហទំព័រទំនើប សេវាកម្ម Server និងមូលដ្ឋានទិន្នន័យឱ្យដំណើរការលឿន សុវត្ថិភាព និងងាយស្រួលថែទាំ។'
+                ? 'បង្កើតវេបសាយ API និង Database ដែលលឿន មានសុវត្ថិភាព និងងាយថែទាំ។'
                 : 'Designing and engineering fast web applications, dependable APIs, and clean database systems.'
             }}
           </p>
@@ -88,7 +88,7 @@ const socialLinks = [
         <!-- Column 2: Quick Links -->
         <div class="lg:col-span-3 space-y-3">
           <h4 class="text-xs font-bold text-slate-900">
-            {{ isKhmer ? 'ផ្នែកសំខាន់ៗ' : 'Navigation' }}
+            {{ isKhmer ? 'ម៉ឺនុយ' : 'Navigation' }}
           </h4>
           <nav class="grid grid-cols-2 gap-y-2 gap-x-4" aria-label="Footer navigation">
             <a
@@ -106,7 +106,7 @@ const socialLinks = [
         <!-- Column 3: Direct Channels -->
         <div class="lg:col-span-4 space-y-3">
           <h4 class="text-xs font-bold text-slate-900">
-            {{ isKhmer ? 'បណ្តាញទំនាក់ទំនង' : 'Connect' }}
+            {{ isKhmer ? 'ទំនាក់ទំនង' : 'Connect' }}
           </h4>
           <div class="flex flex-col space-y-2">
             <a
@@ -146,7 +146,7 @@ const socialLinks = [
           class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-primary transition-colors cursor-pointer py-2 min-h-11"
           @click="scrollToTop"
         >
-          <span>{{ isKhmer ? 'ត្រឡប់ទៅខាងលើ' : 'Back to top' }}</span>
+          <span>{{ isKhmer ? 'ឡើងលើវិញ' : 'Back to top' }}</span>
           <ArrowUp class="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>

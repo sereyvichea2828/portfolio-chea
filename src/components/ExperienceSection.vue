@@ -280,12 +280,12 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
           class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
           :class="isKhmer ? 'leading-snug' : 'leading-tight'"
         >
-          {{ isKhmer ? 'ដំណើរសិក្សា និងស្នាដៃបច្ចេកទេស' : 'Engineering Path & Verified Credentials' }}
+          {{ isKhmer ? 'ការសិក្សា និងវិញ្ញាបនបត្រ' : 'Engineering Path & Verified Credentials' }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           {{
             isKhmer
-              ? 'ការរៀនសូត្រជាក់ស្តែង ការបង្កើតប្រព័ន្ធប្រើប្រាស់ពិត និងវិញ្ញាបនបត្រផ្លូវការផ្នែក DevOps និងការគ្រប់គ្រង Server។'
+              ? 'អ្វីដែលខ្ញុំបានរៀន ប្រព័ន្ធដែលបានបង្កើត និងវិញ្ញាបនបត្រផ្នែក DevOps។'
               : 'Hands-on software engineering milestones alongside verified DevOps and server infrastructure training.'
           }}
         </p>
@@ -385,7 +385,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
               <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
                 <span class="inline-flex items-center gap-1.5">
                   <FileText class="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                  <span>{{ isKhmer ? 'វិញ្ញាបនបត្របញ្ជាក់សមត្ថភាព' : 'Verified Certificate' }}</span>
+                  <span>{{ isKhmer ? 'វិញ្ញាបនបត្រ' : 'Verified Certificate' }}</span>
                 </span>
                 <span v-if="exp.certificate.issueDate" class="text-slate-400 font-normal">
                   {{ pick(exp.certificate.issueDate) }}
@@ -398,7 +398,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                 tabindex="0"
                 :aria-label="
                   isKhmer
-                    ? `បើកមើលវិញ្ញាបនបត្រ ${exp.certificate.title}`
+                    ? `មើលវិញ្ញាបនបត្រ ${exp.certificate.title}`
                     : `Inspect certificate ${exp.certificate.title}`
                 "
                 @click="openCertificateModal(exp.certificate)"
@@ -462,7 +462,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                         @click.stop
                       >
                         <Globe class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{{ isKhmer ? 'គេហទំព័រ TFDevs' : 'TFDevs Website' }}</span>
+                        <span>{{ isKhmer ? 'វេបសាយ TFDevs' : 'TFDevs Website' }}</span>
                         <ExternalLink class="w-3 h-3 shrink-0" aria-hidden="true" />
                       </a>
                     </div>
@@ -494,12 +494,12 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
             class="text-xl sm:text-2xl font-extrabold text-white font-heading"
             :class="isKhmer ? 'leading-snug' : 'leading-tight'"
           >
-            {{ isKhmer ? 'ស្តង់ដារបច្ចេកទេសលើគ្រប់គម្រោង' : 'Built With Production Standards' }}
+            {{ isKhmer ? 'គុណភាពគ្រប់គម្រោង' : 'Built With Production Standards' }}
           </h3>
           <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
             {{
               isKhmer
-                ? 'រាល់ប្រព័ន្ធដែលខ្ញុំសាងសង់ផ្តោតសំខាន់លើល្បឿន សុវត្ថិភាព និងភាពងាយស្រួលក្នុងការថែទាំបន្ត។'
+                ? 'គ្រប់ប្រព័ន្ធដែលខ្ញុំធ្វើ ផ្តោតលើល្បឿន សុវត្ថិភាព និងភាពងាយថែទាំ។'
                 : 'Every project focuses on clean structure, secure defaults, fast load speed, and stable hosting.'
             }}
           </p>
@@ -558,7 +558,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                 ref="closeButtonRef"
                 type="button"
                 class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                :aria-label="isKhmer ? 'បិទផ្ទាំង' : 'Close dialog'"
+                :aria-label="isKhmer ? 'បិទ' : 'Close dialog'"
                 @click="closeCertificateModal"
               >
                 <X class="w-5 h-5" aria-hidden="true" />
@@ -590,7 +590,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                   class="btn-studio-outline text-xs py-2 px-3.5"
                 >
                   <Globe class="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                  <span>{{ isKhmer ? 'គេហទំព័រ TFDevs' : 'TFDevs Website' }}</span>
+                  <span>{{ isKhmer ? 'វេបសាយ TFDevs' : 'TFDevs Website' }}</span>
                   <ExternalLink class="w-3 h-3 text-slate-400" aria-hidden="true" />
                 </a>
                 <a
@@ -600,7 +600,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                   rel="noopener noreferrer"
                   class="btn-studio-outline text-xs py-2 px-3.5"
                 >
-                  <span>{{ isKhmer ? 'ផ្ទៀងផ្ទាត់ផ្លូវការ' : 'Verify Online' }}</span>
+                  <span>{{ isKhmer ? 'ផ្ទៀងផ្ទាត់អនឡាញ' : 'Verify Online' }}</span>
                   <ExternalLink class="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                 </a>
               </div>
@@ -629,7 +629,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                   class="btn-studio-ink text-xs py-2 px-5"
                   @click="closeCertificateModal"
                 >
-                  {{ isKhmer ? 'បិទផ្ទាំង' : 'Close' }}
+                  {{ isKhmer ? 'បិទ' : 'Close' }}
                 </button>
               </div>
             </div>

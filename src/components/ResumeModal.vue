@@ -21,12 +21,12 @@ const { animateModalEnter, animateModalLeave } = useMotionSystem();
 const { isKhmer, pick } = useLocale();
 
 const competencies = [
-  { km: 'ការអភិវឌ្ឍផ្ទៃមុខ Vue 3 & TypeScript', en: 'Vue 3 & TypeScript Architecture' },
-  { km: 'ប្រព័ន្ធ Server Node.js & REST APIs', en: 'Node.js & Express REST APIs' },
-  { km: 'មូលដ្ឋានទិន្នន័យ PostgreSQL & MongoDB', en: 'PostgreSQL & MongoDB Modeling' },
-  { km: 'ការផ្ទៀងផ្ទាត់សុវត្ថិភាព JWT & RBAC', en: 'JWT Authentication & RBAC' },
+  { km: 'Frontend ជាមួយ Vue 3 និង TypeScript', en: 'Vue 3 & TypeScript Architecture' },
+  { km: 'Node.js និង REST API', en: 'Node.js & Express REST APIs' },
+  { km: 'Database៖ PostgreSQL និង MongoDB', en: 'PostgreSQL & MongoDB Modeling' },
+  { km: 'សុវត្ថិភាព JWT និង RBAC', en: 'JWT Authentication & RBAC' },
   { km: 'Docker Containers & Linux Hosting', en: 'Docker & Linux Cloud Deployment' },
-  { km: 'ការតភ្ជាប់ IoT & Web Bluetooth', en: 'IoT & Web Bluetooth Integration' },
+  { km: 'ភ្ជាប់ IoT និង Web Bluetooth', en: 'IoT & Web Bluetooth Integration' },
 ] as const;
 
 const onEnter = (el: Element, done: () => void): void => {
@@ -124,12 +124,12 @@ onUnmounted(() => {
           <div data-lenis-prevent class="flex-1 overflow-y-auto p-6 space-y-6 overscroll-contain">
             <div class="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 modal-section-item">
               <h4 class="text-xs font-bold text-slate-900">
-                {{ isKhmer ? 'សេចក្តីសង្ខេបវិជ្ជាជីវៈ' : 'Professional Summary' }}
+                {{ isKhmer ? 'អំពីខ្ញុំដោយសង្ខេប' : 'Professional Summary' }}
               </h4>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {{
                   isKhmer
-                    ? 'និស្សិតវិស្វកម្មបច្ចេកវិទ្យាព័ត៌មាន (ITE) និងអ្នកអភិវឌ្ឍន៍គេហទំព័រ Full-Stack ដែលមានបទពិសោធន៍សាងសង់ប្រព័ន្ធគ្រប់គ្រងការសិក្សា ប្រព័ន្ធគណិតវិទ្យា និងគម្រោង IoT រួមជាមួយជំនាញ Docker និង Linux Server។'
+                    ? 'និស្សិត ITE និងជា Full-Stack Developer ដែលបានបង្កើតប្រព័ន្ធគ្រប់គ្រងការសិក្សា កម្មវិធីគណិតវិទ្យា និងគម្រោង IoT ព្រមទាំងចេះប្រើ Docker និង Server Linux។'
                     : 'IT Engineering student and Full-Stack developer experienced in building academic operations platforms, mathematical web tools, IoT dashboards, and Dockerized Linux deployments.'
                 }}
               </p>
@@ -137,7 +137,7 @@ onUnmounted(() => {
 
             <div class="space-y-3 modal-section-item">
               <h4 class="text-xs font-bold text-slate-500">
-                {{ isKhmer ? 'សមត្ថភាពបច្ចេកទេសស្នូល' : 'Core Technical Competencies' }}
+                {{ isKhmer ? 'ជំនាញសំខាន់ៗ' : 'Core Technical Competencies' }}
               </h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-800">
                 <div v-for="(comp, idx) in competencies" :key="idx" class="flex items-center gap-2">
@@ -154,7 +154,7 @@ onUnmounted(() => {
               class="w-full sm:w-auto btn-studio-outline text-xs"
             >
               <Mail class="w-4 h-4 text-slate-500" />
-              <span>{{ isKhmer ? 'ស្នើសុំឯកសារ CV បន្ថែម' : 'Request Full CV' }}</span>
+              <span>{{ isKhmer ? 'ស្នើសុំ CV ពេញ' : 'Request Full CV' }}</span>
             </a>
 
             <button type="button" class="w-full sm:w-auto btn-studio-ink text-xs" @click="handleDownloadAction">

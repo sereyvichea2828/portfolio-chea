@@ -126,12 +126,12 @@ const getReasonIcon = (name: string) => {
             class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
             :class="isKhmer ? 'leading-snug' : 'leading-tight'"
           >
-            {{ isKhmer ? 'អ្វីដែលខ្ញុំអាចជួយបង្កើតជូនលោកអ្នក' : 'What I Build' }}
+            {{ isKhmer ? 'អ្វីដែលខ្ញុំអាចធ្វើជូនអ្នក' : 'What I Build' }}
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             {{
               isKhmer
-                ? 'សេវាកម្មអភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធកម្មវិធីពេញលេញ ចាប់ពីចំណុចប្រទាក់ខាងមុខ រហូតដល់ការដាក់ដំណើរការលើ Server។'
+                ? 'ខ្ញុំបង្កើតវេបសាយ និងប្រព័ន្ធពេញលេញ ចាប់ពី Frontend រហូតដល់ដាក់ឱ្យដំណើរការលើ Server។'
                 : 'Practical full-stack engineering from responsive user interfaces to secure APIs and containerized deployments.'
             }}
           </p>
@@ -188,10 +188,10 @@ const getReasonIcon = (name: string) => {
       <div class="space-y-8 sm:space-y-10">
         <div class="max-w-2xl space-y-2.5">
           <p class="text-xs sm:text-sm font-semibold text-primary">
-            គុណតម្លៃការងារ
+            ចំណុចខ្លាំង
           </p>
           <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading leading-normal">
-            មូលហេតុ ៣ យ៉ាងក្នុងការរួមការងារជាមួយខ្ញុំ
+            ហេតុផល ៣ ដែលគួរធ្វើការជាមួយខ្ញុំ
           </h3>
         </div>
 
