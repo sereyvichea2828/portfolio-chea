@@ -22,12 +22,6 @@ export const SECTION_ROUTES: Array<{
     title: 'សេវាកម្ម — ទ្រី សេរីវិជ្ជា',
   },
   {
-    path: '/skills',
-    name: 'skills',
-    sectionId: 'skills',
-    title: 'ជំនាញ — ទ្រី សេរីវិជ្ជា',
-  },
-  {
     path: '/projects',
     name: 'projects',
     sectionId: 'projects',

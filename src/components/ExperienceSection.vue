@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
-import { EXPERIENCES, ENGINEERING_HIGHLIGHTS } from '@/data/portfolioData';
+import { EXPERIENCES, QUALITY_CHECKS } from '@/data/portfolioData';
 import type { ExperienceCertificate } from '@/types/portfolio';
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
@@ -22,9 +22,6 @@ import {
   Minimize2,
   Briefcase,
   Award,
-  Shield,
-  Zap,
-  Server,
 } from 'lucide-vue-next';
 
 const sectionRef = ref<HTMLElement | null>(null);
@@ -44,19 +41,6 @@ const isZoomed = ref<boolean>(false);
 const modalRef = ref<HTMLDivElement | null>(null);
 const closeButtonRef = ref<HTMLButtonElement | null>(null);
 let lastFocusedElement: HTMLElement | null = null;
-
-const getHighlightIcon = (icon: string) => {
-  switch (icon) {
-    case 'Shield':
-      return Shield;
-    case 'Zap':
-      return Zap;
-    case 'Server':
-      return Server;
-    default:
-      return Check;
-  }
-};
 
 const onModalEnter = (el: Element, done: () => void): void => {
   const backdrop = el as HTMLElement;
@@ -285,7 +269,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           {{
             isKhmer
-              ? 'អ្វីដែលខ្ញុំបានរៀន ប្រព័ន្ធដែលបានបង្កើត និងវិញ្ញាបនបត្រផ្នែក DevOps។'
+              ? 'អ្វីដែលខ្ញុំបានរៀន ប្រព័ន្ធដែលបានបង្កើត និងវិញ្ញាបនបត្រដែលខ្ញុំទទួលបាន។'
               : 'Hands-on software engineering milestones alongside verified DevOps and server infrastructure training.'
           }}
         </p>
@@ -485,36 +469,34 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
         </article>
       </div>
 
-      <!-- 3. High-Contrast Pine-Teal Engineering Strip (Inspired directly by Image 5's deep contrast banner) -->
-      <div
-        class="contrast-banner rounded-3xl bg-primary-dark text-white p-6 sm:p-10 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-      >
-        <div class="space-y-2 max-w-xl">
+      <!-- 3. What gets checked before handing over -->
+      <div class="contrast-banner grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 pt-8 sm:pt-10 border-t border-slate-200">
+        <div class="lg:col-span-5 space-y-2">
           <h3
-            class="text-xl sm:text-2xl font-extrabold text-white font-heading"
+            class="text-xl sm:text-2xl font-extrabold text-slate-900 font-heading"
             :class="isKhmer ? 'leading-snug' : 'leading-tight'"
           >
-            {{ isKhmer ? 'គុណភាពគ្រប់គម្រោង' : 'Built With Production Standards' }}
+            {{ isKhmer ? 'មុនប្រគល់ការងារ ខ្ញុំពិនិត្យអ្វីខ្លះ?' : 'What do I check before handing over?' }}
           </h3>
-          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+          <p class="text-sm text-slate-600 leading-relaxed">
             {{
               isKhmer
-                ? 'គ្រប់ប្រព័ន្ធដែលខ្ញុំធ្វើ ផ្តោតលើល្បឿន សុវត្ថិភាព និងភាពងាយថែទាំ។'
-                : 'Every project focuses on clean structure, secure defaults, fast load speed, and stable hosting.'
+                ? 'ការងារតូច ឬធំ ខ្ញុំពិនិត្យរឿងទាំងនេះដូចគ្នា។'
+                : 'Big or small, every job gets the same checks.'
             }}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 shrink-0">
-          <div
-            v-for="(item, idx) in ENGINEERING_HIGHLIGHTS"
+        <ol class="lg:col-span-7 divide-y divide-slate-200">
+          <li
+            v-for="(check, idx) in QUALITY_CHECKS"
             :key="idx"
-            class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15"
+            class="flex items-baseline gap-4 py-3.5 first:pt-0 last:pb-0"
           >
-            <component :is="getHighlightIcon(item.icon)" class="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-            <span class="text-xs font-semibold text-white leading-snug">{{ pick(item.label) }}</span>
-          </div>
-        </div>
+            <span class="w-4 shrink-0 text-sm font-bold text-primary tabular-nums">{{ idx + 1 }}</span>
+            <span class="text-sm sm:text-base text-slate-800 leading-relaxed">{{ pick(check) }}</span>
+          </li>
+        </ol>
       </div>
     </div>
 

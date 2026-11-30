@@ -11,7 +11,6 @@ import { useRouter, useRoute } from 'vue-router';
 import HeroSection from '@/components/HeroSection.vue';
 import AboutSection from '@/components/AboutSection.vue';
 import ServicesSection from '@/components/ServicesSection.vue';
-import SkillsSection from '@/components/SkillsSection.vue';
 import ProjectsSection from '@/components/ProjectsSection.vue';
 import ExperienceSection from '@/components/ExperienceSection.vue';
 import ProcessSection from '@/components/ProcessSection.vue';
@@ -93,12 +92,6 @@ const closeResumeModal = (): void => {
     </div>
 
     <ServicesSection @navigate="handleNavigate" />
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
-      <div class="w-full h-px bg-slate-200/80" />
-    </div>
-
-    <SkillsSection @navigate="handleNavigate" />
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
       <div class="w-full h-px bg-slate-200/80" />

@@ -23,7 +23,6 @@ const sectionIds = [
   'home',
   'about',
   'services',
-  'skills',
   'projects',
   'experience',
   'process',

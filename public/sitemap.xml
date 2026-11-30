@@ -36,14 +36,6 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- 4. Technical Skills Section -->
-  <url>
-    <loc>https://dytetech.com/skills</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
   <!-- 5. Featured Projects Showcase -->
   <url>
     <loc>https://dytetech.com/projects</loc>

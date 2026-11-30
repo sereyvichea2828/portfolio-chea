@@ -54,28 +54,6 @@ export interface ProcessStep {
   title: LocalizedText;
   summary: LocalizedText;
   description: LocalizedText;
-  deliverables: LocalizedText[];
-}
-
-export interface SkillMetricCard {
-  id: string;
-  title: LocalizedText;
-  percentage: number;
-  summary: LocalizedText;
-}
-
-export interface SkillItem {
-  name: string;
-  highlight: LocalizedText;
-  category: 'frontend' | 'backend' | 'database' | 'tools';
-}
-
-export interface SkillGroup {
-  id: string;
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  iconName: 'Code2' | 'Server' | 'Database' | 'Cpu';
-  skills: SkillItem[];
 }
 
 export interface ExperienceCertificate {

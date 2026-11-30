@@ -79,7 +79,7 @@ const socialLinks = [
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
             {{
               isKhmer
-                ? 'បង្កើតវេបសាយ API និង Database ដែលលឿន មានសុវត្ថិភាព និងងាយថែទាំ។'
+                ? 'បង្កើតវេបសាយ និងប្រព័ន្ធ ដែលលឿន មានសុវត្ថិភាព និងងាយថែទាំ។'
                 : 'Designing and engineering fast web applications, dependable APIs, and clean database systems.'
             }}
           </p>
@@ -90,12 +90,12 @@ const socialLinks = [
           <h4 class="text-xs font-bold text-slate-900">
             {{ isKhmer ? 'ម៉ឺនុយ' : 'Navigation' }}
           </h4>
-          <nav class="grid grid-cols-2 gap-y-2 gap-x-4" aria-label="Footer navigation">
+          <nav class="grid grid-cols-2 gap-x-4 sm:gap-y-2" aria-label="Footer navigation">
             <a
               v-for="item in NAVIGATION_ITEMS"
               :key="item.href"
               :href="item.href"
-              class="text-xs sm:text-sm font-medium text-slate-600 hover:text-primary transition-colors py-1"
+              class="flex items-center min-h-11 sm:min-h-0 sm:py-1 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
               @click.prevent="handleNavClick(item.href)"
             >
               {{ pick(item.label) }}

@@ -271,7 +271,7 @@ const handleSecondaryClick = (): void => {
         <div class="hero-portrait order-1 md:order-2 md:col-span-5 flex justify-center md:justify-end">
           <div
             ref="portraitCardRef"
-            class="relative w-full max-w-56 sm:max-w-72 md:max-w-sm rounded-xl overflow-hidden bg-slate-100 shadow-md select-none"
+            class="relative w-full max-w-44 sm:max-w-72 md:max-w-sm rounded-xl overflow-hidden bg-slate-100 shadow-md select-none"
             style="aspect-ratio: 780 / 1024"
           >
             <img

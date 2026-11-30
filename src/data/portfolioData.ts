@@ -1,8 +1,6 @@
 import type { LocalizedText } from '@/composables/useLocale';
 import type {
   Project,
-  SkillGroup,
-  SkillMetricCard,
   ExperienceItem,
   NavItem,
   ServiceItem,
@@ -13,7 +11,6 @@ import type {
 export const NAVIGATION_ITEMS: readonly NavItem[] = [
   { label: { km: 'សំណួរ', en: 'Q&A' }, href: '#about' },
   { label: { km: 'សេវាកម្ម', en: 'Services' }, href: '#services' },
-  { label: { km: 'ជំនាញ', en: 'Skills' }, href: '#skills' },
   { label: { km: 'ស្នាដៃ', en: 'Projects' }, href: '#projects' },
   { label: { km: 'បទពិសោធន៍', en: 'Experience' }, href: '#experience' },
   { label: { km: 'ទំនាក់ទំនង', en: 'Contact' }, href: '#contact' },
@@ -31,7 +28,7 @@ export const HERO_CONTENT = {
     en: ['Building clean web apps', 'and reliable systems', 'for real-world use'],
   },
   roleTitle: {
-    km: 'Full-Stack Developer',
+    km: 'អ្នកធ្វើវេបសាយ',
     en: 'Full-Stack Web & System Developer',
   },
   primaryCta: {
@@ -44,7 +41,7 @@ export const HERO_CONTENT = {
   },
   portraitImage: '/developer-portrait.jpg',
   portraitAlt: {
-    km: 'ទ្រី សេរីវិជ្ជា — Full-Stack Developer',
+    km: 'ទ្រី សេរីវិជ្ជា — អ្នកធ្វើវេបសាយ',
     en: 'Try Sereyvichea — Full-Stack Web & System Developer',
   },
   locationTag: {
@@ -77,8 +74,8 @@ export const QA_CONTENT = {
       keywords: ['ធ្វើអ្វី', 'ធ្វើបាន', 'សេវា', 'service', 'can you build'],
       question: { km: 'អ្នកធ្វើអ្វីបានខ្លះ?', en: 'What can you build?' },
       answer: {
-        km: 'ខ្ញុំបង្កើតវេបសាយ ប្រព័ន្ធពេញលេញ API និង Database ហើយដាក់ឱ្យដំណើរការលើ Server។',
-        en: 'Websites, full-stack systems, APIs and databases, deployed to a server.',
+        km: 'ខ្ញុំធ្វើវេបសាយសាមញ្ញសម្រាប់អាជីវកម្ម វេបសាយលក់ទំនិញអនឡាញ ប្រព័ន្ធកត់ត្រាព័ត៌មាន និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។',
+        en: 'Simple business websites, online shops, record-keeping systems and special features you need.',
       },
       hasCertificate: false,
     },
@@ -87,7 +84,7 @@ export const QA_CONTENT = {
       keywords: ['បច្ចេកវិទ្យា', 'ប្រើអ្វី', 'ភាសា', 'technolog', 'stack', 'vue', 'node', 'database'],
       question: { km: 'អ្នកប្រើបច្ចេកវិទ្យាអ្វីខ្លះ?', en: 'Which technologies do you use?' },
       answer: {
-        km: 'Vue 3, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, MySQL និង Docker។',
+        km: 'ខ្ញុំប្រើឧបករណ៍ទំនើបដែលគេនិយមប្រើ ដើម្បីធ្វើវេបសាយ រក្សាទុកព័ត៌មាន និងដាក់លើអ៊ីនធឺណិត។',
         en: 'Vue 3, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, MySQL and Docker.',
       },
       hasCertificate: false,
@@ -97,7 +94,7 @@ export const QA_CONTENT = {
       keywords: ['គម្រោង', 'ស្នាដៃ', 'ធ្លាប់', 'project', 'built', 'portfolio'],
       question: { km: 'អ្នកធ្លាប់ធ្វើគម្រោងអ្វីខ្លះ?', en: 'What have you built?' },
       answer: {
-        km: 'ប្រព័ន្ធវត្តមាន ITE A3 កម្មវិធីគណនាកាលវិភាគមន្ទីរពេទ្យ និងប្រព័ន្ធសោទ្វារ IoT។',
+        km: 'ប្រព័ន្ធស្រង់វត្តមានសិស្ស ITE A3 កម្មវិធីរៀបកាលវិភាគមន្ទីរពេទ្យ និងសោទ្វារបញ្ជាតាមវេបសាយ។',
         en: 'The ITE A3 attendance platform, a hospital schedule solver and an IoT door lock.',
       },
       hasCertificate: false,
@@ -117,7 +114,7 @@ export const QA_CONTENT = {
       keywords: ['វិញ្ញាបនបត្រ', 'សញ្ញាបត្រ', 'វគ្គ', 'certificate', 'devops', 'tfdevs'],
       question: { km: 'អ្នកមានវិញ្ញាបនបត្រទេ?', en: 'Do you have a certificate?' },
       answer: {
-        km: 'មាន។ វិញ្ញាបនបត្រ DevOps Essential ពី TFDevs (លេខ៖ TFD-2026-000054)។',
+        km: 'មាន។ វិញ្ញាបនបត្រ «DevOps Essential» (វគ្គរៀនដាក់ប្រព័ន្ធឱ្យដំណើរការ) ពី TFDevs (លេខ៖ TFD-2026-000054)។',
         en: 'Yes, DevOps Essential from TFDevs (ID: TFD-2026-000054).',
       },
       hasCertificate: true,
@@ -138,29 +135,29 @@ export const QA_CONTENT = {
 export const SERVICES: readonly ServiceItem[] = [
   {
     id: 'frontend',
-    title: { km: 'បង្កើត Frontend', en: 'Frontend Development' },
+    title: { km: 'រចនាវេបសាយ', en: 'Frontend Development' },
     description: {
       km: 'វេបសាយទំនើប បើកលឿន មើលច្បាស់ ហើយងាយប្រើលើគ្រប់ឧបករណ៍។',
       en: 'Fast, clean, responsive interfaces built for everyday usability across mobile and desktop devices.',
     },
     items: [
-      { km: 'ត្រូវនឹងគ្រប់ទំហំអេក្រង់', en: 'Mobile-first responsive layouts' },
-      { km: 'កូដ Vue 3 និង TypeScript', en: 'Modular Vue 3 & TypeScript architecture' },
-      { km: 'អក្សរខ្មែរ និងអង់គ្លេសច្បាស់ស្អាត', en: 'Crisp bilingual Khmer & English typography' },
+      { km: 'ប្រើបានល្អលើទូរស័ព្ទ និងកុំព្យូទ័រ', en: 'Mobile-first responsive layouts' },
+      { km: 'អាចបន្ថែមមុខងារនៅពេលក្រោយ', en: 'Modular Vue 3 & TypeScript architecture' },
+      { km: 'អក្សរខ្មែរ និងអង់គ្លេសអានងាយ', en: 'Crisp bilingual Khmer & English typography' },
     ],
     iconName: 'Layout',
   },
   {
     id: 'backend',
-    title: { km: 'បង្កើត Backend និង API', en: 'Backend & API Services' },
+    title: { km: 'ប្រព័ន្ធដំណើរការខាងក្នុង', en: 'Backend & API Services' },
     description: {
-      km: 'បង្កើតប្រព័ន្ធខាងក្រោយ និង API ដែលមានសុវត្ថិភាព និងរៀបចំច្បាស់លាស់។',
+      km: 'ធ្វើផ្នែកដែលអ្នកមើលមិនឃើញ ដូចជាការរក្សាទុក និងផ្ញើព័ត៌មាន ឱ្យមានសុវត្ថិភាព។',
       en: 'Maintainable Node.js and Express APIs with strict input validation and secure session handling.',
     },
     items: [
-      { km: 'រចនា REST API ច្បាស់លាស់', en: 'Clean RESTful API design' },
-      { km: 'ចូលគណនី និងកំណត់សិទ្ធិ', en: 'JWT auth & role-based permissions' },
-      { km: 'ការពារសុវត្ថិភាព និងទិន្នន័យ', en: 'Rate limiting & input sanitization' },
+      { km: 'ភ្ជាប់ជាមួយកម្មវិធីផ្សេងបាន', en: 'Clean RESTful API design' },
+      { km: 'ចូលគណនី និងកំណត់សិទ្ធិអ្នកប្រើ', en: 'JWT auth & role-based permissions' },
+      { km: 'ការពារព័ត៌មានឱ្យមានសុវត្ថិភាព', en: 'Rate limiting & input sanitization' },
     ],
     iconName: 'Server',
   },
@@ -168,27 +165,27 @@ export const SERVICES: readonly ServiceItem[] = [
     id: 'fullstack',
     title: { km: 'ប្រព័ន្ធពេញលេញ', en: 'Full-Stack Web Systems' },
     description: {
-      km: 'ភ្ជាប់ Frontend, Backend និង Database ជាប្រព័ន្ធតែមួយ។',
+      km: 'ធ្វើគ្រប់ផ្នែក តាំងពីអេក្រង់ដែលអ្នកប្រើ រហូតដល់ការរក្សាទុកព័ត៌មាន។',
       en: 'Complete end-to-end platforms integrating UI workflows, business logic, and persistent data storage.',
     },
     items: [
-      { km: 'ប្រព័ន្ធគ្រប់គ្រងសាលា និងអាជីវកម្ម', en: 'Academic & operational management portals' },
-      { km: 'ផ្ទាំងទិន្នន័យអាប់ដេតភ្លាមៗ', en: 'Real-time dashboards & live updates' },
-      { km: 'រៀបចំ និងដាក់ឱ្យប្រើពិត', en: 'Production bundling & release setup' },
+      { km: 'ប្រព័ន្ធសម្រាប់សាលា និងអាជីវកម្ម', en: 'Academic & operational management portals' },
+      { km: 'មើលព័ត៌មានថ្មីបានភ្លាមៗ', en: 'Real-time dashboards & live updates' },
+      { km: 'ដំឡើង និងបើកឱ្យប្រើប្រាស់', en: 'Production bundling & release setup' },
     ],
     iconName: 'Layers',
   },
   {
     id: 'api-database',
-    title: { km: 'Database និង Server', en: 'Databases & Deployment' },
+    title: { km: 'រក្សាទុកព័ត៌មាន និងដាក់លើអ៊ីនធឺណិត', en: 'Databases & Deployment' },
     description: {
-      km: 'រៀបចំ Database ឱ្យត្រឹមត្រូវ ហើយដាក់ប្រព័ន្ធលើ Server ដោយប្រើ Docker។',
+      km: 'រៀបចំព័ត៌មានឱ្យមានសណ្តាប់ធ្នាប់ ហើយដាក់ប្រព័ន្ធលើអ៊ីនធឺណិតឱ្យគេចូលប្រើបាន។',
       en: 'Structured schema design, database migrations, and containerized hosting setups.',
     },
     items: [
-      { km: 'PostgreSQL, MySQL & MongoDB', en: 'PostgreSQL, MySQL & MongoDB modeling' },
-      { km: 'រៀបចំ Docker និង Linux', en: 'Docker & Linux server configuration' },
-      { km: 'តាមដានល្បឿន និងស្ថិរភាព', en: 'Performance tuning & uptime checks' },
+      { km: 'រៀបចំព័ត៌មានឱ្យមានរបៀប', en: 'PostgreSQL, MySQL & MongoDB modeling' },
+      { km: 'ដាក់វេបសាយលើអ៊ីនធឺណិត', en: 'Docker & Linux server configuration' },
+      { km: 'ពិនិត្យល្បឿន និងដំណើរការវេបសាយ', en: 'Performance tuning & uptime checks' },
     ],
     iconName: 'Database',
   },
@@ -199,11 +196,11 @@ export const REASONS_TO_WORK: readonly ReasonItem[] = [
     id: 'clean-architecture',
     title: { km: 'កូដស្អាត ងាយកែ', en: 'Clean & Maintainable Code' },
     description: {
-      km: 'បែងចែកកូដច្បាស់លាស់ និងប្រើ TypeScript ដើម្បីកាត់បន្ថយកំហុស ហើយងាយកែបន្ត។',
+      km: 'សរសេរកូដមានរបៀបរៀបរយ ដើម្បីកាត់បន្ថយកំហុស ហើយងាយកែបន្ត។',
       en: 'Modular file organization with strict TypeScript contracts so future updates never break existing screens.',
     },
-    actionLabel: { km: 'មើលជំនាញ', en: 'View Technical Stack' },
-    targetSection: '#skills',
+    actionLabel: { km: 'មើលបទពិសោធន៍', en: 'View Experience' },
+    targetSection: '#experience',
     iconName: 'Code2',
   },
   {
@@ -221,278 +218,12 @@ export const REASONS_TO_WORK: readonly ReasonItem[] = [
     id: 'end-to-end',
     title: { km: 'ទទួលខុសត្រូវពីដើមដល់ចប់', en: 'End-to-End Ownership' },
     description: {
-      km: 'ចាប់ពីរៀបចំគម្រោង សរសេរកូដ ដាក់លើ Server រហូតដល់តេស្តលើឧបករណ៍ពិត មុនពេលប្រគល់ការងារ។',
+      km: 'ចាប់ពីរៀបចំគម្រោង សរសេរកូដ ដាក់លើអ៊ីនធឺណិត រហូតដល់សាកល្បងលើទូរស័ព្ទ និងកុំព្យូទ័រ មុនពេលប្រគល់ការងារ។',
       en: 'From initial planning and interface craft to real deployment and cross-device testing before handoff.',
     },
     actionLabel: { km: 'ទាក់ទងមកខ្ញុំ', en: 'Start a Conversation' },
     targetSection: '#contact',
     iconName: 'Rocket',
-  },
-] as const;
-
-export const SKILL_METRICS: readonly SkillMetricCard[] = [
-  {
-    id: 'frontend-eng',
-    title: { km: 'Frontend និង UI', en: 'Frontend Engineering' },
-    percentage: 92,
-    summary: { km: 'Vue 3, TypeScript, Tailwind CSS', en: 'Vue 3, TypeScript, Tailwind CSS' },
-  },
-  {
-    id: 'backend-eng',
-    title: { km: 'Server និង REST API', en: 'Backend & API Logic' },
-    percentage: 86,
-    summary: { km: 'Node.js, Express, JWT Auth', en: 'Node.js, Express, JWT Auth' },
-  },
-  {
-    id: 'database-eng',
-    title: { km: 'ការរៀបចំ Database', en: 'Database Architecture' },
-    percentage: 84,
-    summary: { km: 'PostgreSQL, MongoDB, MySQL', en: 'PostgreSQL, MongoDB, MySQL' },
-  },
-  {
-    id: 'devops-eng',
-    title: { km: 'Server និង DevOps', en: 'DevOps & Deployment' },
-    percentage: 80,
-    summary: { km: 'Docker, Linux, CI/CD, Nginx', en: 'Docker, Linux, CI/CD, Nginx' },
-  },
-] as const;
-
-export const SKILL_GROUPS: readonly SkillGroup[] = [
-  {
-    id: 'frontend',
-    title: { km: 'ផ្នែកខាងមុខ (Frontend)', en: 'Frontend Engineering' },
-    subtitle: {
-      km: 'អ្វីដែលប្រើសម្រាប់បង្កើតវេបសាយឱ្យរលូន និងត្រូវនឹងគ្រប់អេក្រង់',
-      en: 'Tools for responsive interfaces and structured client state',
-    },
-    iconName: 'Code2',
-    skills: [
-      {
-        name: 'Vue 3',
-        highlight: {
-          km: 'ប្រើ Composition API និងបែងចែក Component ឱ្យស្អាត',
-          en: 'Composition API architecture with modular reusable components',
-        },
-        category: 'frontend',
-      },
-      {
-        name: 'TypeScript',
-        highlight: {
-          km: 'កំណត់ប្រភេទទិន្នន័យច្បាស់ ជួយរកកំហុសមុនពេលដំណើរការ',
-          en: 'Strict interface contracts across UI components and API payloads',
-        },
-        category: 'frontend',
-      },
-      {
-        name: 'JavaScript',
-        highlight: {
-          km: 'ប្រើ JavaScript ជំនាន់ថ្មី និងគ្រប់គ្រង Async បានល្អ',
-          en: 'Modern ESNext standards and clean asynchronous control flow',
-        },
-        category: 'frontend',
-      },
-      {
-        name: 'Tailwind CSS',
-        highlight: {
-          km: 'រចនាបានលឿន ហើយមើលទៅដូចគ្នាគ្រប់ទំព័រ',
-          en: 'Consistent utility-driven spacing, color tokens, and responsive grids',
-        },
-        category: 'frontend',
-      },
-      {
-        name: 'HTML5 & CSS3',
-        highlight: {
-          km: 'រចនាសម្ព័ន្ធត្រឹមត្រូវ ល្អសម្រាប់ SEO ហើយគ្រប់គ្នាប្រើបាន',
-          en: 'Semantic markup, accessible landmarks, and clean modern layout rules',
-        },
-        category: 'frontend',
-      },
-      {
-        name: 'Three.js',
-        highlight: {
-          km: 'បង្ហាញរូបភាព 3D លើវេបសាយតាមតម្រូវការ',
-          en: 'Interactive 3D scenes and hardware/math visualizations when needed',
-        },
-        category: 'frontend',
-      },
-    ],
-  },
-  {
-    id: 'backend',
-    title: { km: 'ផ្នែកខាងក្រោយ (Backend)', en: 'Backend & APIs' },
-    subtitle: {
-      km: 'ប្រព័ន្ធ Server ដែលរឹងមាំ មានសុវត្ថិភាព និងគ្រប់គ្រងទិន្នន័យត្រឹមត្រូវ',
-      en: 'Reliable server runtimes, APIs, and authentication layers',
-    },
-    iconName: 'Server',
-    skills: [
-      {
-        name: 'Node.js',
-        highlight: {
-          km: 'ទទួល Request ច្រើនក្នុងពេលតែមួយបានលឿន និងមានស្ថិរភាព',
-          en: 'Fast event-driven server runtime for APIs and real-time services',
-        },
-        category: 'backend',
-      },
-      {
-        name: 'Express.js',
-        highlight: {
-          km: 'បែងចែក Routes, Controllers និង Services ឱ្យច្បាស់',
-          en: 'Clean layered routing, middleware pipelines, and error handling',
-        },
-        category: 'backend',
-      },
-      {
-        name: 'REST APIs',
-        highlight: {
-          km: 'រៀបចំ API តាមស្តង់ដារ HTTP និងបែងចែកទិន្នន័យជាទំព័រ',
-          en: 'Consistent response envelopes, status discipline, and pagination',
-        },
-        category: 'backend',
-      },
-      {
-        name: 'JWT & OAuth2',
-        highlight: {
-          km: 'ផ្ទៀងផ្ទាត់គណនី និងកំណត់សិទ្ធិតាមតួនាទី',
-          en: 'Token-based authentication and role-scoped authorization guards',
-        },
-        category: 'backend',
-      },
-      {
-        name: 'WebSocket & SSE',
-        highlight: {
-          km: 'អាប់ដេតទិន្នន័យភ្លាមៗ មិនបាច់ Refresh',
-          en: 'Live event streams for attendance tracking and status telemetry',
-        },
-        category: 'backend',
-      },
-      {
-        name: 'Security Middleware',
-        highlight: {
-          km: 'ការពារការវាយប្រហារ ដោយប្រើ Rate Limiting និងពិនិត្យទិន្នន័យបញ្ចូល',
-          en: 'Helmet headers, CORS whitelisting, rate limiting, and sanitization',
-        },
-        category: 'backend',
-      },
-    ],
-  },
-  {
-    id: 'database',
-    title: { km: 'មូលដ្ឋានទិន្នន័យ (Database)', en: 'Databases & Caching' },
-    subtitle: {
-      km: 'រៀបចំទិន្នន័យ និងធ្វើឱ្យទាញយកបានលឿន',
-      en: 'Relational modeling, document stores, and low-latency caching',
-    },
-    iconName: 'Database',
-    skills: [
-      {
-        name: 'PostgreSQL',
-        highlight: {
-          km: 'រចនាតារាងដែលភ្ជាប់គ្នា និងសរសេរ Query ស្មុគស្មាញ',
-          en: 'Structured relational schemas, foreign keys, and indexed queries',
-        },
-        category: 'database',
-      },
-      {
-        name: 'MongoDB',
-        highlight: {
-          km: 'រៀបចំទិន្នន័យជាមួយ Mongoose និងប្រើ Index ឱ្យស្វែងរកលឿន',
-          en: 'Document modeling with Mongoose and compound ESR indexing',
-        },
-        category: 'database',
-      },
-      {
-        name: 'MySQL',
-        highlight: {
-          km: 'រក្សាទុកទិន្នន័យប្រព័ន្ធទូទៅឱ្យមានសណ្តាប់ធ្នាប់',
-          en: 'Reliable transactional storage for academic and web backends',
-        },
-        category: 'database',
-      },
-      {
-        name: 'Redis',
-        highlight: {
-          km: 'រក្សាទុកទិន្នន័យបណ្តោះអាសន្ន ឱ្យ Database ធ្វើការតិច',
-          en: 'Fast in-memory caching for sessions and frequent lookups',
-        },
-        category: 'database',
-      },
-      {
-        name: 'Database Migrations',
-        highlight: {
-          km: 'កែតារាងម្តងមួយដំណាក់កាល ដោយមិនបាត់ទិន្នន័យចាស់',
-          en: 'Safe versioned schema changes across development and production',
-        },
-        category: 'database',
-      },
-      {
-        name: 'Prisma ORM',
-        highlight: {
-          km: 'ភ្ជាប់ Database ជាមួយ TypeScript បានងាយ និងសុវត្ថិភាព',
-          en: 'Type-safe database client with clean query ergonomics',
-        },
-        category: 'database',
-      },
-    ],
-  },
-  {
-    id: 'tools',
-    title: { km: 'ឧបករណ៍ និង DevOps', en: 'Tooling & DevOps' },
-    subtitle: {
-      km: 'គ្រប់គ្រងកូដ រៀបចំកម្មវិធី និងដាក់លើ Server',
-      en: 'Version control, build tooling, and containerized server workflows',
-    },
-    iconName: 'Cpu',
-    skills: [
-      {
-        name: 'Git & GitHub',
-        highlight: {
-          km: 'គ្រប់គ្រង Branch ពិនិត្យកូដ និងធ្វើការជាក្រុម',
-          en: 'Clean branching workflows, commit hygiene, and collaboration',
-        },
-        category: 'tools',
-      },
-      {
-        name: 'Docker',
-        highlight: {
-          km: 'ធ្វើឱ្យកម្មវិធីដើរដូចគ្នាលើគ្រប់ម៉ាស៊ីន',
-          en: 'Multi-stage Dockerfiles and Docker Compose local/prod stacks',
-        },
-        category: 'tools',
-      },
-      {
-        name: 'Vite',
-        highlight: {
-          km: 'Build វេបសាយឱ្យមានទំហំតូច និងបើកលឿន',
-          en: 'Rapid local dev servers and lean optimized production bundles',
-        },
-        category: 'tools',
-      },
-      {
-        name: 'Postman',
-        highlight: {
-          km: 'តេស្ត API មុនពេលភ្ជាប់ជាមួយ Frontend',
-          en: 'Endpoint verification, payload contracts, and auth flow testing',
-        },
-        category: 'tools',
-      },
-      {
-        name: 'VS Code',
-        highlight: {
-          km: 'រៀបចំកន្លែងសរសេរកូដឱ្យធ្វើការបានលឿន',
-          en: 'Customized TypeScript and Vue tooling workflow',
-        },
-        category: 'tools',
-      },
-      {
-        name: 'Linux / Bash',
-        highlight: {
-          km: 'គ្រប់គ្រង Nginx, SSH និងសេវាផ្សេងៗលើ Server Linux',
-          en: 'CLI server administration, Nginx routing, and deployment scripting',
-        },
-        category: 'tools',
-      },
-    ],
   },
 ] as const;
 
@@ -509,7 +240,7 @@ export const PROJECTS: readonly Project[] = [
     },
     category: { km: 'ប្រព័ន្ធពេញលេញ', en: 'Full Stack' },
     description: {
-      km: 'ប្រព័ន្ធគ្រប់គ្រងការសិក្សា មានការស្កេនវត្តមានតាម GPS ដើម្បីការពារការបន្លំ ការចែកវេនប្រចាំថ្ងៃ និងកាលវិភាគរៀន។',
+      km: 'ប្រព័ន្ធគ្រប់គ្រងការសិក្សា មានការស្កេនវត្តមានដោយពិនិត្យទីតាំងទូរស័ព្ទ ដើម្បីការពារការបន្លំ ការចែកវេនប្រចាំថ្ងៃ និងកាលវិភាគរៀន។',
       en: 'A campus operations platform featuring anti-spoof geolocation attendance check-in, automated shift rotation, and live schedule tracking.',
     },
     challenge: {
@@ -517,7 +248,7 @@ export const PROJECTS: readonly Project[] = [
       en: 'Preventing remote proxy check-ins, eliminating cold-start delays, and accurately handling Khmer lunar calendar holidays in scheduling.',
     },
     solution: {
-      km: 'ពិនិត្យទីតាំងតាមកូអរដោនេ ប្រើ Cache សម្រាប់ទិន្នន័យដែលប្រើញឹកញាប់ និងចែកវេនដោយស្វ័យប្រវត្តិ។',
+      km: 'ពិនិត្យថាសិស្សនៅកន្លែងរៀនពិត ចាំព័ត៌មានដែលប្រើញឹកញាប់ឱ្យបើកលឿន និងចែកវេនដោយស្វ័យប្រវត្តិ។',
       en: 'Implemented coordinate geofencing validation, optimized hot-path caching, and deterministic shift scheduling logic.',
     },
     metrics: [
@@ -527,7 +258,7 @@ export const PROJECTS: readonly Project[] = [
       },
       {
         label: { km: 'ល្បឿនឆ្លើយតប', en: 'API Latency' },
-        value: { km: 'ក្រោម ៥០ms', en: '< 50ms' },
+        value: { km: 'មិនដល់ ១ វិនាទី', en: '< 50ms' },
       },
       {
         label: { km: 'សុវត្ថិភាពវត្តមាន', en: 'Check-In Security' },
@@ -552,34 +283,34 @@ export const PROJECTS: readonly Project[] = [
       en: 'Hospital Schedule Linear Systems Solver',
     },
     tagline: {
-      km: 'ប្រើពិជគណិតលីនេអ៊ែរ Gaussian Elimination និង Least Squares លើវេប',
+      km: 'ប្រើគណិតវិទ្យាជួយរៀបកាលវិភាគលើវេបសាយ',
       en: 'Interactive Linear Algebra & Least Squares optimization for resource scheduling',
     },
     category: { km: 'គណិតវិទ្យាកុំព្យូទ័រ', en: 'Mathematics' },
     description: {
-      km: 'កម្មវិធីគណនាដោយប្រើ Gaussian Elimination និង Least Squares ដើម្បីចែកពេលវេលា និងធនធានមន្ទីរពេទ្យឱ្យមានប្រសិទ្ធភាព។',
+      km: 'កម្មវិធីប្រើគណិតវិទ្យាគណនា ដើម្បីចែកពេលវេលា និងធនធានមន្ទីរពេទ្យឱ្យមានប្រសិទ្ធភាព។',
       en: 'A numerical computation web tool applying Gaussian Elimination with Partial Pivoting and Least Squares modeling to balance clinical schedules.',
     },
     challenge: {
-      km: 'រក្សាលេខទសភាគឱ្យត្រឹមត្រូវពេលម៉ាទ្រីសធំ ហើយបង្ហាញការគណនាម្តងមួយជំហានឱ្យងាយយល់។',
+      km: 'រក្សាចម្លើយឱ្យត្រឹមត្រូវ ទោះមានលេខច្រើន ហើយបង្ហាញការគណនាម្តងមួយជំហានឱ្យងាយយល់។',
       en: 'Maintaining floating-point accuracy on larger matrices while rendering clear step-by-step elimination stages directly in the browser.',
     },
     solution: {
-      km: 'ប្រើ Partial Pivoting កម្រិតលម្អៀង 1e-10 និងបង្ហាញលទ្ធផលតាមជំហានភ្លាមៗ។',
+      km: 'ប្រើវិធីគណនាដែលកាត់បន្ថយកំហុស និងបង្ហាញលទ្ធផលម្តងមួយជំហានភ្លាមៗ។',
       en: 'Built an in-browser solver using Partial Pivoting with 1e-10 epsilon precision and live step inspection.',
     },
     metrics: [
       {
-        label: { km: 'ក្បួនដោះស្រាយ', en: 'Algorithm' },
-        value: { km: 'Gaussian O(n³)', en: 'O(n³) Gaussian' },
+        label: { km: 'ការបង្ហាញលទ្ធផល', en: 'Algorithm' },
+        value: { km: 'ម្តងមួយជំហាន', en: 'O(n³) Gaussian' },
       },
       {
-        label: { km: 'ទំហំម៉ាទ្រីស', en: 'Matrix Size' },
+        label: { km: 'ទំហំតារាងលេខ', en: 'Matrix Size' },
         value: { km: 'រហូតដល់ ១០×១០', en: 'Up to 10×10' },
       },
       {
         label: { km: 'ភាពជាក់លាក់', en: 'Precision' },
-        value: { km: '1e-10 Epsilon', en: '1e-10 Epsilon' },
+        value: { km: 'ខ្ពស់ណាស់', en: '1e-10 Epsilon' },
       },
     ],
     tags: ['Vue 3', 'Linear Algebra', 'Numerical Methods'],
@@ -596,24 +327,24 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'digital-door-lock-system',
     title: {
-      km: 'ប្រព័ន្ធសោទ្វារឌីជីថលឆ្លាតវៃ (IoT)',
+      km: 'ប្រព័ន្ធសោទ្វារឌីជីថលឆ្លាតវៃ',
       en: 'Smart Digital Door Lock System (IoT)',
     },
     tagline: {
-      km: 'សោទ្វារប្រើ Arduino Uno និង Nano មានសុវត្ថិភាព ៤ ជាន់ និងបញ្ជាតាម Web Bluetooth',
+      km: 'សោទ្វារមានការការពារ ៤ ជាន់ និងបញ្ជាពីវេបសាយតាម Bluetooth',
       en: 'Dual-microcontroller security lock with 4 auth layers and Web Bluetooth portal',
     },
-    category: { km: 'Hardware និង IoT', en: 'Hardware / Embedded' },
+    category: { km: 'ឧបករណ៍អេឡិចត្រូនិក', en: 'Hardware / Embedded' },
     description: {
-      km: 'ប្រព័ន្ធសោទ្វារសម្រាប់មហាវិទ្យាល័យវិស្វកម្ម ប្រើ Arduino Uno ជា Master និង Nano ជា Slave។ មានក្តារចុចលេខកូដ ម៉ាស៊ីនស្កេនស្នាមម្រាមដៃ កាត RFID និងការបញ្ជាតាម Web Bluetooth។',
+      km: 'ប្រព័ន្ធសោទ្វារសម្រាប់មហាវិទ្យាល័យវិស្វកម្ម មានក្តារចុចលេខកូដ ម៉ាស៊ីនស្កេនស្នាមម្រាមដៃ កាតប៉ះ និងអាចបញ្ជាពីវេបសាយតាម Bluetooth។',
       en: 'Embedded hardware security system combining keypad PIN, optical fingerprint, RFID cards, and browser-based Web Bluetooth telemetry.',
     },
     challenge: {
-      km: 'ធ្វើឱ្យ Arduino ទាំងពីរផ្ញើទិន្នន័យគ្នាបានលឿនមិនគាំង គ្រប់គ្រងភ្លើងម៉ូទ័រសោ និងបញ្ជាពីវេបសាយតាម Bluetooth។',
+      km: 'ធ្វើឱ្យបន្ទះអេឡិចត្រូនិកទាំងពីរផ្ញើព័ត៌មានគ្នាបានលឿនមិនគាំង គ្រប់គ្រងភ្លើងម៉ូទ័រសោ និងបញ្ជាពីវេបសាយតាម Bluetooth។',
       en: 'Synchronizing dual-microcontroller serial communication reliably without race conditions while supporting live browser BLE control.',
     },
     solution: {
-      km: 'ភ្ជាប់ Master-Slave តាម I2C/UART ប្រើ State Machine កុំឱ្យទិន្នន័យជាន់គ្នា និងបង្កើត Dashboard បង្ហាញប្រវត្តិចេញចូលភ្លាមៗ។',
+      km: 'ភ្ជាប់បន្ទះទាំងពីរឱ្យធ្វើការតាមលំដាប់ មិនឱ្យព័ត៌មានជាន់គ្នា និងបង្កើតផ្ទាំងបង្ហាញប្រវត្តិចេញចូលភ្លាមៗ។',
       en: 'Engineered a Master-Slave I2C/UART state machine paired with a real-time Web Bluetooth telemetry dashboard.',
     },
     metrics: [
@@ -623,11 +354,11 @@ export const PROJECTS: readonly Project[] = [
       },
       {
         label: { km: 'ឧបករណ៍ចម្បង', en: 'Hardware' },
-        value: { km: 'Uno + Nano', en: 'Uno + Nano' },
+        value: { km: 'បន្ទះបញ្ជា ២', en: 'Uno + Nano' },
       },
       {
         label: { km: 'ល្បឿនឆ្លើយតប', en: 'Response' },
-        value: { km: 'ក្រោម ១០០ms', en: '< 100ms' },
+        value: { km: 'មិនដល់ ១ វិនាទី', en: '< 100ms' },
       },
     ],
     tags: ['Vue 3', 'IoT / Embedded', 'Arduino', 'Web Bluetooth'],
@@ -646,68 +377,48 @@ export const PROJECTS: readonly Project[] = [
 export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     number: '01',
-    title: { km: 'យល់ពីបញ្ហា', en: 'Discover' },
-    summary: { km: 'ស្តាប់តម្រូវការ', en: 'Clarify real needs' },
+    title: { km: 'និយាយគ្នាសិន', en: 'Discover' },
+    summary: { km: 'ប្រាប់ខ្ញុំពីអ្វីដែលអ្នកចង់បាន', en: 'Clarify real needs' },
     description: {
-      km: 'ស្វែងយល់ពីគោលដៅ របៀបធ្វើការ និងលក្ខខណ្ឌបច្ចេកទេស។',
+      km: 'អ្នកប្រាប់ពីការងាររបស់អ្នក និងបញ្ហាដែលចង់ដោះស្រាយ។ និយាយតាមធម្មតាបានហើយ។',
       en: 'Align on goals, user workflows, and practical technical constraints.',
     },
-    deliverables: [
-      { km: 'បញ្ជីតម្រូវការ', en: 'Scope brief' },
-      { km: 'ជំហានការងារ', en: 'User flow' },
-    ],
   },
   {
     number: '02',
-    title: { km: 'រៀបចំប្រព័ន្ធ', en: 'Architect' },
-    summary: { km: 'គ្រោងទិន្នន័យ និង API', en: 'Structure data & APIs' },
+    title: { km: 'រៀបផែនការ', en: 'Architect' },
+    summary: { km: 'សម្រេចថាត្រូវធ្វើអ្វីខ្លះ', en: 'Structure data & APIs' },
     description: {
-      km: 'រចនា Database និង API ហើយជ្រើសរើសបច្ចេកវិទ្យាឱ្យសម។',
+      km: 'ខ្ញុំសរសេរថាវេបសាយមានទំព័រអ្វី និងធ្វើអ្វីបាន ដើម្បីឱ្យយើងយល់ដូចគ្នាមុនចាប់ផ្ដើម។',
       en: 'Design database schemas, API contracts, and clean system boundaries.',
     },
-    deliverables: [
-      { km: 'គ្រោង Database', en: 'Data model' },
-      { km: 'គ្រោង API', en: 'API plan' },
-    ],
   },
   {
     number: '03',
-    title: { km: 'រចនា UI', en: 'Design UI' },
-    summary: { km: 'ស្អាត ងាយប្រើ', en: 'Simple & clear layout' },
+    title: { km: 'រចនាគំរូ', en: 'Design UI' },
+    summary: { km: 'ឱ្យអ្នកឃើញមុនធ្វើ', en: 'Simple & clear layout' },
     description: {
-      km: 'រៀបចំអេក្រង់ ពណ៌ និងអក្សរ ឱ្យមើលស្រួលលើទូរស័ព្ទ និងកុំព្យូទ័រ។',
+      km: 'ខ្ញុំគូរគំរូឱ្យអ្នកមើលសិន។ ចង់ប្ដូរពណ៌ អក្សរ ឬកន្លែងដាក់ ប្រាប់បាននៅពេលនេះ។',
       en: 'Craft uncluttered screens with strong contrast and responsive sizing.',
     },
-    deliverables: [
-      { km: 'ពណ៌ និងអក្សរ', en: 'Design tokens' },
-      { km: 'គំរូអេក្រង់', en: 'Screen layouts' },
-    ],
   },
   {
     number: '04',
-    title: { km: 'សរសេរកូដ', en: 'Build' },
-    summary: { km: 'កូដស្អាត', en: 'Clean typed codebase' },
+    title: { km: 'ចាប់ផ្ដើមធ្វើ', en: 'Build' },
+    summary: { km: 'ប្ដូរគំរូទៅជាវេបសាយ', en: 'Clean typed codebase' },
     description: {
-      km: 'សរសេរកូដជាផ្នែកៗ ភ្ជាប់ Backend និងពិនិត្យសុវត្ថិភាព។',
+      km: 'ខ្ញុំធ្វើវេបសាយតាមគំរូដែលបានយល់ព្រម ហើយពិនិត្យថាប៊ូតុង និងទម្រង់ប្រើបានត្រឹមត្រូវ។',
       en: 'Implement modular frontend components, APIs, and validation rules.',
     },
-    deliverables: [
-      { km: 'កូដរៀបចំល្អ', en: 'Modular code' },
-      { km: 'ភ្ជាប់ API', en: 'API integration' },
-    ],
   },
   {
     number: '05',
-    title: { km: 'តេស្ត និងដាក់ឱ្យប្រើ', en: 'Ship' },
-    summary: { km: 'ពិនិត្យមុនប្រគល់', en: 'Verify & deploy' },
+    title: { km: 'សាកល្បង ហើយប្រគល់', en: 'Ship' },
+    summary: { km: 'ពិនិត្យមុនឱ្យគេប្រើ', en: 'Verify & deploy' },
     description: {
-      km: 'តេស្តលើឧបករណ៍ពិត ពិនិត្យល្បឿន រួចដាក់ឱ្យដំណើរការលើ Server។',
+      km: 'ខ្ញុំសាកល្បងលើទូរស័ព្ទ និងកុំព្យូទ័រ រួចដាក់លើអ៊ីនធឺណិត ឱ្យអតិថិជនរបស់អ្នកចូលមើលបាន។',
       en: 'Cross-device testing, bundle checks, and clean production release.',
     },
-    deliverables: [
-      { km: 'តេស្តលើឧបករណ៍', en: 'QA verification' },
-      { km: 'ដាក់ឱ្យប្រើពិត', en: 'Live deployment' },
-    ],
   },
 ] as const;
 
@@ -715,9 +426,9 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
   {
     id: 'ite-engineering-track',
     eraBadge: { km: 'បច្ចុប្បន្ន', en: 'Current' },
-    period: { km: '២០២៣ — បច្ចុប្បន្ន', en: '2023 — Present' },
+    period: { km: '២០២៥ — បច្ចុប្បន្ន', en: '2025 — Present' },
     role: {
-      km: 'និស្សិត ITE និង Full-Stack Developer',
+      km: 'និស្សិត ITE និងជាអ្នកធ្វើវេបសាយ',
       en: 'IT Engineering Student & Full-Stack Builder',
     },
     company: 'សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (ITE) / DyteTech',
@@ -731,11 +442,11 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
         en: 'Built and deployed the ITE A3 academic and geolocation attendance platform.',
       },
       {
-        km: 'បង្កើតសោទ្វារ IoT ដោយភ្ជាប់ Arduino ជាមួយវេបសាយតាម Web Bluetooth។',
+        km: 'បង្កើតសោទ្វារដែលបញ្ជាពីវេបសាយតាម Bluetooth។',
         en: 'Engineered an Arduino-powered smart lock controlled live via Web Bluetooth.',
       },
       {
-        km: 'បង្កើតកម្មវិធី Linear Algebra លើវេប សម្រាប់រៀបចំកាលវិភាគ។',
+        km: 'បង្កើតកម្មវិធីគណិតវិទ្យាលើវេបសាយ សម្រាប់រៀបចំកាលវិភាគ។',
         en: 'Developed an interactive Gaussian & Least Squares schedule optimizer.',
       },
     ],
@@ -747,22 +458,22 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
     eraBadge: { km: 'វិញ្ញាបនបត្រ', en: 'Credential' },
     period: { km: 'តុលា ២០២៦', en: 'October 2026' },
     role: {
-      km: 'វគ្គសិក្សា DevOps Essential',
+      km: 'វគ្គសិក្សា DevOps Essential (ការដាក់ប្រព័ន្ធឱ្យដំណើរការ)',
       en: 'DevOps Essential Engineering Program',
     },
     company: 'TFDevs',
     subtitle: 'Batch 1 (ON-DE-I-26)',
     description: {
-      km: 'បានបញ្ចប់វគ្គ DevOps Essential នៅ TFDevs ដោយផ្តោតលើ Docker, Docker Compose, CI/CD និងការគ្រប់គ្រង Server Linux លើ Cloud។',
+      km: 'បានបញ្ចប់វគ្គ DevOps Essential នៅ TFDevs ដោយរៀនពីរបៀបដាក់ប្រព័ន្ធលើអ៊ីនធឺណិត និងមើលថែឱ្យដំណើរការបានល្អ។',
       en: 'Completed DevOps Essential training at TFDevs focused on Docker containerization, Docker Compose orchestration, CI/CD automation, and Linux cloud hosting.',
     },
     achievements: [
       {
-        km: 'បង្កើត Dockerfile ជាដំណាក់កាល និងរៀបចំ Docker Compose។',
+        km: 'រៀបចំកម្មវិធីឱ្យដំណើរការដូចគ្នាលើគ្រប់កុំព្យូទ័រ។',
         en: 'Built multi-stage Docker images and multi-service Compose environments.',
       },
       {
-        km: 'រៀបចំ CI/CD ស្វ័យប្រវត្តិ និងដាក់ឱ្យដំណើរការលើ Server ពិត។',
+        km: 'រៀបចំឱ្យការកែថ្មីឡើងលើអ៊ីនធឺណិតដោយស្វ័យប្រវត្តិ។',
         en: 'Configured automated CI/CD pipelines and cloud server deployments.',
       },
       {
@@ -786,11 +497,11 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
   },
 ] as const;
 
-export const ENGINEERING_HIGHLIGHTS: readonly { label: LocalizedText; icon: 'Check' | 'Shield' | 'Zap' | 'Server' }[] = [
-  { label: { km: 'កូដស្អាតតាមស្តង់ដារ', en: 'Clean Architecture' }, icon: 'Check' },
-  { label: { km: 'ទិន្នន័យមានសុវត្ថិភាព', en: 'Security First' }, icon: 'Shield' },
-  { label: { km: 'បើកលឿន', en: 'Fast Performance' }, icon: 'Zap' },
-  { label: { km: 'Server ដំណើរការល្អ', en: 'Reliable Hosting' }, icon: 'Server' },
+export const QUALITY_CHECKS: readonly LocalizedText[] = [
+  { km: 'មើលលើទូរស័ព្ទ អក្សរច្បាស់ ហើយចុចស្រួល', en: 'Easy to read and tap on a phone' },
+  { km: 'ប៊ូតុង និងកន្លែងបំពេញព័ត៌មាន ប្រើបានត្រឹមត្រូវ', en: 'Buttons and forms work properly' },
+  { km: 'បើកវេបសាយ មិនឱ្យរង់ចាំយូរ', en: 'Pages open without a long wait' },
+  { km: 'ព័ត៌មានសំខាន់ៗ មានតែអ្នកមានសិទ្ធិទើបមើលបាន', en: 'Only allowed people can see important information' },
 ] as const;
 
 export const CONTACT_INFO = {
@@ -800,10 +511,15 @@ export const CONTACT_INFO = {
     en: 'Have a project or role in mind?',
   },
   supportingText: {
-    km: 'ផ្ញើសារតាមទម្រង់ខាងក្រោម ឬអ៊ីមែលមកខ្ញុំ ដើម្បីនិយាយពីវេបសាយ ឬប្រព័ន្ធដែលអ្នកត្រូវការ។',
-    en: 'Send a note using the form below or reach out directly via email to discuss web applications, architecture, or collaboration.',
+    km: 'ខ្ញុំអាចធ្វើវេបសាយសាមញ្ញសម្រាប់អាជីវកម្ម វេបសាយលក់ទំនិញអនឡាញ និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។ ទាក់ទងមកខ្ញុំតាម Telegram ឬអ៊ីមែល។',
+    en: 'I can build simple business websites and online shops, and add special features you need. Contact me on Telegram or by email.',
   },
   email: 'contact@dytetech.com',
+  // Your Telegram link, e.g. 'https://t.me/yourname'. The Telegram button shows once this is filled in.
+  telegramUrl: 'https://t.me/ISMEEHORNG999' as string,
+  telegramLabel: '+855 10 809 695',
+  // Save your QR picture here: public/images/telegram-qr.png (it shows once the file exists)
+  telegramQrImage: '/images/telegram-qr.png',
   location: { km: 'ភ្នំពេញ ប្រទេសកម្ពុជា', en: 'Phnom Penh, Cambodia' },
   socials: [
     { name: 'GitHub', url: 'https://github.com/sereyvichea2828', handle: '@sereyvichea2828' },
@@ -819,10 +535,69 @@ export const CONTACT_INFO = {
     },
   ],
   projectTypes: [
-    { km: 'វេបសាយ ឬប្រព័ន្ធពេញលេញ (Full-Stack)', en: 'Full-Stack Web Application' },
-    { km: 'រចនា ឬកែ Frontend', en: 'Frontend Interface & Redesign' },
-    { km: 'Backend និង Database', en: 'Backend API & Database' },
-    { km: 'Deploy ជាមួយ Docker និង Server', en: 'Docker & Server Deployment' },
-    { km: 'ការងារ ឬកម្មសិក្សា', en: 'Engineering Role / Collaboration' },
+    {
+      icon: 'website',
+      title: { km: 'ខ្ញុំចង់បានវេបសាយថ្មី', en: 'I want a new website' },
+      hint: {
+        km: 'សម្រាប់ហាង អាជីវកម្ម សាលា ឬផ្ទាល់ខ្លួន',
+        en: 'For a shop, business, school, or yourself',
+      },
+    },
+    {
+      icon: 'shop',
+      title: { km: 'ខ្ញុំចង់បានវេបសាយលក់ទំនិញអនឡាញ', en: 'I want an online shop' },
+      hint: {
+        km: 'ឱ្យអតិថិជនមើលទំនិញ និងកម្ម៉ង់បាន',
+        en: 'Customers can see your products and order',
+      },
+    },
+    {
+      icon: 'feature',
+      title: { km: 'ខ្ញុំចង់បន្ថែមមុខងារពិសេស', en: 'I want to add a special feature' },
+      hint: {
+        km: 'បន្ថែមអ្វីដែលអ្នកចង់បាន ទៅក្នុងវេបសាយរបស់អ្នក',
+        en: 'Add what you need to your website',
+      },
+    },
+    {
+      icon: 'design',
+      title: { km: 'ខ្ញុំចង់កែវេបសាយឱ្យស្អាតជាងមុន', en: 'Make my website look better' },
+      hint: {
+        km: 'ប្ដូររូបរាង ហើយឱ្យងាយមើលលើទូរស័ព្ទ',
+        en: 'A fresh look that is easy to use on phones',
+      },
+    },
+    {
+      icon: 'records',
+      title: { km: 'ខ្ញុំចង់បានកន្លែងកត់ត្រាព័ត៌មាន', en: 'I want to keep my records in one place' },
+      hint: {
+        km: 'ដូចជា អតិថិជន ទំនិញ ការលក់ ឬសិស្ស',
+        en: 'Such as customers, products, sales, or students',
+      },
+    },
+    {
+      icon: 'online',
+      title: { km: 'ខ្ញុំចង់ដាក់វេបសាយលើអ៊ីនធឺណិត', en: 'Put my website on the internet' },
+      hint: {
+        km: 'មានវេបសាយរួចហើយ តែគេមិនទាន់បើកមើលបាន',
+        en: 'It is already made, but people cannot visit it yet',
+      },
+    },
+    {
+      icon: 'job',
+      title: { km: 'ខ្ញុំចង់ផ្ដល់ការងារ ឬកម្មសិក្សា', en: 'I have a job or internship offer' },
+      hint: {
+        km: 'ឬចង់ធ្វើការជាមួយគ្នា',
+        en: 'Or you would like to work together',
+      },
+    },
+    {
+      icon: 'unsure',
+      title: { km: 'ខ្ញុំមិនទាន់ដឹងច្បាស់ទេ', en: 'I am not sure yet' },
+      hint: {
+        km: 'មិនអីទេ ប្រាប់ពីគំនិតរបស់អ្នក ខ្ញុំនឹងជួយណែនាំ',
+        en: 'That is fine. Tell me your idea and I will guide you',
+      },
+    },
   ],
 } as const;

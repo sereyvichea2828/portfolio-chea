@@ -131,7 +131,7 @@ const getReasonIcon = (name: string) => {
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             {{
               isKhmer
-                ? 'ខ្ញុំបង្កើតវេបសាយ និងប្រព័ន្ធពេញលេញ ចាប់ពី Frontend រហូតដល់ដាក់ឱ្យដំណើរការលើ Server។'
+                ? 'ខ្ញុំអាចធ្វើវេបសាយសាមញ្ញសម្រាប់អាជីវកម្ម វេបសាយលក់ទំនិញអនឡាញ និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។ ទាក់ទងមកខ្ញុំតាម Telegram។'
                 : 'Practical full-stack engineering from responsive user interfaces to secure APIs and containerized deployments.'
             }}
           </p>
@@ -141,7 +141,7 @@ const getReasonIcon = (name: string) => {
           <div
             v-for="service in SERVICES"
             :key="service.id"
-            class="service-item studio-card p-6 flex flex-col justify-between group"
+            class="service-item studio-card p-6 grid grid-rows-subgrid row-span-2 gap-y-0 group"
           >
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -170,7 +170,7 @@ const getReasonIcon = (name: string) => {
               </div>
             </div>
 
-            <ul class="pt-4 mt-5 border-t border-slate-100 space-y-2" role="list">
+            <ul class="pt-4 mt-5 border-t border-slate-100 space-y-2 content-start" role="list">
               <li
                 v-for="(item, idx) in service.items"
                 :key="idx"

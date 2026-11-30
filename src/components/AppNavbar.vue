@@ -121,7 +121,7 @@ onUnmounted(() => {
             : 'navbar-surface--floating px-3.5 sm:px-5 py-2'
         "
       >
-        <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-2">
+        <div class="w-full max-w-[68rem] mx-auto flex items-center justify-between gap-2">
             <!-- Brand Identity (Left) -->
             <a
               href="#home"
@@ -205,7 +205,7 @@ onUnmounted(() => {
           :class="[
             props.isScrolled
               ? 'w-full px-4 sm:px-6 py-4 max-h-[calc(100dvh-5rem)] overflow-y-auto'
-              : 'max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-lg p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto',
+              : 'max-w-[68rem] mx-auto bg-white border border-slate-200 rounded-2xl shadow-lg p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto',
           ]"
         >
           <nav class="flex flex-col space-y-1">
@@ -265,7 +265,7 @@ onUnmounted(() => {
 }
 
 .navbar-surface--floating {
-  max-width: 72rem;
+  max-width: 68rem; /* same as the page content: max-w-6xl minus its side padding */
   border-radius: 1rem;
   border-color: var(--slate-200);
   box-shadow: 0 2px 10px -2px var(--color-shadow);

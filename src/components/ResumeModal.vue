@@ -21,12 +21,12 @@ const { animateModalEnter, animateModalLeave } = useMotionSystem();
 const { isKhmer, pick } = useLocale();
 
 const competencies = [
-  { km: 'Frontend ជាមួយ Vue 3 និង TypeScript', en: 'Vue 3 & TypeScript Architecture' },
-  { km: 'Node.js និង REST API', en: 'Node.js & Express REST APIs' },
-  { km: 'Database៖ PostgreSQL និង MongoDB', en: 'PostgreSQL & MongoDB Modeling' },
-  { km: 'សុវត្ថិភាព JWT និង RBAC', en: 'JWT Authentication & RBAC' },
-  { km: 'Docker Containers & Linux Hosting', en: 'Docker & Linux Cloud Deployment' },
-  { km: 'ភ្ជាប់ IoT និង Web Bluetooth', en: 'IoT & Web Bluetooth Integration' },
+  { km: 'រចនាវេបសាយ', en: 'Vue 3 & TypeScript Architecture' },
+  { km: 'ធ្វើប្រព័ន្ធដំណើរការខាងក្នុង', en: 'Node.js & Express REST APIs' },
+  { km: 'រៀបចំកន្លែងរក្សាទុកព័ត៌មាន', en: 'PostgreSQL & MongoDB Modeling' },
+  { km: 'ការចូលគណនី និងកំណត់សិទ្ធិអ្នកប្រើ', en: 'JWT Authentication & RBAC' },
+  { km: 'ដាក់ប្រព័ន្ធលើអ៊ីនធឺណិត', en: 'Docker & Linux Cloud Deployment' },
+  { km: 'ភ្ជាប់ឧបករណ៍អេឡិចត្រូនិកជាមួយវេបសាយ', en: 'IoT & Web Bluetooth Integration' },
 ] as const;
 
 const onEnter = (el: Element, done: () => void): void => {
@@ -129,7 +129,7 @@ onUnmounted(() => {
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {{
                   isKhmer
-                    ? 'និស្សិត ITE និងជា Full-Stack Developer ដែលបានបង្កើតប្រព័ន្ធគ្រប់គ្រងការសិក្សា កម្មវិធីគណិតវិទ្យា និងគម្រោង IoT ព្រមទាំងចេះប្រើ Docker និង Server Linux។'
+                    ? 'និស្សិត ITE ដែលធ្វើវេបសាយ និងប្រព័ន្ធ ដូចជាប្រព័ន្ធគ្រប់គ្រងការសិក្សា កម្មវិធីគណិតវិទ្យា និងសោទ្វារបញ្ជាតាមវេបសាយ ព្រមទាំងចេះដាក់ប្រព័ន្ធលើអ៊ីនធឺណិត។'
                     : 'IT Engineering student and Full-Stack developer experienced in building academic operations platforms, mathematical web tools, IoT dashboards, and Dockerized Linux deployments.'
                 }}
               </p>

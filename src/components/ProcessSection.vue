@@ -66,12 +66,12 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
           class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading"
           :class="isKhmer ? 'leading-snug' : 'leading-tight'"
         >
-          {{ isKhmer ? 'ការងារ ៥ ជំហាន' : 'Development Process' }}
+          {{ isKhmer ? 'ធ្វើការជាមួយខ្ញុំយ៉ាងដូចម្តេច?' : 'Development Process' }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           {{
             isKhmer
-              ? 'ធ្វើការតាមជំហានច្បាស់លាស់ ចាប់ពីស្តាប់តម្រូវការ រហូតដល់ដាក់ឱ្យប្រើពិត។'
+              ? 'មាន ៥ ជំហាន។ អ្នកដឹងថាកំពុងធ្វើអ្វី តាំងពីនិយាយគ្នាដំបូង រហូតដល់បានវេបសាយប្រើ។'
               : 'Five structured stages designed to keep requirements clear, code clean, and launches predictable.'
           }}
         </p>
@@ -82,7 +82,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
         <div
           v-for="(step, idx) in PROCESS_STEPS"
           :key="step.number"
-          class="process-step studio-card p-5 flex flex-col justify-between space-y-4"
+          class="process-step studio-card p-5"
         >
           <div class="space-y-3.5">
             <!-- Top Row: Icon Badge + Step Index -->
@@ -111,15 +111,6 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
             </p>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
-            <span
-              v-for="(deliv, dIdx) in step.deliverables"
-              :key="dIdx"
-              class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600"
-            >
-              {{ pick(deliv) }}
-            </span>
-          </div>
         </div>
       </div>
     </div>

@@ -6,7 +6,8 @@ import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { useMotionSystem } from '@/composables/useMotionSystem';
 import { useLocale } from '@/composables/useLocale';
-import { ArrowUpRight, Send, Mail, MapPin } from 'lucide-vue-next';
+import { Send } from 'lucide-vue-next';
+import ProjectTypeSelect from '@/components/ProjectTypeSelect.vue';
 
 const sectionRef = ref<HTMLElement | null>(null);
 const submitBtnRef = ref<HTMLButtonElement | null>(null);
@@ -51,12 +52,13 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
 const formState = reactive<ContactFormData>({
   name: '',
   email: '',
-  projectType: pick(CONTACT_INFO.projectTypes[0]),
+  projectType: pick(CONTACT_INFO.projectTypes[0].title),
   message: '',
 });
 
-watch(locale, () => {
-  formState.projectType = pick(CONTACT_INFO.projectTypes[0]);
+watch(locale, (_, previous) => {
+  const current = CONTACT_INFO.projectTypes.find((type) => type.title[previous] === formState.projectType);
+  formState.projectType = pick((current ?? CONTACT_INFO.projectTypes[0]).title);
   errors.name = undefined;
   errors.email = undefined;
   errors.message = undefined;
@@ -64,6 +66,7 @@ watch(locale, () => {
 
 const errors = reactive<ContactFormErrors>({});
 const isDraftPrepared = ref<boolean>(false);
+const isQrMissing = ref<boolean>(false);
 
 const validateForm = (): boolean => {
   errors.name = undefined;
@@ -111,7 +114,7 @@ const handleSubmit = (): void => {
   const body = encodeURIComponent(
     `${isKhmer.value ? 'ឈ្មោះ' : 'Name'}: ${formState.name.trim()}\n` +
       `${isKhmer.value ? 'អ៊ីមែល' : 'Email'}: ${formState.email.trim()}\n` +
-      `${isKhmer.value ? 'ប្រភេទគម្រោង' : 'Project Type'}: ${formState.projectType}\n\n` +
+      `${isKhmer.value ? 'អ្វីដែលត្រូវការ' : 'What I need'}: ${formState.projectType}\n\n` +
       `${isKhmer.value ? 'សារ' : 'Message'}:\n${formState.message.trim()}`,
   );
 
@@ -148,59 +151,63 @@ const handleSubmit = (): void => {
 
       <!-- Two-Column Studio Contact Layout -->
       <div class="contact-content grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left Info Cards -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="studio-card p-6 space-y-5">
-            <div class="flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <Mail class="w-4.5 h-4.5" aria-hidden="true" />
-              </div>
-              <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-500">
-                  {{ isKhmer ? 'អ៊ីមែល' : 'Direct Email' }}
-                </p>
+        <!-- Left: plain contact details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div v-if="CONTACT_INFO.telegramUrl" class="space-y-3">
+            <p class="text-sm text-slate-700 leading-relaxed">
+              {{ isKhmer ? 'ងាយបំផុត គឺផ្ញើសារមកខ្ញុំតាម Telegram។' : 'The easiest way is to message me on Telegram.' }}
+            </p>
+            <img
+              v-if="!isQrMissing"
+              :src="CONTACT_INFO.telegramQrImage"
+              :alt="isKhmer ? 'រូប QR Telegram' : 'Telegram QR code'"
+              class="w-44 max-w-full rounded-xl border border-slate-200"
+              loading="lazy"
+              @error="isQrMissing = true"
+            />
+            <a
+              :href="CONTACT_INFO.telegramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-studio-ink w-full sm:w-auto justify-center"
+            >
+              <Send class="w-4 h-4" aria-hidden="true" />
+              <span>{{ CONTACT_INFO.telegramLabel }}</span>
+            </a>
+          </div>
+
+          <dl class="border-t border-slate-200 divide-y divide-slate-200 text-sm">
+            <div class="py-3.5">
+              <dt class="text-slate-500">{{ isKhmer ? 'អ៊ីមែល' : 'Email' }}</dt>
+              <dd>
                 <a
                   :href="'mailto:' + CONTACT_INFO.email"
-                  class="text-sm sm:text-base font-bold text-slate-900 hover:text-primary transition-colors break-all"
+                  class="inline-block py-1.5 text-base font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-primary hover:decoration-primary transition-colors break-all"
                 >
                   {{ CONTACT_INFO.email }}
                 </a>
-              </div>
+              </dd>
             </div>
-
-            <div class="flex items-start gap-3.5 pt-4 border-t border-slate-100">
-              <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <MapPin class="w-4.5 h-4.5" aria-hidden="true" />
-              </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-500">
-                  {{ isKhmer ? 'ទីតាំង' : 'Location' }}
-                </p>
-                <p class="text-sm sm:text-base font-bold text-slate-900">
-                  {{ pick(CONTACT_INFO.location) }}
-                </p>
-              </div>
+            <div class="py-3.5">
+              <dt class="text-slate-500">{{ isKhmer ? 'ខ្ញុំនៅ' : 'I am based in' }}</dt>
+              <dd class="pt-1.5 text-base font-semibold text-slate-900">{{ pick(CONTACT_INFO.location) }}</dd>
             </div>
-
-            <div class="pt-4 border-t border-slate-100 space-y-3">
-              <p class="text-xs font-semibold text-slate-500">
-                {{ isKhmer ? 'ទំនាក់ទំនងផ្សេងទៀត' : 'Connect Online' }}
-              </p>
-              <div class="flex flex-wrap gap-2">
+            <div class="py-3.5">
+              <dt class="text-slate-500">{{ isKhmer ? 'មើលខ្ញុំនៅ' : 'Also find me on' }}</dt>
+              <dd class="flex flex-wrap gap-x-6">
                 <a
-                  v-for="social in CONTACT_INFO.socials"
+                  v-for="social in CONTACT_INFO.socials.filter((s) => !s.url.startsWith('mailto:'))"
                   :key="social.name"
                   :href="social.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-900 text-slate-700 hover:text-white text-xs font-semibold transition-colors min-h-10"
+                  class="inline-flex items-center min-h-11 text-base font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-primary hover:decoration-primary transition-colors"
                 >
-                  <span>{{ social.name }}</span>
-                  <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+                  {{ social.name }}
                 </a>
-              </div>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         <!-- Right Clean Elevated Form Card -->
@@ -250,17 +257,13 @@ const handleSubmit = (): void => {
 
             <div>
               <label for="contact-project-type" class="block text-xs font-semibold text-slate-900 mb-1.5">
-                {{ isKhmer ? 'ប្រភេទការងារ' : 'Project Type' }}
+                {{ isKhmer ? 'តើអ្នកត្រូវការអ្វី?' : 'What do you need?' }}
               </label>
-              <select
+              <ProjectTypeSelect
                 id="contact-project-type"
                 v-model="formState.projectType"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-primary transition-colors min-h-11 cursor-pointer"
-              >
-                <option v-for="(type, idx) in CONTACT_INFO.projectTypes" :key="idx" :value="pick(type)">
-                  {{ pick(type) }}
-                </option>
-              </select>
+                :options="CONTACT_INFO.projectTypes"
+              />
             </div>
 
             <div>
