@@ -14,12 +14,19 @@ function buildConfig(colors) {
     type: 'bar',
     data: {
       labels: rows.value.map((row) => row[0]),
-      datasets: [{ label: t('dashboard.unitsSold'), data: rows.value.map((row) => row[1]), backgroundColor: colors.primary, borderRadius: 4 }],
+      datasets: [{ label: t('dashboard.unitsSold'), data: rows.value.map((row) => row[1]), backgroundColor: colors.chartOut, borderRadius: 4 }],
     },
     options: {
       indexAxis: 'y',
       plugins: { legend: { display: false } },
-      scales: { x: { ...axisOptions(colors), beginAtZero: true }, y: axisOptions(colors, { grid: false }) },
+      scales: {
+        x: { ...axisOptions(colors), beginAtZero: true },
+        y: {
+          ...axisOptions(colors, { grid: false }),
+          // A little extra room so the first letter of long product names is never cut off.
+          afterFit: (axis) => (axis.width += 12),
+        },
+      },
     },
   };
 }

@@ -8,7 +8,7 @@ defineProps({
 });
 
 const TONES = {
-  primary: 'bg-sp-primary-soft text-sp-primary',
+  primary: 'bg-sp-primary-soft text-sp-ink',
   ok: 'bg-sp-ok-soft text-sp-ok',
   low: 'bg-sp-low-soft text-sp-low',
   out: 'bg-sp-out-soft text-sp-out',

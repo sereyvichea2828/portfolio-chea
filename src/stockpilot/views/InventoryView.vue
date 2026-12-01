@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { ArrowDownUp, ArrowUpNarrowWide } from 'lucide-vue-next';
 import { useI18n } from 'vue-i18n';
 import PageHeader from '../components/ui/PageHeader.vue';
 import AppButton from '../components/ui/AppButton.vue';
@@ -29,8 +30,8 @@ const directions = computed(() => [
     </PageHeader>
     <InventoryFilters :filters="filters" />
     <div class="mt-3 grid grid-cols-2 gap-3 @xl:hidden">
-      <FilterSelect v-model="sort.key" :label="$t('inventory.sortBy')" :options="sortOptions" />
-      <FilterSelect v-model="sort.direction" :label="$t('inventory.order')" :options="directions" />
+      <FilterSelect v-model="sort.key" :label="$t('inventory.sortBy')" :options="sortOptions" :icon="ArrowDownUp" />
+      <FilterSelect v-model="sort.direction" :label="$t('inventory.order')" :options="directions" :icon="ArrowUpNarrowWide" />
     </div>
 
     <InventoryTable v-if="rows.length" class="mt-4" :rows="rows" :sort="sort" @sort="sortBy" />

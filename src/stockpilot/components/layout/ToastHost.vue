@@ -6,13 +6,13 @@ const ui = useUiStore();
 </script>
 
 <template>
-  <div class="pointer-events-none fixed inset-x-0 top-36 z-50 flex justify-center px-4 lg:top-24" role="status" aria-live="polite">
+  <div class="pointer-events-none fixed inset-x-0 top-28 z-50 flex justify-center px-4 lg:top-16" role="status" aria-live="polite">
     <TransitionGroup name="sp-toast" tag="ul" class="flex w-full max-w-sm flex-col gap-2">
       <li v-for="toast in ui.toasts" :key="toast.id" class="sp-card pointer-events-auto flex items-start gap-2.5 p-3 text-sm shadow-lg">
         <component
           :is="toast.type === 'error' ? CircleAlert : CircleCheck"
           class="mt-0.5 size-4 shrink-0"
-          :class="toast.type === 'error' ? 'text-sp-out' : 'text-sp-ok'"
+          :class="toast.type === 'error' ? 'text-sp-ink' : 'text-sp-primary'"
           aria-hidden="true"
         />
         <p class="flex-1">{{ toast.message }}</p>

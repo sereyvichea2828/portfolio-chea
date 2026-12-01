@@ -79,7 +79,7 @@ const socialLinks = [
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
             {{
               isKhmer
-                ? 'បង្កើតវេបសាយ និងប្រព័ន្ធ ដែលលឿន មានសុវត្ថិភាព និងងាយថែទាំ។'
+                ? 'បង្កើតគេហទំព័រ និងប្រព័ន្ធ ដែលលឿន មានសុវត្ថិភាព និងងាយថែទាំ។'
                 : 'Designing and engineering fast web applications, dependable APIs, and clean database systems.'
             }}
           </p>

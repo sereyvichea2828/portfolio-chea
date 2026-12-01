@@ -15,7 +15,7 @@ const toReorder = computed(() => products.value.filter((p) => getStatus(p) !== S
 <template>
   <article class="sp-card flex min-w-0 flex-col p-4 sm:p-5">
     <h2 class="text-base font-semibold">{{ supplier.name }}</h2>
-    <p class="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-sp-primary-soft px-2.5 py-1 text-xs font-semibold text-sp-primary">
+    <p class="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-sp-primary-soft px-2.5 py-1 text-xs font-semibold text-sp-ink">
       <Clock class="size-3.5" aria-hidden="true" />
       <LeadTime :days="supplier.leadTimeDays" />
     </p>

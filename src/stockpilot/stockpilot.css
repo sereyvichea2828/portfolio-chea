@@ -2,50 +2,31 @@
    Every colour and class starts with "sp-" and base rules stay inside .sp-root,
    so nothing here changes the portfolio pages. */
 
+/* Light mode only, using the portfolio's ocean blue palette (see assets/custom-colors.css),
+   so the two sites look like one product. */
 .sp-root {
   color-scheme: light;
-  --sp-canvas: #f4f7fb;
-  --sp-surface: #ffffff;
-  --sp-surface-muted: #eef3fa;
-  --sp-border: #d8e1ee;
-  --sp-border-strong: #7b8aa3;
-  --sp-text: #0f1c33;
-  --sp-text-muted: #4a5a75;
-  --sp-primary: #1d4ed8;
-  --sp-primary-hover: #1e40af;
+  --sp-canvas: var(--color-background); /* #F5F9FC */
+  --sp-surface: var(--color-surface);
+  --sp-surface-muted: var(--slate-100); /* #EBF3F8 */
+  --sp-border: var(--color-border); /* #D6E6F0 */
+  --sp-border-strong: #49769f;
+  --sp-text: var(--ink); /* #001D39 */
+  --sp-text-muted: var(--ink-muted); /* #3A5F83 */
+  --sp-primary: var(--palette-pine); /* #0A4174 */
+  --sp-primary-hover: var(--palette-ink); /* #001D39 */
   --sp-on-primary: #ffffff;
-  --sp-primary-soft: #e3ecfd;
-  --sp-ok: #166534;
-  --sp-ok-soft: #dcfce7;
-  --sp-low: #8a4b08;
-  --sp-low-soft: #fef0c7;
-  --sp-out: #a31621;
-  --sp-out-soft: #fde2e4;
-  --sp-chart-in: #1d4ed8;
-  --sp-chart-out: #c2410c;
-}
-
-.sp-root.dark {
-  color-scheme: dark;
-  --sp-canvas: #0a1220;
-  --sp-surface: #111c30;
-  --sp-surface-muted: #18263f;
-  --sp-border: #26385a;
-  --sp-border-strong: #6c80a6;
-  --sp-text: #e8eefb;
-  --sp-text-muted: #a9b8d4;
-  --sp-primary: #7aa7ff;
-  --sp-primary-hover: #9cbdff;
-  --sp-on-primary: #081226;
-  --sp-primary-soft: #1c3057;
-  --sp-ok: #86efac;
-  --sp-ok-soft: #123524;
-  --sp-low: #fcd34d;
-  --sp-low-soft: #3d2c08;
-  --sp-out: #fda4af;
-  --sp-out-soft: #46161d;
-  --sp-chart-in: #7aa7ff;
-  --sp-chart-out: #fb923c;
+  --sp-primary-soft: var(--slate-100);
+  /* Status goes from pale to dark blue. Every badge also has an icon and a word. */
+  --sp-ok: var(--ink);
+  --sp-ok-soft: var(--slate-100);
+  --sp-low: var(--ink);
+  --sp-low-soft: var(--color-secondary); /* #BDD8E9 */
+  --sp-out: #ffffff;
+  --sp-out-soft: var(--palette-pine);
+  /* Chart lines. The charts read these as plain colour values, so they are written out. */
+  --sp-chart-in: #4e8ea2;
+  --sp-chart-out: #0a4174;
 }
 
 @theme inline {
@@ -71,6 +52,9 @@
 @layer components {
   .sp-root {
     height: 100dvh;
+    /* Keeps hidden screen-reader content inside the app, so the page itself never grows or scrolls. */
+    position: relative;
+    overflow: hidden;
     background: var(--sp-canvas);
     color: var(--sp-text);
     font-family: 'Kantumruy Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -154,6 +138,19 @@
 .sp-sheet-leave-to {
   opacity: 0;
   transform: translateY(100%);
+}
+
+.sp-menu-enter-active,
+.sp-menu-leave-active {
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.sp-menu-enter-from,
+.sp-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {

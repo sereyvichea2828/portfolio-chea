@@ -3,7 +3,7 @@
 <div align="center">
 
 # 🚀 Try Sereyvichea (ទ្រី សេរីវិជ្ជា)
-### Full-Stack Software Engineer & System Architect
+### Web Developer
 **Phnom Penh, Cambodia**
 
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/sereyvichea2828/portfolio-chea/deploy.yml?branch=main&label=CI%2FCD%20Deploy&style=for-the-badge&logo=githubactions&logoColor=white&color=0EA5E9)](https://github.com/sereyvichea2828/portfolio-chea/actions/workflows/deploy.yml)
@@ -164,10 +164,10 @@ npm run docker:prod
 
 ```bash
 # Check container status and health checks
-docker compose ps
+docker compose -f docker-compose.prod.yml ps
 
 # View live container logs
-docker compose logs -f
+docker compose -f docker-compose.prod.yml logs -f
 
 # Gracefully stop the stack
 npm run docker:down
@@ -253,7 +253,6 @@ portfolio-chea/
 │   └── main.ts                   # Application bootstrap & plugin registration
 ├── docker-compose.dev.yml        # Development Docker Compose file
 ├── docker-compose.prod.yml       # Production Docker Compose file
-├── docker-compose.yml            # Primary Docker Compose configuration
 ├── Dockerfile                    # Multi-stage production container build
 ├── nginx.conf                    # Nginx caching, compression & SPA fallback routing
 ├── package.json                  # Dependencies & scripts

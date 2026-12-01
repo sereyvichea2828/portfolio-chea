@@ -24,7 +24,7 @@ const { isKhmer, pick } = useLocale();
 const CV_FILE = '/cv/Try_Sereyvichea_CV.pdf';
 
 const competencies = [
-  { km: 'ធ្វើវេបសាយពីគំនិត រហូតដល់ប្រើបាន', en: 'Complete websites from idea to working page' },
+  { km: 'ធ្វើគេហទំព័រពីគំនិត រហូតដល់ប្រើបាន', en: 'Complete websites from idea to working page' },
   { km: 'រចនាផ្នែកខាងមុខ (Vue.js, HTML)', en: 'Front-end with Vue.js and HTML' },
   { km: 'ធ្វើផ្នែកខាងក្នុង (Express.js)', en: 'Back-end with Express.js' },
   { km: 'សរសេរកូដ Lua និង C++', en: 'Lua and C++' },
@@ -127,7 +127,7 @@ onUnmounted(() => {
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {{
                   isKhmer
-                    ? 'ខ្ញុំជានិស្សិតឆ្នាំទី២ ផ្នែកវិស្វកម្មព័ត៌មានវិទ្យា នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។ ខ្ញុំចូលចិត្តធ្វើវេបសាយ ឆាប់ចេះរបស់ថ្មី ហើយចង់អភិវឌ្ឍខ្លួនតាមរយៈការងារជាក់ស្តែង និងការងារជាក្រុម។'
+                    ? 'ខ្ញុំជានិស្សិតឆ្នាំទី២ ផ្នែកវិស្វកម្មព័ត៌មានវិទ្យា នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។ ខ្ញុំចូលចិត្តធ្វើគេហទំព័រ ឆាប់ចេះរបស់ថ្មី ហើយចង់អភិវឌ្ឍខ្លួនតាមរយៈការងារជាក់ស្តែង និងការងារជាក្រុម។'
                     : 'IT Engineering student (Year 2) at the Royal University of Phnom Penh. I enjoy building websites, learn new tools quickly, and want to grow through real projects and teamwork.'
                 }}
               </p>

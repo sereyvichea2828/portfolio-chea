@@ -1,9 +1,8 @@
 <script setup>
-// The StockPilot demo at /stockpilot. It has its own header, language, theme and assistant,
+// The StockPilot demo at /stockpilot. It has its own header, language and assistant,
 // and is loaded only when someone opens that address.
-import { computed, getCurrentInstance, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import DemoBanner from './components/layout/DemoBanner.vue';
 import AppHeader from './components/layout/AppHeader.vue';
 import ToastHost from './components/layout/ToastHost.vue';
 import AssistantPanel from './components/agent/AssistantPanel.vue';
@@ -28,6 +27,9 @@ watch(
   (locale) => (document.documentElement.lang = locale),
   { immediate: true },
 );
+// Visitors often arrive from halfway down the portfolio page; start at the top.
+onMounted(() => window.scrollTo(0, 0));
+
 onBeforeUnmount(() => {
   document.documentElement.lang = portfolioLanguage;
   ui.sheetOpen = false;
@@ -40,7 +42,7 @@ watch(
 </script>
 
 <template>
-  <div class="sp-root flex flex-col" :class="{ dark: ui.theme === 'dark' }">
+  <div class="sp-root flex flex-col">
     <div :inert="pageBlocked || undefined">
       <a
         href="#sp-main"
@@ -49,7 +51,6 @@ watch(
       >
         {{ $t('app.skip') }}
       </a>
-      <DemoBanner />
       <AppHeader />
     </div>
 
@@ -58,7 +59,7 @@ watch(
         id="sp-main"
         ref="main"
         tabindex="-1"
-        class="@container min-w-0 flex-1 overflow-y-auto focus:outline-none"
+        class="@container relative min-w-0 flex-1 overflow-y-auto focus:outline-none"
         :inert="pageBlocked || undefined"
       >
         <!-- Bottom padding keeps content clear of the mobile assistant bar. -->

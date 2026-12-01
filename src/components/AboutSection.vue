@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, nextTick } from 'vue';
 import { QA_CONTENT, HERO_CONTENT } from '@/data/portfolioData';
+import DtMonogram from '@/components/DtMonogram.vue';
 import { useGsapScrollTrigger } from '@/composables/useGsapScrollTrigger';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { useCertificateModal } from '@/composables/useCertificateModal';
@@ -215,11 +216,7 @@ const handleOpenCertificate = (): void => {
         <!-- Conversation -->
         <div class="flex min-w-0 flex-col lg:col-span-7">
           <header class="flex items-center gap-3 border-b border-slate-100 px-4 sm:px-6 py-4">
-            <img
-              :src="HERO_CONTENT.portraitImage"
-              alt=""
-              class="h-11 w-11 shrink-0 rounded-full object-cover object-top"
-            />
+            <DtMonogram size-class="h-11 w-11" />
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
                 {{ ownerName }}
@@ -251,12 +248,7 @@ const handleOpenCertificate = (): void => {
                 class="flex items-end gap-2.5"
                 :class="message.from === 'visitor' ? 'justify-end' : 'justify-start'"
               >
-                <img
-                  v-if="message.from === 'owner'"
-                  :src="HERO_CONTENT.portraitImage"
-                  alt=""
-                  class="h-8 w-8 shrink-0 rounded-full object-cover object-top"
-                />
+                <DtMonogram v-if="message.from === 'owner'" size-class="h-8 w-8" icon-class="w-4 h-3" />
                 <div
                   class="max-w-[80%] space-y-3 rounded-3xl px-4 py-3 text-sm leading-loose break-words"
                   :class="

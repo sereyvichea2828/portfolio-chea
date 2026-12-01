@@ -20,15 +20,15 @@ export const HERO_CONTENT = {
   name: 'Try Sereyvichea',
   khmerName: 'ទ្រី សេរីវិជ្ជា',
   eyebrow: {
-    km: 'ទទួលធ្វើវេបសាយ និងប្រព័ន្ធ',
+    km: 'ទទួលបង្កើតគេហទំព័រ និងប្រព័ន្ធ',
     en: 'Available for Web & System Engineering',
   },
   headlineLines: {
-    km: ['បង្កើតវេបសាយ', 'និងប្រព័ន្ធទំនើប', 'លឿន ហើយប្រើបានយូរ'],
+    km: ['បង្កើតគេហទំព័រ', 'និងប្រព័ន្ធគ្រប់គ្រង', 'សម្រាប់អាជីវកម្មរបស់អ្នក'],
     en: ['Building clean web apps', 'and reliable systems', 'for real-world use'],
   },
   roleTitle: {
-    km: 'អ្នកធ្វើវេបសាយ',
+    km: 'Web Developer',
     en: 'Full-Stack Web & System Developer',
   },
   primaryCta: {
@@ -41,7 +41,7 @@ export const HERO_CONTENT = {
   },
   portraitImage: '/developer-portrait.jpg',
   portraitAlt: {
-    km: 'ទ្រី សេរីវិជ្ជា — អ្នកធ្វើវេបសាយ',
+    km: 'ទ្រី សេរីវិជ្ជា — Web Developer',
     en: 'Try Sereyvichea — Full-Stack Web & System Developer',
   },
   locationTag: {
@@ -74,7 +74,7 @@ export const QA_CONTENT = {
       keywords: ['ធ្វើអ្វី', 'ធ្វើបាន', 'សេវា', 'service', 'can you build'],
       question: { km: 'អ្នកធ្វើអ្វីបានខ្លះ?', en: 'What can you build?' },
       answer: {
-        km: 'ខ្ញុំធ្វើវេបសាយសាមញ្ញសម្រាប់អាជីវកម្ម វេបសាយលក់ទំនិញអនឡាញ ប្រព័ន្ធកត់ត្រាព័ត៌មាន និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។',
+        km: 'ខ្ញុំធ្វើគេហទំព័រសាមញ្ញសម្រាប់អាជីវកម្ម គេហទំព័រលក់ទំនិញអនឡាញ ប្រព័ន្ធកត់ត្រាព័ត៌មាន និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។',
         en: 'Simple business websites, online shops, record-keeping systems and special features you need.',
       },
       hasCertificate: false,
@@ -84,7 +84,7 @@ export const QA_CONTENT = {
       keywords: ['បច្ចេកវិទ្យា', 'ប្រើអ្វី', 'ភាសា', 'technolog', 'stack', 'vue', 'node', 'database'],
       question: { km: 'អ្នកប្រើបច្ចេកវិទ្យាអ្វីខ្លះ?', en: 'Which technologies do you use?' },
       answer: {
-        km: 'ខ្ញុំប្រើឧបករណ៍ទំនើបដែលគេនិយមប្រើ ដើម្បីធ្វើវេបសាយ និងរក្សាទុកព័ត៌មាន។',
+        km: 'ខ្ញុំប្រើឧបករណ៍ទំនើបដែលគេនិយមប្រើ ដើម្បីធ្វើគេហទំព័រ និងរក្សាទុកព័ត៌មាន។',
         en: 'Vue 3, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, MySQL and Docker.',
       },
       hasCertificate: false,
@@ -94,7 +94,7 @@ export const QA_CONTENT = {
       keywords: ['គម្រោង', 'ស្នាដៃ', 'ធ្លាប់', 'project', 'built', 'portfolio'],
       question: { km: 'អ្នកធ្លាប់ធ្វើគម្រោងអ្វីខ្លះ?', en: 'What have you built?' },
       answer: {
-        km: 'ប្រព័ន្ធស្រង់វត្តមានសិស្ស ITE A3 កម្មវិធីរៀបកាលវិភាគមន្ទីរពេទ្យ និងសោទ្វារបញ្ជាតាមវេបសាយ។',
+        km: 'ប្រព័ន្ធស្រង់វត្តមានសិស្ស ITE A3 កម្មវិធីរៀបកាលវិភាគមន្ទីរពេទ្យ និងសោទ្វារបញ្ជាតាមគេហទំព័រ។',
         en: 'The ITE A3 attendance platform, a hospital schedule solver and an IoT door lock.',
       },
       hasCertificate: false,
@@ -102,7 +102,7 @@ export const QA_CONTENT = {
     {
       id: 'devices',
       keywords: ['ទូរស័ព្ទ', 'ថេប្លេត', 'កុំព្យូទ័រ', 'អេក្រង់', 'phone', 'mobile', 'tablet'],
-      question: { km: 'វេបសាយប្រើលើទូរស័ព្ទបានទេ?', en: 'Does it work on phones?' },
+      question: { km: 'គេហទំព័រប្រើលើទូរស័ព្ទបានទេ?', en: 'Does it work on phones?' },
       answer: {
         km: 'បាន។ ខ្ញុំរចនាឱ្យត្រូវនឹងទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ។',
         en: 'Yes. Layouts are designed for phones, tablets and computers.',
@@ -135,9 +135,9 @@ export const QA_CONTENT = {
 export const SERVICES: readonly ServiceItem[] = [
   {
     id: 'frontend',
-    title: { km: 'រចនាវេបសាយ', en: 'Frontend Development' },
+    title: { km: 'រចនាគេហទំព័រ', en: 'Frontend Development' },
     description: {
-      km: 'វេបសាយទំនើប បើកលឿន មើលច្បាស់ ហើយងាយប្រើលើគ្រប់ឧបករណ៍។',
+      km: 'គេហទំព័រទំនើប បើកលឿន មើលច្បាស់ ហើយងាយប្រើលើគ្រប់ឧបករណ៍។',
       en: 'Fast, clean, responsive interfaces built for everyday usability across mobile and desktop devices.',
     },
     items: [
@@ -185,7 +185,7 @@ export const SERVICES: readonly ServiceItem[] = [
     items: [
       { km: 'រៀបចំព័ត៌មានឱ្យមានរបៀប', en: 'PostgreSQL, MySQL & MongoDB modeling' },
       { km: 'ស្វែងរកព័ត៌មានបានងាយស្រួល', en: 'Docker & Linux server configuration' },
-      { km: 'ពិនិត្យល្បឿន និងដំណើរការវេបសាយ', en: 'Performance tuning & uptime checks' },
+      { km: 'ពិនិត្យល្បឿន និងដំណើរការគេហទំព័រ', en: 'Performance tuning & uptime checks' },
     ],
     iconName: 'Database',
   },
@@ -207,7 +207,7 @@ export const REASONS_TO_WORK: readonly ReasonItem[] = [
     id: 'security-speed',
     title: { km: 'សុវត្ថិភាព និងល្បឿនមុនគេ', en: 'Security & Speed First' },
     description: {
-      km: 'ពិនិត្យទិន្នន័យ ការពារសិទ្ធិចូលប្រើ និងកាត់បន្ថយទំហំឯកសារ ឱ្យវេបសាយបើកលឿន។',
+      km: 'ពិនិត្យទិន្នន័យ ការពារសិទ្ធិចូលប្រើ និងកាត់បន្ថយទំហំឯកសារ ឱ្យគេហទំព័របើកលឿន។',
       en: 'Strict input verification, safe auth flows, and lean asset bundles for fast loading on mobile networks.',
     },
     actionLabel: { km: 'មើលស្នាដៃ', en: 'Inspect Live Projects' },
@@ -283,7 +283,7 @@ export const PROJECTS: readonly Project[] = [
       en: 'Hospital Schedule Linear Systems Solver',
     },
     tagline: {
-      km: 'ប្រើគណិតវិទ្យាជួយរៀបកាលវិភាគលើវេបសាយ',
+      km: 'ប្រើគណិតវិទ្យាជួយរៀបកាលវិភាគលើគេហទំព័រ',
       en: 'Interactive Linear Algebra & Least Squares optimization for resource scheduling',
     },
     category: { km: 'គណិតវិទ្យាកុំព្យូទ័រ', en: 'Mathematics' },
@@ -331,16 +331,16 @@ export const PROJECTS: readonly Project[] = [
       en: 'Smart Digital Door Lock System (IoT)',
     },
     tagline: {
-      km: 'សោទ្វារមានការការពារ ៤ ជាន់ និងបញ្ជាពីវេបសាយតាម Bluetooth',
+      km: 'សោទ្វារមានការការពារ ៤ ជាន់ និងបញ្ជាពីគេហទំព័រតាម Bluetooth',
       en: 'Dual-microcontroller security lock with 4 auth layers and Web Bluetooth portal',
     },
     category: { km: 'ឧបករណ៍អេឡិចត្រូនិក', en: 'Hardware / Embedded' },
     description: {
-      km: 'ប្រព័ន្ធសោទ្វារសម្រាប់មហាវិទ្យាល័យវិស្វកម្ម មានក្តារចុចលេខកូដ ម៉ាស៊ីនស្កេនស្នាមម្រាមដៃ កាតប៉ះ និងអាចបញ្ជាពីវេបសាយតាម Bluetooth។',
+      km: 'ប្រព័ន្ធសោទ្វារសម្រាប់មហាវិទ្យាល័យវិស្វកម្ម មានក្តារចុចលេខកូដ ម៉ាស៊ីនស្កេនស្នាមម្រាមដៃ កាតប៉ះ និងអាចបញ្ជាពីគេហទំព័រតាម Bluetooth។',
       en: 'Embedded hardware security system combining keypad PIN, optical fingerprint, RFID cards, and browser-based Web Bluetooth telemetry.',
     },
     challenge: {
-      km: 'ធ្វើឱ្យបន្ទះអេឡិចត្រូនិកទាំងពីរផ្ញើព័ត៌មានគ្នាបានលឿនមិនគាំង គ្រប់គ្រងភ្លើងម៉ូទ័រសោ និងបញ្ជាពីវេបសាយតាម Bluetooth។',
+      km: 'ធ្វើឱ្យបន្ទះអេឡិចត្រូនិកទាំងពីរផ្ញើព័ត៌មានគ្នាបានលឿនមិនគាំង គ្រប់គ្រងភ្លើងម៉ូទ័រសោ និងបញ្ជាពីគេហទំព័រតាម Bluetooth។',
       en: 'Synchronizing dual-microcontroller serial communication reliably without race conditions while supporting live browser BLE control.',
     },
     solution: {
@@ -389,7 +389,7 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     title: { km: 'រៀបផែនការ', en: 'Architect' },
     summary: { km: 'សម្រេចថាត្រូវធ្វើអ្វីខ្លះ', en: 'Structure data & APIs' },
     description: {
-      km: 'ខ្ញុំសរសេរថាវេបសាយមានទំព័រអ្វី និងធ្វើអ្វីបាន ដើម្បីឱ្យយើងយល់ដូចគ្នាមុនចាប់ផ្ដើម។',
+      km: 'ខ្ញុំសរសេរថាគេហទំព័រមានទំព័រអ្វី និងធ្វើអ្វីបាន ដើម្បីឱ្យយើងយល់ដូចគ្នាមុនចាប់ផ្ដើម។',
       en: 'Design database schemas, API contracts, and clean system boundaries.',
     },
   },
@@ -405,9 +405,9 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     number: '04',
     title: { km: 'ចាប់ផ្ដើមធ្វើ', en: 'Build' },
-    summary: { km: 'ប្ដូរគំរូទៅជាវេបសាយ', en: 'Clean typed codebase' },
+    summary: { km: 'ប្ដូរគំរូទៅជាគេហទំព័រ', en: 'Clean typed codebase' },
     description: {
-      km: 'ខ្ញុំធ្វើវេបសាយតាមគំរូដែលបានយល់ព្រម ហើយពិនិត្យថាប៊ូតុង និងទម្រង់ប្រើបានត្រឹមត្រូវ។',
+      km: 'ខ្ញុំធ្វើគេហទំព័រតាមគំរូដែលបានយល់ព្រម ហើយពិនិត្យថាប៊ូតុង និងទម្រង់ប្រើបានត្រឹមត្រូវ។',
       en: 'Implement modular frontend components, APIs, and validation rules.',
     },
   },
@@ -428,7 +428,7 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
     eraBadge: { km: 'បច្ចុប្បន្ន', en: 'Current' },
     period: { km: '២០២៥ — បច្ចុប្បន្ន', en: '2025 — Present' },
     role: {
-      km: 'និស្សិត ITE និងជាអ្នកធ្វើវេបសាយ',
+      km: 'និស្សិត ITE និងជា Web Developer',
       en: 'IT Engineering Student & Full-Stack Builder',
     },
     company: 'សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (ITE) / DyteTech',
@@ -442,11 +442,11 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
         en: 'Built and deployed the ITE A3 academic and geolocation attendance platform.',
       },
       {
-        km: 'បង្កើតសោទ្វារដែលបញ្ជាពីវេបសាយតាម Bluetooth។',
+        km: 'បង្កើតសោទ្វារដែលបញ្ជាពីគេហទំព័រតាម Bluetooth។',
         en: 'Engineered an Arduino-powered smart lock controlled live via Web Bluetooth.',
       },
       {
-        km: 'បង្កើតកម្មវិធីគណិតវិទ្យាលើវេបសាយ សម្រាប់រៀបចំកាលវិភាគ។',
+        km: 'បង្កើតកម្មវិធីគណិតវិទ្យាលើគេហទំព័រ សម្រាប់រៀបចំកាលវិភាគ។',
         en: 'Developed an interactive Gaussian & Least Squares schedule optimizer.',
       },
     ],
@@ -500,7 +500,7 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
 export const QUALITY_CHECKS: readonly LocalizedText[] = [
   { km: 'មើលលើទូរស័ព្ទ អក្សរច្បាស់ ហើយចុចស្រួល', en: 'Easy to read and tap on a phone' },
   { km: 'ប៊ូតុង និងកន្លែងបំពេញព័ត៌មាន ប្រើបានត្រឹមត្រូវ', en: 'Buttons and forms work properly' },
-  { km: 'បើកវេបសាយ មិនឱ្យរង់ចាំយូរ', en: 'Pages open without a long wait' },
+  { km: 'បើកគេហទំព័រ មិនឱ្យរង់ចាំយូរ', en: 'Pages open without a long wait' },
   { km: 'ព័ត៌មានសំខាន់ៗ មានតែអ្នកមានសិទ្ធិទើបមើលបាន', en: 'Only allowed people can see important information' },
 ] as const;
 
@@ -511,7 +511,7 @@ export const CONTACT_INFO = {
     en: 'Have a project or role in mind?',
   },
   supportingText: {
-    km: 'ខ្ញុំអាចធ្វើវេបសាយសាមញ្ញសម្រាប់អាជីវកម្ម វេបសាយលក់ទំនិញអនឡាញ និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។ ទាក់ទងមកខ្ញុំតាម Telegram ឬអ៊ីមែល។',
+    km: 'ខ្ញុំអាចធ្វើគេហទំព័រសាមញ្ញសម្រាប់អាជីវកម្ម គេហទំព័រលក់ទំនិញអនឡាញ និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។ ទាក់ទងមកខ្ញុំតាម Telegram ឬអ៊ីមែល។',
     en: 'I can build simple business websites and online shops, and add special features you need. Contact me on Telegram or by email.',
   },
   email: 'contact@dytetech.com',
@@ -537,7 +537,7 @@ export const CONTACT_INFO = {
   projectTypes: [
     {
       icon: 'website',
-      title: { km: 'ខ្ញុំចង់បានវេបសាយថ្មី', en: 'I want a new website' },
+      title: { km: 'ខ្ញុំចង់បានគេហទំព័រថ្មី', en: 'I want a new website' },
       hint: {
         km: 'សម្រាប់ហាង អាជីវកម្ម សាលា ឬផ្ទាល់ខ្លួន',
         en: 'For a shop, business, school, or yourself',
@@ -545,7 +545,7 @@ export const CONTACT_INFO = {
     },
     {
       icon: 'shop',
-      title: { km: 'ខ្ញុំចង់បានវេបសាយលក់ទំនិញអនឡាញ', en: 'I want an online shop' },
+      title: { km: 'ខ្ញុំចង់បានគេហទំព័រលក់ទំនិញអនឡាញ', en: 'I want an online shop' },
       hint: {
         km: 'ឱ្យអតិថិជនមើលទំនិញ និងកម្ម៉ង់បាន',
         en: 'Customers can see your products and order',
@@ -555,13 +555,13 @@ export const CONTACT_INFO = {
       icon: 'feature',
       title: { km: 'ខ្ញុំចង់បន្ថែមមុខងារពិសេស', en: 'I want to add a special feature' },
       hint: {
-        km: 'បន្ថែមអ្វីដែលអ្នកចង់បាន ទៅក្នុងវេបសាយរបស់អ្នក',
+        km: 'បន្ថែមអ្វីដែលអ្នកចង់បាន ទៅក្នុងគេហទំព័ររបស់អ្នក',
         en: 'Add what you need to your website',
       },
     },
     {
       icon: 'design',
-      title: { km: 'ខ្ញុំចង់កែវេបសាយឱ្យស្អាតជាងមុន', en: 'Make my website look better' },
+      title: { km: 'ខ្ញុំចង់កែគេហទំព័រឱ្យស្អាតជាងមុន', en: 'Make my website look better' },
       hint: {
         km: 'ប្ដូររូបរាង ហើយឱ្យងាយមើលលើទូរស័ព្ទ',
         en: 'A fresh look that is easy to use on phones',
@@ -577,9 +577,9 @@ export const CONTACT_INFO = {
     },
     {
       icon: 'online',
-      title: { km: 'ខ្ញុំចង់ឱ្យគេចូលមើលវេបសាយបាន', en: 'Put my website on the internet' },
+      title: { km: 'ខ្ញុំចង់ឱ្យគេចូលមើលគេហទំព័របាន', en: 'Put my website on the internet' },
       hint: {
-        km: 'មានវេបសាយរួចហើយ តែគេមិនទាន់បើកមើលបាន',
+        km: 'មានគេហទំព័ររួចហើយ តែគេមិនទាន់បើកមើលបាន',
         en: 'It is already made, but people cannot visit it yet',
       },
     },

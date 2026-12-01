@@ -446,7 +446,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                         @click.stop
                       >
                         <Globe class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{{ isKhmer ? 'វេបសាយ TFDevs' : 'TFDevs Website' }}</span>
+                        <span>{{ isKhmer ? 'គេហទំព័រ TFDevs' : 'TFDevs Website' }}</span>
                         <ExternalLink class="w-3 h-3 shrink-0" aria-hidden="true" />
                       </a>
                     </div>
@@ -572,7 +572,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container, gsap: g }) => {
                   class="btn-studio-outline text-xs py-2 px-3.5"
                 >
                   <Globe class="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                  <span>{{ isKhmer ? 'វេបសាយ TFDevs' : 'TFDevs Website' }}</span>
+                  <span>{{ isKhmer ? 'គេហទំព័រ TFDevs' : 'TFDevs Website' }}</span>
                   <ExternalLink class="w-3 h-3 text-slate-400" aria-hidden="true" />
                 </a>
                 <a

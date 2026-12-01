@@ -1,4 +1,4 @@
-// Only display preferences (theme, language, panel) are remembered. Demo data never is.
+// Only display preferences (language, panel) are remembered. Demo data never is.
 const PREFIX = 'stockpilot:';
 
 export function readPreference(key) {

@@ -22,7 +22,7 @@ and check which data the answer came from.
   marks the items as on order, and sends nothing.
 - **Assistant:** side panel on wide screens (collapsible), bottom sheet on phones and tablets. Shows a typing
   indicator, a chip for each tool call, the answer, and a **Data used** list.
-- English and Khmer, light and dark mode, **Reset demo data**.
+- Khmer (the default) and English, light mode using the portfolio's blue palette. Reloading the page restores the demo data.
 - Keyboard accessible: skip link, labelled controls, visible focus, `aria-sort` on table headers,
   a text table behind each chart, and reduced-motion support.
 
@@ -58,7 +58,7 @@ src/stockpilot/
   composables/  charts, filters, media query, reset, assistant
   data/         fake shop, suppliers, products, 30 days of stock movements
   i18n/         English and Khmer
-  stores/       inventory · assistant (chat) · ui (theme, toasts, panel)
+  stores/       inventory · assistant (chat) · ui (toasts, panel)
   utils/        stock rules shared by the pages and the assistant, dates, formatting
   views/        the four pages
 ```
@@ -105,7 +105,7 @@ Because `updateStock` really changes data, the assistant changes nothing when:
 - the product is unknown or ambiguous (it asks which one), or the quantity is missing (it asks how many).
 
 These are keyword rules, so unusual phrasing can still be misread. Check the tool chip after any change.
-The assistant cannot undo a change; edit the quantity or use **Reset demo data**.
+The assistant cannot undo a change; edit the quantity or reload the page.
 
 ## Example prompts
 

@@ -19,7 +19,7 @@ const LINKS = [
         <RouterLink
           :to="link.to"
           class="relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-2 text-[11px] font-semibold text-sp-muted transition-colors hover:bg-sp-surface-muted hover:text-sp-ink md:flex-row md:gap-2 md:px-3 md:text-sm"
-          exact-active-class="bg-sp-primary-soft !text-sp-primary"
+          exact-active-class="bg-sp-primary-soft !text-sp-ink"
         >
           <component :is="link.icon" class="size-4" aria-hidden="true" />
           {{ $t(`nav.${link.key}`) }}

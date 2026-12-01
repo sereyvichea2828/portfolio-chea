@@ -9,7 +9,8 @@ export function installI18n(app) {
   let i18n = installed.get(app);
   if (!i18n) {
     const saved = readPreference('locale');
-    i18n = createAppI18n(LOCALES.includes(saved) ? saved : 'en');
+    // Khmer for new visitors, like the portfolio; a visitor's own choice is remembered.
+    i18n = createAppI18n(LOCALES.includes(saved) ? saved : 'km');
     watch(i18n.global.locale, (locale) => writePreference('locale', locale));
     app.use(i18n);
     installed.set(app, i18n);

@@ -131,7 +131,7 @@ const getReasonIcon = (name: string) => {
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             {{
               isKhmer
-                ? 'ខ្ញុំអាចធ្វើវេបសាយសាមញ្ញសម្រាប់អាជីវកម្ម វេបសាយលក់ទំនិញអនឡាញ និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។ ទាក់ទងមកខ្ញុំតាម Telegram។'
+                ? 'ខ្ញុំអាចធ្វើគេហទំព័រសាមញ្ញសម្រាប់អាជីវកម្ម គេហទំព័រលក់ទំនិញអនឡាញ និងបន្ថែមមុខងារពិសេសតាមដែលអ្នកចង់បាន។ ទាក់ទងមកខ្ញុំតាម Telegram។'
                 : 'Practical full-stack engineering from responsive user interfaces to secure APIs and containerized deployments.'
             }}
           </p>

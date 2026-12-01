@@ -1,5 +1,5 @@
-// Creates a Chart.js chart and keeps it in step with the data, theme and language.
-import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue';
+// Creates a Chart.js chart and keeps it in step with the data and language.
+import { onBeforeUnmount, onMounted, watch } from 'vue';
 import {
   BarController,
   BarElement,
@@ -12,9 +12,11 @@ import {
   PointElement,
   Tooltip,
 } from 'chart.js';
-import { useUiStore } from '../stores/ui.js';
 
 Chart.register(BarController, BarElement, CategoryScale, Legend, LineController, LineElement, LinearScale, PointElement, Tooltip);
+// Same font as the pages, so Khmer labels are clear.
+Chart.defaults.font.family = "'Kantumruy Pro', system-ui, sans-serif";
+Chart.defaults.font.size = 12;
 
 function readColors() {
   const styles = getComputedStyle(document.querySelector('.sp-root') ?? document.documentElement);
@@ -22,7 +24,6 @@ function readColors() {
   return {
     text: read('--text-muted'),
     grid: read('--border'),
-    primary: read('--primary'),
     chartIn: read('--chart-in'),
     chartOut: read('--chart-out'),
   };
@@ -41,7 +42,6 @@ export function axisOptions(colors, { grid = true } = {}) {
  * @param {(colors: object) => object} buildConfig  reactive values read here trigger an update
  */
 export function useChart(canvas, buildConfig) {
-  const ui = useUiStore();
   let chart = null;
 
   const config = () => {
@@ -64,15 +64,6 @@ export function useChart(canvas, buildConfig) {
   watch(
     () => JSON.stringify(buildConfig(readColors()).data),
     () => redraw(),
-  );
-
-  // Colours come from CSS, so wait until the new theme is on the page.
-  watch(
-    () => ui.theme,
-    async () => {
-      await nextTick();
-      redraw('none');
-    },
   );
 
   onMounted(() => (chart = new Chart(canvas.value, config())));

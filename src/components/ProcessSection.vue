@@ -71,7 +71,7 @@ useGsapScrollTrigger(sectionRef, ({ tl, container }) => {
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           {{
             isKhmer
-              ? 'មាន ៥ ជំហាន។ អ្នកដឹងថាកំពុងធ្វើអ្វី តាំងពីនិយាយគ្នាដំបូង រហូតដល់បានវេបសាយប្រើ។'
+              ? 'មាន ៥ ជំហាន។ អ្នកដឹងថាកំពុងធ្វើអ្វី តាំងពីនិយាយគ្នាដំបូង រហូតដល់បានគេហទំព័រប្រើ។'
               : 'Five structured stages designed to keep requirements clear, code clean, and launches predictable.'
           }}
         </p>

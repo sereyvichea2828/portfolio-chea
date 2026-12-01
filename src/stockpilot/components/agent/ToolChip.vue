@@ -12,7 +12,7 @@ defineProps({
     <Wrench class="mt-0.5 size-3.5 shrink-0 text-sp-primary" aria-hidden="true" />
     <span class="min-w-0 break-words">
       <span class="sr-only">{{ $t('assistant.toolCall') }}: </span>
-      <code class="font-semibold text-sp-primary">{{ tool }}</code> → {{ label }}
+      <code class="font-semibold">{{ tool }}</code> → {{ label }}
     </span>
   </span>
 </template>

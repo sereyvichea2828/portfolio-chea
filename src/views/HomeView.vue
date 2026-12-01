@@ -10,6 +10,7 @@ import {
 import { useRouter, useRoute } from 'vue-router';
 import HeroSection from '@/components/HeroSection.vue';
 import AboutSection from '@/components/AboutSection.vue';
+import LiveDemoSection from '@/components/LiveDemoSection.vue';
 import ServicesSection from '@/components/ServicesSection.vue';
 import ProjectsSection from '@/components/ProjectsSection.vue';
 import ExperienceSection from '@/components/ExperienceSection.vue';
@@ -80,6 +81,12 @@ const closeResumeModal = (): void => {
 <template>
   <div class="relative z-10 w-full overflow-x-clip">
     <HeroSection @navigate="handleNavigate" @open-resume="openResumeModal" />
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
+      <div class="w-full h-px bg-slate-200/80" />
+    </div>
+
+    <LiveDemoSection />
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-hidden="true">
       <div class="w-full h-px bg-slate-200/80" />
