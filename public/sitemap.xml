@@ -9,12 +9,12 @@
 
   <!-- 1. Home / Executive Hero Section -->
   <url>
-    <loc>https://dytetech.com/</loc>
+    <loc>https://www.dytetech.com/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://dytetech.com/developer-portrait.jpg</image:loc>
+      <image:loc>https://www.dytetech.com/developer-portrait.jpg</image:loc>
       <image:title>ទ្រី សេរីវិជ្ជា — Web Developer</image:title>
       <image:caption>Try Sereyvichea Developer Portrait</image:caption>
     </image:image>
@@ -22,7 +22,7 @@
 
   <!-- 2. About Section -->
   <url>
-    <loc>https://dytetech.com/about</loc>
+    <loc>https://www.dytetech.com/about</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -30,7 +30,7 @@
 
   <!-- 3. Services Section -->
   <url>
-    <loc>https://dytetech.com/services</loc>
+    <loc>https://www.dytetech.com/services</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -38,22 +38,22 @@
 
   <!-- 5. Featured Projects Showcase -->
   <url>
-    <loc>https://dytetech.com/projects</loc>
+    <loc>https://www.dytetech.com/projects</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://dytetech.com/images/projects/ite-a3.png</image:loc>
+      <image:loc>https://www.dytetech.com/images/projects/ite-a3.png</image:loc>
       <image:title>ITE A3 Campus Ecosystem</image:title>
       <image:caption>Real-time academic management platform with anti-spoof GPS attendance</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://dytetech.com/images/projects/healthcare-optimization.png</image:loc>
+      <image:loc>https://www.dytetech.com/images/projects/healthcare-optimization.png</image:loc>
       <image:title>Healthcare Resource Optimizer</image:title>
       <image:caption>Scientific linear systems optimizer with Gaussian elimination</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://dytetech.com/images/projects/digital-door-lock.png</image:loc>
+      <image:loc>https://www.dytetech.com/images/projects/digital-door-lock.png</image:loc>
       <image:title>Digital Door Lock System</image:title>
       <image:caption>Dual-microcontroller hardware access system with biometric and BLE telemetry</image:caption>
     </image:image>
@@ -61,12 +61,12 @@
 
   <!-- 6. Professional Experience & Verified Credentials -->
   <url>
-    <loc>https://dytetech.com/experience</loc>
+    <loc>https://www.dytetech.com/experience</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://dytetech.com/certificates/certificate-TFD-2026-000054.png</image:loc>
+      <image:loc>https://www.dytetech.com/certificates/certificate-TFD-2026-000054.png</image:loc>
       <image:title>DevOps Essential Certificate — TFDevs</image:title>
       <image:caption>Verified Credential TFD-2026-000054 awarded to Try Sereyvichea</image:caption>
     </image:image>
@@ -74,7 +74,7 @@
 
   <!-- 7. Engineering Process & Methodology -->
   <url>
-    <loc>https://dytetech.com/process</loc>
+    <loc>https://www.dytetech.com/process</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -82,7 +82,7 @@
 
   <!-- 8. Contact Section -->
   <url>
-    <loc>https://dytetech.com/contact</loc>
+    <loc>https://www.dytetech.com/contact</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -90,7 +90,7 @@
 
   <!-- 9. Curriculum Vitae / Resume -->
   <url>
-    <loc>https://dytetech.com/resume</loc>
+    <loc>https://www.dytetech.com/resume</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

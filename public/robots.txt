@@ -1,6 +1,6 @@
 # ==============================================================================
 # Robots.txt — Try Sereyvichea (ទ្រី សេរីវិជ្ជា) Developer Portfolio
-# Production Domain: https://dytetech.com
+# Production Domain: https://www.dytetech.com
 # Compatible with: Google Search Console, Googlebot, Bingbot & Standard Crawlers
 # ==============================================================================
 
@@ -55,5 +55,5 @@ Allow: /
 Crawl-delay: 1
 
 # XML Sitemap Index
-Sitemap: https://dytetech.com/sitemap.xml
+Sitemap: https://www.dytetech.com/sitemap.xml
 
